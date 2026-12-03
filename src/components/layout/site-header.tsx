@@ -22,7 +22,20 @@ function isActive(pathname: string, href: string): boolean {
 export function SiteHeader() {
   const pathname = usePathname();
   const { data: user } = useCurrentUser();
+  return <SiteHeaderView pathname={pathname} userName={user?.name} />;
+}
 
+export function SiteHeaderFallback() {
+  return <SiteHeaderView pathname={null} />;
+}
+
+function SiteHeaderView({
+  pathname,
+  userName,
+}: {
+  pathname: string | null;
+  userName?: string;
+}) {
   return (
     <header className="sticky top-0 z-20 hidden border-b border-line bg-surface/95 backdrop-blur md:block">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-6">
@@ -32,10 +45,10 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              aria-current={isActive(pathname, link.href) ? "page" : undefined}
+              aria-current={pathname && isActive(pathname, link.href) ? "page" : undefined}
               className={cn(
                 "inline-flex min-h-11 cursor-pointer items-center rounded-full px-3 text-sm font-semibold text-muted",
-                isActive(pathname, link.href) && "bg-primary-soft text-primary",
+                pathname && isActive(pathname, link.href) && "bg-primary-soft text-primary",
               )}
             >
               {link.label}
@@ -44,12 +57,12 @@ export function SiteHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <ButtonLink href="/publicar">Publicar</ButtonLink>
-          {user ? (
+          {userName ? (
             <Link
               href="/perfil"
               className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold"
             >
-              {user.name}
+              {userName}
             </Link>
           ) : (
             <ButtonLink href="/entrar" variant="secondary">

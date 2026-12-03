@@ -24,7 +24,14 @@ function isActive(pathname: string, href: string): boolean {
 
 export function BottomNav() {
   const pathname = usePathname();
+  return <BottomNavView pathname={pathname} />;
+}
 
+export function BottomNavFallback() {
+  return <BottomNavView pathname={null} />;
+}
+
+function BottomNavView({ pathname }: { pathname: string | null }) {
   return (
     <nav
       aria-label="Principal"
@@ -33,7 +40,7 @@ export function BottomNav() {
     >
       <ul className="grid grid-cols-4">
         {items.map((item) => {
-          const active = isActive(pathname, item.href);
+          const active = pathname ? isActive(pathname, item.href) : false;
           const Icon = item.icon;
           return (
             <li key={item.href}>
