@@ -1,16 +1,17 @@
 "use client";
 
-import { ListingPeek } from "@/components/map/listing-peek";
 import { ListingFilters } from "@/components/listings/listing-filters";
 import { ListingResults } from "@/components/listings/listing-results";
+import { ListingSheet } from "@/components/listings/listing-sheet";
+import { ListingPeek } from "@/components/map/listing-peek";
+import type { ExploreMapHandle, MapBounds } from "@/components/map/explore-map";
 import { ErrorState } from "@/components/ui/empty-state";
-import { cn } from "@/lib/cn";
 import { errorMessage, getListings } from "@/lib/api";
 import { queryKeys } from "@/lib/query-keys";
-import type { ListingCategory, ListingType } from "@/lib/types";
+import type { Listing, ListingCategory, ListingType } from "@/lib/types";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const ExploreMap = dynamic(() => import("@/components/map/explore-map"), {
   ssr: false,
@@ -21,14 +22,25 @@ const ExploreMap = dynamic(() => import("@/components/map/explore-map"), {
   ),
 });
 
+function insideBounds(listing: Listing, bounds: MapBounds) {
+  return (
+    listing.latitude <= bounds.north &&
+    listing.latitude >= bounds.south &&
+    listing.longitude <= bounds.east &&
+    listing.longitude >= bounds.west
+  );
+}
+
 export function ExploreScreen() {
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [type, setType] = useState<ListingType | "todos">("todos");
   const [category, setCategory] = useState<ListingCategory | "todas">("todas");
-  const [view, setView] = useState<"mapa" | "lista">("mapa");
-  const [page, setPage] = useState(1);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [area, setArea] = useState<MapBounds | null>(null);
+  const [mapMoved, setMapMoved] = useState(false);
+  const [locateMessage, setLocateMessage] = useState("");
+  const mapHandle = useRef<ExploreMapHandle | null>(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDebouncedQuery(query), 250);
@@ -37,20 +49,23 @@ export function ExploreScreen() {
 
   function changeQuery(value: string) {
     setQuery(value);
-    setPage(1);
     setSelectedId(null);
+    setArea(null);
+    setMapMoved(false);
   }
 
   function changeType(value: ListingType | "todos") {
     setType(value);
-    setPage(1);
     setSelectedId(null);
+    setArea(null);
+    setMapMoved(false);
   }
 
   function changeCategory(value: ListingCategory | "todas") {
     setCategory(value);
-    setPage(1);
     setSelectedId(null);
+    setArea(null);
+    setMapMoved(false);
   }
 
   useEffect(() => {
@@ -61,51 +76,62 @@ export function ExploreScreen() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    if (!locateMessage) return;
+    const timer = window.setTimeout(() => setLocateMessage(""), 3200);
+    return () => window.clearTimeout(timer);
+  }, [locateMessage]);
+
   const listings = useQuery({
     queryKey: queryKeys.listings({ query: debouncedQuery, type, category }),
     queryFn: () => getListings({ query: debouncedQuery, type, category }),
     placeholderData: keepPreviousData,
   });
 
-  const selected = useMemo(
-    () => listings.data?.find((listing) => listing.id === selectedId) ?? null,
-    [listings.data, selectedId],
+  const shown = useMemo(
+    () => (listings.data ?? []).filter((listing) => (area ? insideBounds(listing, area) : true)),
+    [listings.data, area],
   );
 
-  const filters = (idPrefix: string) => (
-    <ListingFilters
-      idPrefix={idPrefix}
-      query={query}
-      type={type}
-      category={category}
-      onQueryChange={changeQuery}
-      onTypeChange={changeType}
-      onCategoryChange={changeCategory}
-    />
+  const selected = useMemo(
+    () => shown.find((listing) => listing.id === selectedId) ?? null,
+    [shown, selectedId],
   );
+
+  const fitKey = `${debouncedQuery}|${type}|${category}|${listings.data?.length ?? 0}`;
+  const resultsKey = `${fitKey}|${area ? `${area.north.toFixed(3)}:${area.south.toFixed(3)}:${area.east.toFixed(3)}:${area.west.toFixed(3)}` : "todo"}`;
+
+  function searchThisArea() {
+    const bounds = mapHandle.current?.getBounds();
+    if (!bounds) return;
+    setArea(bounds);
+    setMapMoved(false);
+    setSelectedId(null);
+  }
 
   return (
     <div className="flex h-[calc(100dvh-4rem-env(safe-area-inset-bottom))] flex-col md:h-[calc(100dvh-4rem)]">
-      <div className="hidden shrink-0 border-b border-line px-6 py-4 md:block">
-        <h1 className="text-3xl font-extrabold tracking-tight">Quédate con esto</h1>
-        <div className="mt-3">{filters("escritorio")}</div>
+      <div className="hidden shrink-0 border-b border-line px-4 py-2 md:block">
+        <div className="flex items-center gap-3">
+          <h1 className="shrink-0 text-xl font-extrabold tracking-tight">Quédate con esto</h1>
+          <ListingFilters
+            idPrefix="escritorio"
+            variant="inline"
+            query={query}
+            type={type}
+            category={category}
+            onQueryChange={changeQuery}
+            onTypeChange={changeType}
+            onCategoryChange={changeCategory}
+          />
+        </div>
       </div>
 
       <div className="flex min-h-0 flex-1">
         <section
           aria-label="Publicaciones"
-          className={cn(
-            "min-h-0 flex-col overflow-y-auto px-4 py-4 md:flex md:w-[26rem] md:shrink-0 md:border-r md:border-line md:px-5",
-            view === "lista" ? "flex" : "hidden",
-          )}
+          className="hidden min-h-0 w-[36rem] shrink-0 flex-col overflow-y-auto border-r border-line px-4 py-4 md:flex"
         >
-          <div className="mb-4 md:hidden">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <h1 className="text-2xl font-extrabold tracking-tight">Quédate con esto</h1>
-              <ViewToggle view={view} onChange={setView} />
-            </div>
-            {filters("lista")}
-          </div>
           {listings.isPending ? <ListSkeleton /> : null}
           {listings.isError ? (
             <ErrorState
@@ -115,39 +141,81 @@ export function ExploreScreen() {
               }}
             />
           ) : null}
-          {listings.data ? (
-            <ListingResults listings={listings.data} page={page} onPageChange={setPage} />
-          ) : null}
+          {listings.data ? <ListingResults key={resultsKey} listings={shown} /> : null}
         </section>
 
-        <section
-          aria-label="Mapa"
-          className={cn("relative min-h-0 flex-1", view === "mapa" ? "block" : "hidden md:block")}
-        >
+        <section aria-label="Mapa" className="relative min-h-0 min-w-0 flex-1">
           <ExploreMap
-            listings={listings.data ?? []}
+            listings={shown}
             selectedId={selected?.id ?? null}
             onSelect={setSelectedId}
+            fitKey={fitKey}
+            mapHandle={mapHandle}
+            onUserMove={() => setMapMoved(true)}
+            onLocateDenied={() => setLocateMessage("No pudimos usar tu ubicación. El mapa sigue en Valencia.")}
           />
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-[500] p-3 md:hidden">
-            <div className="pointer-events-auto rounded-2xl bg-paper/95 p-3 shadow-sm ring-1 ring-line backdrop-blur">
-              <div className="mb-2 flex items-center justify-between gap-3">
-                <h1 className="text-xl font-extrabold tracking-tight">Quédate con esto</h1>
-                <ViewToggle view={view} onChange={setView} />
-              </div>
-              {filters("mapa")}
-            </div>
+
+          <div className="absolute inset-x-0 top-0 z-[500] border-b border-line/80 bg-paper/95 px-3 py-2 backdrop-blur md:hidden">
+            <h1 className="sr-only">Quédate con esto</h1>
+            <ListingFilters
+              idPrefix="mapa"
+              variant="strip"
+              query={query}
+              type={type}
+              category={category}
+              onQueryChange={changeQuery}
+              onTypeChange={changeType}
+              onCategoryChange={changeCategory}
+            />
           </div>
-          {listings.data && listings.data.length === 0 ? (
-            <p className="pointer-events-none absolute inset-x-4 bottom-4 z-[500] rounded-2xl bg-surface/95 px-4 py-3 text-center text-sm font-semibold text-ink ring-1 ring-line md:bottom-6">
+
+          {mapMoved ? (
+            <button
+              type="button"
+              onClick={searchThisArea}
+              className="absolute left-1/2 top-28 z-[500] inline-flex h-10 -translate-x-1/2 cursor-pointer items-center rounded-full bg-ink px-4 text-sm font-bold text-white shadow-md md:top-3"
+            >
+              Buscar en esta zona
+            </button>
+          ) : null}
+
+          <button
+            type="button"
+            aria-label="Centrar en mi ubicación"
+            onClick={() => mapHandle.current?.locate()}
+            className="absolute right-3 bottom-44 z-[400] grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-surface text-primary shadow-md ring-1 ring-line md:bottom-4"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21" />
+            </svg>
+          </button>
+
+          {locateMessage ? (
+            <p className="absolute inset-x-4 bottom-44 z-[500] rounded-2xl bg-surface/95 px-4 py-3 text-center text-sm font-semibold text-ink ring-1 ring-line md:bottom-20 md:left-auto md:right-16 md:w-72">
+              {locateMessage}
+            </p>
+          ) : null}
+
+          {listings.isSuccess && shown.length === 0 ? (
+            <p className="pointer-events-none absolute inset-x-4 bottom-44 z-[500] rounded-2xl bg-surface/95 px-4 py-3 text-center text-sm font-semibold text-ink ring-1 ring-line md:bottom-6">
               Todavía no hay publicaciones en esta zona
             </p>
           ) : null}
+
           {selected ? (
             <ListingPeek
               listing={selected}
               onClose={() => setSelectedId(null)}
-              className="fixed inset-x-3 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-40 md:absolute md:inset-x-auto md:bottom-4 md:left-4 md:w-96"
+              className="absolute bottom-4 left-4 z-[500] hidden w-96 md:flex"
+            />
+          ) : null}
+
+          {listings.isSuccess ? (
+            <ListingSheet
+              listings={shown}
+              selected={selected}
+              onClearSelection={() => setSelectedId(null)}
             />
           ) : null}
         </section>
@@ -156,31 +224,12 @@ export function ExploreScreen() {
   );
 }
 
-function ViewToggle({
-  view,
-  onChange,
-}: {
-  view: "mapa" | "lista";
-  onChange: (view: "mapa" | "lista") => void;
-}) {
-  const next = view === "mapa" ? "lista" : "mapa";
-  return (
-    <button
-      type="button"
-      onClick={() => onChange(next)}
-      className="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full bg-primary px-4 text-sm font-bold text-white"
-    >
-      {view === "mapa" ? "Ver lista" : "Ver mapa"}
-    </button>
-  );
-}
-
 function ListSkeleton() {
   return (
     <div role="status" aria-live="polite" className="space-y-3">
       <span className="sr-only">Cargando publicaciones</span>
       {Array.from({ length: 4 }, (_, index) => (
-        <div key={index} className="h-32 animate-pulse rounded-2xl bg-line/80 motion-reduce:animate-none" />
+        <div key={index} className="h-44 animate-pulse rounded-2xl bg-line/80 motion-reduce:animate-none" />
       ))}
     </div>
   );

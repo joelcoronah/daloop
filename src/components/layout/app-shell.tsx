@@ -1,5 +1,6 @@
 import { BottomNav, BottomNavFallback } from "@/components/layout/bottom-nav";
 import { MainMode, MobileBrand } from "@/components/layout/shell-path";
+import { NetlifyBadgeLift } from "@/components/layout/netlify-badge";
 import { SiteHeader, SiteHeaderFallback } from "@/components/layout/site-header";
 import { Suspense, type ReactNode } from "react";
 
@@ -24,6 +25,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Suspense fallback={<BottomNavFallback />}>
         <BottomNav />
       </Suspense>
+      <NetlifyBadgeLift />
     </div>
   );
 }

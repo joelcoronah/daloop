@@ -1,59 +1,71 @@
 import { ListingTypeBadge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
-import { cn } from "@/lib/cn";
 import { CATEGORY_LABEL } from "@/lib/constants";
 import { formatShortDate } from "@/lib/format";
 import type { Listing } from "@/lib/types";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
-const PAGE_SIZE = 5;
+const BATCH = 6;
 
-export function ListingResults({
-  listings,
-  page,
-  onPageChange,
-}: {
-  listings: Listing[];
-  page: number;
-  onPageChange: (page: number) => void;
-}) {
+export function ListingResults({ listings }: { listings: Listing[] }) {
+  const [count, setCount] = useState(BATCH);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setCount(BATCH);
+  }, [listings]);
+
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || count >= listings.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setCount((current) => Math.min(current + BATCH, listings.length));
+        }
+      },
+      { rootMargin: "160px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [count, listings.length]);
+
   if (listings.length === 0) {
     return (
       <EmptyState
         title="Todavía no hay publicaciones en esta zona"
-        description="Prueba con otra búsqueda o con otro tipo."
+        description="Prueba con otra búsqueda, otro tipo o mueve el mapa."
       />
     );
   }
 
-  const pageCount = Math.ceil(listings.length / PAGE_SIZE);
-  const current = Math.min(page, pageCount);
-  const start = (current - 1) * PAGE_SIZE;
-  const visible = listings.slice(start, start + PAGE_SIZE);
+  const visible = listings.slice(0, count);
+  const remaining = listings.length - visible.length;
 
   return (
     <div>
       <p className="mb-3 text-sm font-semibold text-muted">
-        {start + 1}–{start + visible.length} de {listings.length}
+        {visible.length} de {listings.length}
       </p>
       <ul className="space-y-3">
         {visible.map((listing) => (
           <li key={listing.id}>
             <Link
               href={`/publicaciones/${listing.id}`}
-              className="flex min-h-11 cursor-pointer gap-3 rounded-2xl bg-surface p-3 ring-1 ring-line transition-colors duration-200 hover:bg-primary-soft/50 active:bg-primary-soft"
+              className="flex min-h-11 cursor-pointer gap-3 rounded-2xl bg-surface p-2.5 ring-1 ring-line transition-colors duration-200 hover:bg-primary-soft/50 active:bg-primary-soft"
             >
-              <span className="relative h-28 w-28 shrink-0 overflow-hidden rounded-xl bg-line">
-                <Image src={listing.photos[0]} alt="" fill sizes="112px" className="object-cover" />
+              <span className="relative size-40 shrink-0 overflow-hidden rounded-xl bg-line">
+                <Image src={listing.photos[0]} alt="" fill sizes="160px" className="object-cover" />
               </span>
-              <span className="min-w-0 py-0.5">
-                <span className="line-clamp-2 font-extrabold leading-snug">{listing.title}</span>
-                <span className="mt-1 flex flex-wrap items-center gap-2">
+              <span className="min-w-0 py-1">
+                <span className="block truncate font-extrabold leading-snug">{listing.title}</span>
+                <span className="mt-1.5 flex flex-wrap items-center gap-2">
                   <ListingTypeBadge type={listing.type} />
                   <span className="text-xs font-semibold text-muted">{CATEGORY_LABEL[listing.category]}</span>
                 </span>
-                <span className="mt-1 block text-sm text-muted">
+                <span className="mt-1 block truncate text-sm text-muted">
                   {listing.zone}, {listing.city} · {formatShortDate(listing.publishedAt)}
                 </span>
               </span>
@@ -61,33 +73,16 @@ export function ListingResults({
           </li>
         ))}
       </ul>
-      {pageCount > 1 ? (
-        <nav aria-label="Páginas" className="mt-4">
-          <ol className="flex flex-wrap justify-center gap-1.5">
-            {Array.from({ length: pageCount }, (_, index) => {
-              const number = index + 1;
-              const active = number === current;
-              return (
-                <li key={number}>
-                  <button
-                    type="button"
-                    aria-label={`Página ${number}`}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => onPageChange(number)}
-                    className={cn(
-                      "grid h-9 w-9 cursor-pointer place-items-center rounded-full text-sm font-bold transition-colors duration-200",
-                      active
-                        ? "bg-primary text-white"
-                        : "bg-surface text-ink ring-1 ring-line hover:bg-primary-soft",
-                    )}
-                  >
-                    {number}
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
+      {remaining > 0 ? (
+        <div ref={sentinelRef} className="mt-4 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setCount((current) => Math.min(current + BATCH, listings.length))}
+            className="inline-flex h-10 cursor-pointer items-center rounded-full bg-surface px-4 text-sm font-bold text-primary ring-1 ring-line"
+          >
+            Cargar más
+          </button>
+        </div>
       ) : null}
       <p className="mt-5 text-center text-sm">
         <Link href="/ranking" className="cursor-pointer font-bold text-primary">
