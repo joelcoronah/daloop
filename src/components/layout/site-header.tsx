@@ -34,7 +34,7 @@ export function SiteHeader() {
               href={link.href}
               aria-current={isActive(pathname, link.href) ? "page" : undefined}
               className={cn(
-                "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-muted",
+                "inline-flex min-h-11 cursor-pointer items-center rounded-full px-3 text-sm font-semibold text-muted",
                 isActive(pathname, link.href) && "bg-primary-soft text-primary",
               )}
             >
