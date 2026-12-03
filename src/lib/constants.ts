@@ -9,7 +9,7 @@ export const REPUTATION_LINE =
   "La reputación se gana al completar entregas y recibir buenas calificaciones.";
 
 /** Cuenta de demostración. Todas las personas de ejemplo usan esta contraseña. */
-export const DEMO_LOGIN = "camila@correo.cl";
+export const DEMO_LOGIN = "camila@correo.ve";
 export const DEMO_PASSWORD = "trueka123";
 
 /** Valencia, Venezuela. El mapa abre aquí si la persona no comparte su ubicación. */

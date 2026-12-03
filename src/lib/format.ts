@@ -1,5 +1,5 @@
 export function formatShortDate(iso: string): string {
-  return new Intl.DateTimeFormat("es-CL", {
+  return new Intl.DateTimeFormat("es-VE", {
     day: "numeric",
     month: "short",
   }).format(new Date(iso));

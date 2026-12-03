@@ -1,14 +1,13 @@
-import { ScreenIntro } from "@/components/layout/screen-intro";
+import { RegisterForm } from "@/components/auth/register-form";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 export const metadata: Metadata = { title: "Registro" };
 
 export default function RegisterPage() {
   return (
-    <ScreenIntro
-      eyebrow="Cuenta"
-      title="Crea tu cuenta"
-      description="Nombre, teléfono, correo, ciudad o zona y contraseña. Sin foto de perfil. El formulario es el siguiente paso de cuentas."
-    />
+    <Suspense fallback={<p className="px-4 py-6 text-sm font-semibold text-muted">Cargando el formulario…</p>}>
+      <RegisterForm />
+    </Suspense>
   );
 }

@@ -1,4 +1,4 @@
-import { ScreenIntro } from "@/components/layout/screen-intro";
+import { ListingDetail } from "@/components/listings/listing-detail";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
@@ -12,11 +12,10 @@ export default function ListingPage({
   return (
     <Suspense
       fallback={
-        <ScreenIntro
-          eyebrow="Publicación"
-          title="La ficha todavía no está armada"
-          description="En el siguiente paso vas a ver las fotos, el tipo, la zona aproximada y el botón Me interesa."
-        />
+        <div role="status" className="mx-auto w-full max-w-5xl px-4 py-6">
+          <span className="sr-only">Cargando la publicación</span>
+          <div className="h-72 animate-pulse rounded-3xl bg-line motion-reduce:animate-none" />
+        </div>
       }
     >
       <ListingBody params={params} />
@@ -26,12 +25,5 @@ export default function ListingPage({
 
 async function ListingBody({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-
-  return (
-    <ScreenIntro
-      eyebrow="Publicación"
-      title="La ficha todavía no está armada"
-      description={`En el siguiente paso vas a ver las fotos, el tipo, la zona aproximada y el botón Me interesa. Referencia: ${id}.`}
-    />
-  );
+  return <ListingDetail id={id} />;
 }

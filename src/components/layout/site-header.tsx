@@ -1,5 +1,6 @@
 "use client";
 
+import { LogoutButton } from "@/components/auth/logout-button";
 import { useCurrentUser } from "@/components/auth/use-current-user";
 import { Logo } from "@/components/layout/logo";
 import { ButtonLink } from "@/components/ui/button";
@@ -58,12 +59,15 @@ function SiteHeaderView({
         <div className="ml-auto flex items-center gap-2">
           <ButtonLink href="/publicar">Publicar</ButtonLink>
           {userName ? (
-            <Link
-              href="/perfil"
-              className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold"
-            >
-              {userName}
-            </Link>
+            <>
+              <Link
+                href="/perfil"
+                className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold"
+              >
+                {userName}
+              </Link>
+              <LogoutButton />
+            </>
           ) : (
             <ButtonLink href="/entrar" variant="secondary">
               Entrar

@@ -7,7 +7,8 @@ import L from "leaflet";
 import { MarkerClusterGroup } from "leaflet.markercluster";
 import "leaflet/dist/leaflet.css";
 import { useEffect, useRef, type RefObject } from "react";
-import { MapContainer, TileLayer, useMap } from "react-leaflet";
+import { TileLayer, useMap } from "react-leaflet";
+import { SafeMap } from "@/components/map/safe-map";
 
 const PIN_COLOR: Record<ListingType, string> = {
   regalo: "#18794c",
@@ -133,7 +134,20 @@ function MapBridge({
   }, [onUserMove, onLocateDenied]);
 
   useEffect(() => {
+    let cancelled = false;
+
+    function mapAlive() {
+      if (cancelled) return false;
+      try {
+        const container = map.getContainer();
+        return Boolean(container?.isConnected && map.getPane("overlayPane"));
+      } catch {
+        return false;
+      }
+    }
+
     function placeMarker(latitude: number, longitude: number) {
+      if (!mapAlive()) return;
       const marker = markerRef.current;
       if (marker) {
         marker.setLatLng([latitude, longitude]);
@@ -147,11 +161,13 @@ function MapBridge({
         fillOpacity: 1,
       });
       created.bindTooltip("Tú estás aquí");
+      if (!mapAlive()) return;
       created.addTo(map);
       markerRef.current = created;
     }
 
     function quietMove(latitude: number, longitude: number, zoom: number) {
+      if (!mapAlive()) return;
       ignoreMove.current = true;
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       map.setView([latitude, longitude], zoom, { animate: !reduceMotion });
@@ -230,6 +246,7 @@ function MapBridge({
     }
 
     return () => {
+      cancelled = true;
       container.removeEventListener("wheel", markZoom, { capture: true });
       container.removeEventListener("pointerdown", markZoom, { capture: true });
       map.off("dragend", onDragEnd);
@@ -237,7 +254,11 @@ function MapBridge({
       map.off("zoomend", onZoomEnd);
       mapHandle.current = null;
       if (markerRef.current) {
-        map.removeLayer(markerRef.current);
+        try {
+          map.removeLayer(markerRef.current);
+        } catch {
+          // El mapa ya se cerró.
+        }
         markerRef.current = null;
       }
     };
@@ -285,11 +306,10 @@ export default function ExploreMap({
   onLocateDenied: () => void;
 }) {
   return (
-    <MapContainer
+    <SafeMap
       center={[DEFAULT_MAP_CENTER.latitude, DEFAULT_MAP_CENTER.longitude]}
       zoom={DEFAULT_MAP_CENTER.zoom}
       className="h-full w-full"
-      scrollWheelZoom
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -303,6 +323,6 @@ export default function ExploreMap({
         onUserMove={onUserMove}
         onLocateDenied={onLocateDenied}
       />
-    </MapContainer>
+    </SafeMap>
   );
 }
