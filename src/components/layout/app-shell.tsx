@@ -3,6 +3,7 @@
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { Logo } from "@/components/layout/logo";
 import { SiteHeader } from "@/components/layout/site-header";
+import { cn } from "@/lib/cn";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
@@ -21,7 +22,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Logo />
         </div>
       ) : null}
-      <main id="contenido" className="flex-1 pb-20 md:pb-10">
+      <main
+        id="contenido"
+        className={cn("min-h-0 flex-1", pathname === "/" ? "overflow-hidden" : "overflow-y-auto pb-20 md:pb-10")}
+      >
         {children}
       </main>
       <BottomNav />

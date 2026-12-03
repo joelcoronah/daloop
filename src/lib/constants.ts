@@ -12,10 +12,11 @@ export const REPUTATION_LINE =
 export const DEMO_LOGIN = "camila@correo.cl";
 export const DEMO_PASSWORD = "trueka123";
 
+/** Valencia, Venezuela. El mapa abre aquí si la persona no comparte su ubicación. */
 export const DEFAULT_MAP_CENTER = {
-  latitude: -33.4489,
-  longitude: -70.6693,
-  zoom: 12,
+  latitude: 10.1621,
+  longitude: -68.0077,
+  zoom: 13,
 };
 
 export const PLACEHOLDER_PHOTO =
