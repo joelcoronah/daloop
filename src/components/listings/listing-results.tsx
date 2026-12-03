@@ -11,11 +11,13 @@ const BATCH = 6;
 
 export function ListingResults({ listings }: { listings: Listing[] }) {
   const [count, setCount] = useState(BATCH);
+  const [trackedListings, setTrackedListings] = useState(listings);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  if (trackedListings !== listings) {
+    setTrackedListings(listings);
     setCount(BATCH);
-  }, [listings]);
+  }
 
   useEffect(() => {
     const node = sentinelRef.current;

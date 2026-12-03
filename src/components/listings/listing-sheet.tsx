@@ -6,7 +6,7 @@ import { CATEGORY_LABEL } from "@/lib/constants";
 import type { Listing } from "@/lib/types";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 export function ListingSheet({
   listings,
@@ -18,12 +18,14 @@ export function ListingSheet({
   onClearSelection: () => void;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const [trackedSelection, setTrackedSelection] = useState(selected);
   const startY = useRef(0);
   const dragged = useRef(false);
 
-  useEffect(() => {
+  if (trackedSelection !== selected) {
+    setTrackedSelection(selected);
     if (selected) setExpanded(false);
-  }, [selected]);
+  }
 
   const preview = selected ?? listings[0] ?? null;
 

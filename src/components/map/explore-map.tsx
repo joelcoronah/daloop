@@ -110,7 +110,7 @@ function ListingMarkers({
 function MapBridge({
   listings,
   fitKey,
-  mapHandle,
+  mapHandle: mapHandleRef,
   onUserMove,
   onLocateDenied,
 }: {
@@ -122,11 +122,14 @@ function MapBridge({
 }) {
   const map = useMap();
   const listingsRef = useRef(listings);
-  listingsRef.current = listings;
   const onUserMoveRef = useRef(onUserMove);
   const onLocateDeniedRef = useRef(onLocateDenied);
   const ignoreMove = useRef(true);
   const markerRef = useRef<L.CircleMarker | null>(null);
+
+  useEffect(() => {
+    listingsRef.current = listings;
+  }, [listings]);
 
   useEffect(() => {
     onUserMoveRef.current = onUserMove;
@@ -176,7 +179,7 @@ function MapBridge({
       }, 450);
     }
 
-    mapHandle.current = {
+    mapHandleRef.current = {
       getBounds() {
         const bounds = map.getBounds();
         return {
@@ -252,7 +255,7 @@ function MapBridge({
       map.off("dragend", onDragEnd);
       map.off("zoomstart", onZoomStart);
       map.off("zoomend", onZoomEnd);
-      mapHandle.current = null;
+      mapHandleRef.current = null;
       if (markerRef.current) {
         try {
           map.removeLayer(markerRef.current);
@@ -262,7 +265,7 @@ function MapBridge({
         markerRef.current = null;
       }
     };
-  }, [map, mapHandle]);
+  }, [map, mapHandleRef]);
 
   useEffect(() => {
     ignoreMove.current = true;
