@@ -1,0 +1,63 @@
+"use client";
+
+import { useCurrentUser } from "@/components/auth/use-current-user";
+import { Logo } from "@/components/layout/logo";
+import { ButtonLink } from "@/components/ui/button";
+import { cn } from "@/lib/cn";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const links = [
+  { href: "/", label: "Explorar" },
+  { href: "/mis-publicaciones", label: "Mis publicaciones" },
+  { href: "/mensajes", label: "Mensajes" },
+  { href: "/ranking", label: "Ranking" },
+];
+
+function isActive(pathname: string, href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  const { data: user } = useCurrentUser();
+
+  return (
+    <header className="sticky top-0 z-20 hidden border-b border-line bg-surface/95 backdrop-blur md:block">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-6">
+        <Logo />
+        <nav aria-label="Principal" className="flex items-center gap-1">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={isActive(pathname, link.href) ? "page" : undefined}
+              className={cn(
+                "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-muted",
+                isActive(pathname, link.href) && "bg-primary-soft text-primary",
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="ml-auto flex items-center gap-2">
+          <ButtonLink href="/publicar">Publicar</ButtonLink>
+          {user ? (
+            <Link
+              href="/perfil"
+              className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold"
+            >
+              {user.name}
+            </Link>
+          ) : (
+            <ButtonLink href="/entrar" variant="secondary">
+              Entrar
+            </ButtonLink>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
