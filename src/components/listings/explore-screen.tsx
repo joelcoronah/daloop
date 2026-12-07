@@ -5,6 +5,7 @@ import { ListingResults } from "@/components/listings/listing-results";
 import { ListingSheet } from "@/components/listings/listing-sheet";
 import { ListingPeek } from "@/components/map/listing-peek";
 import type { ExploreMapHandle, MapBounds } from "@/components/map/explore-map";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { ErrorState } from "@/components/ui/empty-state";
 import { errorMessage, getListings } from "@/lib/api";
 import { queryKeys } from "@/lib/query-keys";
@@ -109,6 +110,16 @@ export function ExploreScreen() {
     setSelectedId(null);
   }
 
+  function clearFilters() {
+    setQuery("");
+    setDebouncedQuery("");
+    setType("todos");
+    setCategory("todas");
+    setArea(null);
+    setSelectedId(null);
+    setMapMoved(false);
+  }
+
   return (
     <div className="flex h-[calc(100dvh-4rem-env(safe-area-inset-bottom))] flex-col md:h-[calc(100dvh-4rem)]">
       <div className="hidden shrink-0 border-b-2 border-ink bg-paper px-4 py-2.5 md:block">
@@ -201,9 +212,10 @@ export function ExploreScreen() {
           ) : null}
 
           {listings.isSuccess && shown.length === 0 ? (
-            <p className="frame-pop pointer-events-none absolute inset-x-4 bottom-48 z-[500] px-4 py-3 text-center text-sm font-semibold text-ink md:bottom-6">
-              Todavía no hay publicaciones en esta zona
-            </p>
+            <MapEmptyNotice
+              hasFilters={debouncedQuery.trim() !== "" || type !== "todos" || category !== "todas" || area !== null}
+              onClear={clearFilters}
+            />
           ) : null}
 
           {selected ? (
@@ -241,6 +253,48 @@ function ListSkeleton() {
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+const MAP_SEARCH_IDS = ["mapa-buscar", "escritorio-buscar"];
+
+/** Devuelve el foco al buscador visible cuando el aviso que tenía el foco desaparece. */
+function focusSearchInput() {
+  const input = MAP_SEARCH_IDS.map((id) => document.getElementById(id)).find(
+    (node) => node instanceof HTMLInputElement && node.offsetParent !== null,
+  );
+  if (input instanceof HTMLInputElement) input.focus();
+}
+
+function MapEmptyNotice({
+  hasFilters,
+  onClear,
+}: {
+  hasFilters: boolean;
+  onClear: () => void;
+}) {
+  function runAndMoveFocus(action: () => void) {
+    action();
+    requestAnimationFrame(focusSearchInput);
+  }
+
+  return (
+    <div className="frame-pop absolute inset-x-4 bottom-48 z-[500] flex flex-col items-center gap-3 px-4 py-3 text-center text-sm font-semibold text-ink md:bottom-6 md:flex-row md:justify-center md:text-left">
+      <p role="status">Todavía no hay publicaciones en esta zona</p>
+      {hasFilters ? (
+        <Button
+          variant="secondary"
+          onClick={() => runAndMoveFocus(onClear)}
+          className="shrink-0"
+        >
+          Quitar filtros
+        </Button>
+      ) : (
+        <ButtonLink href="/publicar" variant="secondary" className="shrink-0">
+          Publicar algo
+        </ButtonLink>
+      )}
     </div>
   );
 }
