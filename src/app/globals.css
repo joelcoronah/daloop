@@ -73,9 +73,12 @@ body {
   color: var(--color-ink);
 }
 
-:focus-visible {
-  outline: 3px solid var(--color-ink);
-  outline-offset: 3px;
+/* En @layer base para que cada componente pueda ajustar el color del foco (p. ej. sobre la barra de tinta). */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
 }
 
 /* Foco sobre fondos de color (pines, chips activos, FAB): tinta con halo blanco. */

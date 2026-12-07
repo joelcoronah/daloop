@@ -35,29 +35,37 @@ function BottomNavView({ pathname }: { pathname: string | null }) {
   return (
     <nav
       aria-label="Principal"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-ink bg-ink md:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <ul className="grid grid-cols-4">
         {items.map((item) => {
           const active = pathname ? isActive(pathname, item.href) : false;
           const Icon = item.icon;
+          const publish = item.href === "/publicar";
           return (
             <li key={item.href}>
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-16 cursor-pointer flex-col items-center justify-center gap-1 text-xs font-semibold text-muted transition-opacity duration-150 active:opacity-70",
-                  active && "text-primary",
+                  "group flex min-h-16 cursor-pointer flex-col items-center justify-center gap-0.5 text-xs font-bold focus-visible:outline-accent",
+                  active ? "text-accent" : "text-nav-muted",
                 )}
               >
-                {item.href === "/publicar" ? (
-                  <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-white">
-                    <Icon className="h-4 w-4" />
+                {publish ? (
+                  <span className="-mt-5 grid h-12 w-12 place-items-center rounded-2xl bg-accent text-ink shadow-[0_0_0_2px_var(--color-ink),3px_3px_0_#000] ring-4 ring-ink transition-transform duration-150 group-active:scale-95">
+                    <Icon className="h-6 w-6" />
                   </span>
                 ) : (
-                  <Icon className="h-6 w-6" />
+                  <span
+                    className={cn(
+                      "grid h-8 w-14 place-items-center rounded-full transition-colors duration-150",
+                      active && "bg-accent/20",
+                    )}
+                  >
+                    <Icon className="h-6 w-6" />
+                  </span>
                 )}
                 {item.label}
               </Link>
