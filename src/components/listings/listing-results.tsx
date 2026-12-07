@@ -1,4 +1,5 @@
 import { ListingTypeBadge } from "@/components/ui/badge";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { CATEGORY_LABEL } from "@/lib/constants";
 import { formatShortDate } from "@/lib/format";
@@ -39,6 +40,11 @@ export function ListingResults({ listings }: { listings: Listing[] }) {
       <EmptyState
         title="Todavía no hay publicaciones en esta zona"
         description="Prueba con otra búsqueda, otro tipo o mueve el mapa."
+        action={
+          <ButtonLink href="/publicar" variant="secondary">
+            Publicar algo
+          </ButtonLink>
+        }
       />
     );
   }
@@ -56,13 +62,13 @@ export function ListingResults({ listings }: { listings: Listing[] }) {
           <li key={listing.id}>
             <Link
               href={`/publicaciones/${listing.id}`}
-              className="flex min-h-11 cursor-pointer gap-3 rounded-2xl bg-surface p-2.5 ring-1 ring-line transition-colors duration-200 hover:bg-primary-soft/50 active:bg-primary-soft"
+              className="frame flex min-h-11 cursor-pointer gap-3 p-2.5 transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0"
             >
-              <span className="relative size-40 shrink-0 overflow-hidden rounded-xl bg-line">
-                <Image src={listing.photos[0]} alt="" fill sizes="160px" className="object-cover" />
+              <span className="relative size-28 shrink-0 overflow-hidden rounded-[0.9rem] bg-line">
+                <Image src={listing.photos[0]} alt="" fill sizes="112px" className="object-cover" />
               </span>
               <span className="min-w-0 py-1">
-                <span className="block truncate font-extrabold leading-snug">{listing.title}</span>
+                <span className="line-clamp-2 text-[1.0625rem] font-extrabold leading-snug">{listing.title}</span>
                 <span className="mt-1.5 flex flex-wrap items-center gap-2">
                   <ListingTypeBadge type={listing.type} />
                   <span className="text-xs font-semibold text-muted">{CATEGORY_LABEL[listing.category]}</span>
@@ -77,13 +83,12 @@ export function ListingResults({ listings }: { listings: Listing[] }) {
       </ul>
       {remaining > 0 ? (
         <div ref={sentinelRef} className="mt-4 flex justify-center">
-          <button
-            type="button"
+          <Button
+            variant="secondary"
             onClick={() => setCount((current) => Math.min(current + BATCH, listings.length))}
-            className="inline-flex h-10 cursor-pointer items-center rounded-full bg-surface px-4 text-sm font-bold text-primary ring-1 ring-line"
           >
             Cargar más
-          </button>
+          </Button>
         </div>
       ) : null}
       <p className="mt-5 text-center text-sm">

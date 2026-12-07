@@ -1,6 +1,11 @@
 import { cn } from "@/lib/cn";
 import { CATEGORIES, CATEGORY_LABEL, LISTING_TYPE_LABEL, LISTING_TYPES } from "@/lib/constants";
 import type { ListingCategory, ListingType } from "@/lib/types";
+import { TypeIcon } from "@/components/ui/type-icon";
+
+const CHIP_BASE =
+  "inline-flex h-10 shrink-0 cursor-pointer items-center rounded-full px-3.5 text-sm font-extrabold ring-2 ring-ink transition-colors duration-150";
+const CHIP_PRESSED = "shadow-[2px_2px_0_var(--color-ink)]";
 
 export function ListingFilters({
   idPrefix,
@@ -27,8 +32,20 @@ export function ListingFilters({
   const chips = <FilterChips type={type} category={category} onTypeChange={onTypeChange} onCategoryChange={onCategoryChange} />;
 
   return (
-    <div className={cn(variant === "inline" ? "flex min-w-0 flex-1 items-center gap-2" : "space-y-1.5", className)}>
-      <div className={cn(variant === "inline" && "w-52 shrink-0")}>
+    <div className={cn(variant === "inline" ? "flex min-w-0 flex-1 items-center gap-2" : "space-y-2", className)}>
+      <div className={cn("relative", variant === "inline" && "w-52 shrink-0")}>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.2}
+          strokeLinecap="round"
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-muted"
+        >
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4 4" />
+        </svg>
         <label htmlFor={searchId} className="sr-only">
           Buscar publicaciones
         </label>
@@ -38,12 +55,12 @@ export function ListingFilters({
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder="Buscar en tu zona"
           autoComplete="off"
-          className="h-9 w-full rounded-full bg-surface px-3 text-sm ring-1 ring-line"
+          className="h-11 w-full rounded-full bg-surface pr-4 pl-11 text-base font-semibold shadow-card ring-2 ring-ink placeholder:font-medium placeholder:text-muted"
         />
       </div>
       <div
         className={cn(
-          "flex gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          "flex gap-2 overflow-x-auto px-0.5 pt-0.5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           variant === "inline" && "min-w-0 flex-1",
         )}
         role="group"
@@ -79,19 +96,27 @@ function FilterChips({
             aria-pressed={selected}
             onClick={() => onTypeChange(item)}
             className={cn(
-              "inline-flex h-8 shrink-0 cursor-pointer items-center rounded-full px-3 text-sm font-bold transition-opacity duration-150 active:opacity-80",
-              selected && item === "todos" && "bg-primary text-white",
-              selected && item === "regalo" && "bg-regalo text-white",
-              selected && item === "trueque" && "bg-trueque text-white",
-              selected && item === "prestamo" && "bg-prestamo text-white",
-              !selected && "bg-surface text-ink ring-1 ring-line",
+              CHIP_BASE,
+              "gap-1.5",
+              selected && CHIP_PRESSED,
+              selected && "on-color text-white",
+              selected && item === "todos" && "bg-ink",
+              selected && item === "regalo" && "bg-regalo",
+              selected && item === "trueque" && "bg-trueque",
+              selected && item === "prestamo" && "bg-prestamo",
+              !selected && "bg-surface",
+              !selected && item === "todos" && "text-ink",
+              !selected && item === "regalo" && "text-regalo",
+              !selected && item === "trueque" && "text-trueque",
+              !selected && item === "prestamo" && "text-prestamo",
             )}
           >
+            {item === "todos" ? null : <TypeIcon type={item} className="h-4 w-4" />}
             {item === "todos" ? "Todos" : LISTING_TYPE_LABEL[item]}
           </button>
         );
       })}
-      <span className="mx-0.5 w-px shrink-0 self-stretch bg-line" aria-hidden="true" />
+      <span className="mx-0.5 w-0.5 shrink-0 self-stretch rounded-full bg-ink/20" aria-hidden="true" />
       <FilterChip selected={category === "todas"} onClick={() => onCategoryChange("todas")}>
         Todas
       </FilterChip>
@@ -119,8 +144,8 @@ function FilterChip({
       aria-pressed={selected}
       onClick={onClick}
       className={cn(
-        "inline-flex h-8 shrink-0 cursor-pointer items-center rounded-full px-3 text-sm font-bold transition-opacity duration-150 active:opacity-80",
-        selected ? "bg-primary text-white" : "bg-surface text-ink ring-1 ring-line",
+        CHIP_BASE,
+        selected ? cn("bg-primary-soft text-primary-strong", CHIP_PRESSED) : "bg-surface text-muted",
       )}
     >
       {children}

@@ -9,7 +9,7 @@ export function MobileBrand() {
   if (pathname === "/") return null;
 
   return (
-    <div className="sticky top-0 z-20 flex h-14 items-center border-b border-line bg-surface/95 px-4 backdrop-blur md:hidden">
+    <div className="sticky top-0 z-20 flex h-14 items-center border-b-2 border-ink bg-paper px-4 md:hidden">
       <Logo />
     </div>
   );
