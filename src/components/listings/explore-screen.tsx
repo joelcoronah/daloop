@@ -16,7 +16,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 const ExploreMap = dynamic(() => import("@/components/map/explore-map"), {
   ssr: false,
   loading: () => (
-    <div role="status" className="h-full w-full animate-pulse bg-line/80 motion-reduce:animate-none">
+    <div role="status" className="skeleton h-full w-full">
       <span className="sr-only">Cargando mapa</span>
     </div>
   ),
@@ -111,9 +111,9 @@ export function ExploreScreen() {
 
   return (
     <div className="flex h-[calc(100dvh-4rem-env(safe-area-inset-bottom))] flex-col md:h-[calc(100dvh-4rem)]">
-      <div className="hidden shrink-0 border-b border-line px-4 py-2 md:block">
+      <div className="hidden shrink-0 border-b-2 border-ink bg-paper px-4 py-2.5 md:block">
         <div className="flex items-center gap-3">
-          <h1 className="shrink-0 text-xl font-extrabold tracking-tight">Quédate con esto</h1>
+          <h1 className="shrink-0 font-display text-xl font-extrabold tracking-tight">Quédate con esto</h1>
           <ListingFilters
             idPrefix="escritorio"
             variant="inline"
@@ -130,7 +130,7 @@ export function ExploreScreen() {
       <div className="flex min-h-0 flex-1">
         <section
           aria-label="Publicaciones"
-          className="hidden min-h-0 w-[36rem] shrink-0 flex-col overflow-y-auto border-r border-line px-4 py-4 md:flex"
+          className="hidden min-h-0 w-[36rem] shrink-0 flex-col overflow-y-auto border-r-2 border-ink px-4 py-4 md:flex"
         >
           {listings.isPending ? <ListSkeleton /> : null}
           {listings.isError ? (
@@ -155,7 +155,7 @@ export function ExploreScreen() {
             onLocateDenied={() => setLocateMessage("No pudimos usar tu ubicación. El mapa sigue en Valencia.")}
           />
 
-          <div className="absolute inset-x-0 top-0 z-[500] border-b border-line/80 bg-paper/95 px-3 py-2 backdrop-blur md:hidden">
+          <div className="absolute inset-x-0 top-0 z-[500] border-b-2 border-ink bg-paper px-3 pt-3 pb-2 md:hidden">
             <h1 className="sr-only">Quédate con esto</h1>
             <ListingFilters
               idPrefix="mapa"
@@ -173,7 +173,7 @@ export function ExploreScreen() {
             <button
               type="button"
               onClick={searchThisArea}
-              className="absolute left-1/2 top-28 z-[500] inline-flex h-10 -translate-x-1/2 cursor-pointer items-center rounded-full bg-ink px-4 text-sm font-bold text-white shadow-md md:top-3"
+              className="on-color absolute left-1/2 top-32 z-[500] inline-flex h-11 -translate-x-1/2 cursor-pointer items-center rounded-full bg-ink px-5 text-sm font-extrabold text-white shadow-pop md:top-3"
             >
               Buscar en esta zona
             </button>
@@ -183,22 +183,25 @@ export function ExploreScreen() {
             type="button"
             aria-label="Centrar en mi ubicación"
             onClick={() => mapHandle.current?.locate()}
-            className="absolute right-3 bottom-44 z-[400] grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-surface text-primary shadow-md ring-1 ring-line md:bottom-4"
+            className="absolute right-3 bottom-48 z-[400] grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-surface text-primary shadow-pop ring-2 ring-ink md:bottom-4"
           >
-            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="3" />
               <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21" />
             </svg>
           </button>
 
           {locateMessage ? (
-            <p className="absolute inset-x-4 bottom-44 z-[500] rounded-2xl bg-surface/95 px-4 py-3 text-center text-sm font-semibold text-ink ring-1 ring-line md:bottom-20 md:left-auto md:right-16 md:w-72">
+            <p
+              role="status"
+              className="frame-pop absolute inset-x-4 bottom-48 z-[500] px-4 py-3 text-center text-sm font-semibold text-ink md:bottom-20 md:left-auto md:right-16 md:w-72"
+            >
               {locateMessage}
             </p>
           ) : null}
 
           {listings.isSuccess && shown.length === 0 ? (
-            <p className="pointer-events-none absolute inset-x-4 bottom-44 z-[500] rounded-2xl bg-surface/95 px-4 py-3 text-center text-sm font-semibold text-ink ring-1 ring-line md:bottom-6">
+            <p className="frame-pop pointer-events-none absolute inset-x-4 bottom-48 z-[500] px-4 py-3 text-center text-sm font-semibold text-ink md:bottom-6">
               Todavía no hay publicaciones en esta zona
             </p>
           ) : null}
@@ -229,7 +232,14 @@ function ListSkeleton() {
     <div role="status" aria-live="polite" className="space-y-3">
       <span className="sr-only">Cargando publicaciones</span>
       {Array.from({ length: 4 }, (_, index) => (
-        <div key={index} className="h-44 animate-pulse rounded-2xl bg-line/80 motion-reduce:animate-none" />
+        <div key={index} className="frame flex gap-3 p-2.5">
+          <div className="skeleton size-28 shrink-0 rounded-[0.9rem]" />
+          <div className="flex-1 space-y-2 py-1">
+            <div className="skeleton h-4 w-4/5 rounded-full" />
+            <div className="skeleton h-6 w-24 rounded-full" />
+            <div className="skeleton h-3 w-3/5 rounded-full" />
+          </div>
+        </div>
       ))}
     </div>
   );
