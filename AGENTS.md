@@ -29,7 +29,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Cambios quirúrgicos: no reformatees ni reescribas código que no forma parte de la tarea.
 - Sigue las convenciones del repo.
 - Para React y Next.js, aplica vercel-react-best-practices y vercel-composition-patterns.
-- Para UI nueva, usa impeccable o frontend-design solo si no hay un sistema de diseño que respetar. En Daloop se respeta la paleta existente: verde oscuro, fondo crema y los colores de tipo.
+- Para UI nueva, usa impeccable o frontend-design solo si no hay un sistema de diseño que respetar. En Daloop se respeta la paleta 'Mercado de barrio' y la tipografía de títulos (Bricolage Grotesque en `font-display`) definidas en `src/app/globals.css`: verde botella, fondo crema melocotón, lima como acento, contornos de tinta y los colores de tipo (Regalo magenta, Trueque naranja tostado, Préstamo violeta). No la reviertas a la paleta anterior.
 - Cada componente o pantalla nueva debe cubrir estados de carga, error y vacío, doble envío de formularios, datos nulos o inesperados, foco y teclado, y responsive.
 - Añade un test por cada uno de esos casos que aplique. Hoy no hay runner de tests en el proyecto; no inventes uno ni declares esos casos cubiertos.
 - Prohibido usar `any`, `@ts-ignore` o `eslint-disable` sin justificarlo en el mismo cambio.
