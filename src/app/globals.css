@@ -1,23 +1,67 @@
 @import "tailwindcss";
 
+/* Daloop · paleta "Mercado de barrio": contornos de tinta, sombras duras y lima como acento. */
 @theme inline {
-  --color-paper: #f4f1eb;
-  --color-surface: #fffcf8;
-  --color-ink: #1c1917;
-  --color-muted: #57534e;
-  --color-line: #e6e0d6;
-  --color-primary: #1b6b4a;
-  --color-primary-strong: #145538;
-  --color-primary-soft: #e4f3ea;
-  --color-regalo: #18794c;
-  --color-regalo-soft: #e3f6eb;
-  --color-trueque: #c2410c;
-  --color-trueque-soft: #ffefe6;
-  --color-prestamo: #1d4ed8;
-  --color-prestamo-soft: #e7eeff;
-  --color-danger: #b42318;
-  --color-danger-soft: #fdeceb;
+  --color-paper: #fff6e9;
+  --color-surface: #ffffff;
+  --color-ink: #14201b;
+  --color-muted: #4c5650;
+  --color-line: #eadfcb;
+  --color-line-strong: #14201b;
+  --color-primary: #0a5c45;
+  --color-primary-strong: #063f30;
+  --color-primary-soft: #d4f5e4;
+  --color-accent: #c8f169;
+  --color-accent-soft: #effbd2;
+  --color-nav-muted: #c9d1cc;
+  --color-regalo: #c2185b;
+  --color-regalo-soft: #ffe1ec;
+  --color-trueque: #a94400;
+  --color-trueque-soft: #fff0dc;
+  --color-prestamo: #5b3fd1;
+  --color-prestamo-soft: #ebe6ff;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fde8e6;
   --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1rem;
+  --radius-control: 999px;
+  --shadow-card: 3px 3px 0 var(--color-ink);
+  --shadow-pop: 4px 4px 0 var(--color-ink);
+  --shadow-press: 0 3px 0 var(--color-ink);
+}
+
+/* Superficie con contorno de tinta de 2 px y sombra dura: tarjetas, cajas y hojas. */
+@utility frame {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: 0 0 0 2px var(--color-ink), var(--shadow-card);
+}
+
+@utility frame-pop {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: 0 0 0 2px var(--color-ink), var(--shadow-pop);
+}
+
+@utility skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-line) 0%,
+    color-mix(in srgb, var(--color-line) 45%, white) 50%,
+    var(--color-line) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
 }
 
 html {
@@ -30,8 +74,14 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Foco sobre fondos de color (pines, chips activos, FAB): tinta con halo blanco. */
+.on-color:focus-visible {
+  outline-color: var(--color-ink);
+  box-shadow: 0 0 0 2px white;
 }
 
 .skip-link {
@@ -51,16 +101,23 @@ body {
   transform: none;
 }
 
-.leaflet-container {
-  height: 100%;
-  width: 100%;
-  z-index: 0;
-  font-family: inherit;
-  background: var(--color-line);
+/* En @layer base para que utilidades como h-44 puedan fijar la altura del mini-mapa. */
+@layer base {
+  .leaflet-container {
+    height: 100%;
+    width: 100%;
+    z-index: 0;
+    font-family: inherit;
+    background: var(--color-line);
+  }
 }
 
 .leaflet-container img {
   max-width: none;
+}
+
+.leaflet-tile-pane {
+  filter: grayscale(0.85) contrast(0.95) brightness(1.06);
 }
 
 .leaflet-div-icon.daloop-pin,
