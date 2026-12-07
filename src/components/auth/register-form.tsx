@@ -30,6 +30,7 @@ export function RegisterForm() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (account.isPending) return;
     account.mutate({ name, phone, email, city, zone, password });
   }
 

@@ -27,6 +27,7 @@ export function LoginForm() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (session.isPending) return;
     session.mutate({ identifier, password });
   }
 

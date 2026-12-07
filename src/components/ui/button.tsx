@@ -1,7 +1,7 @@
 import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/cn";
 import Link from "next/link";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger" | "accent";
 
@@ -16,6 +16,11 @@ const variants: Record<Variant, string> = {
   danger: "bg-danger text-white hover:brightness-95 active:translate-y-px",
   accent: cn("bg-accent text-ink hover:brightness-95", outlined),
 };
+
+/** Evita el doble envío sin usar `disabled`, que aplica los estilos de deshabilitado y quita el foco. */
+function preventWhileLoading(event: MouseEvent<HTMLButtonElement>) {
+  event.preventDefault();
+}
 
 const base =
   "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-base font-extrabold transition duration-150 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-line disabled:text-muted disabled:shadow-none aria-busy:cursor-progress";
@@ -38,8 +43,10 @@ export function Button({
       type={type}
       className={buttonClass(variant, className)}
       {...props}
-      disabled={disabled || loading}
+      disabled={disabled}
+      aria-disabled={loading || undefined}
       aria-busy={loading || props["aria-busy"]}
+      onClick={loading ? preventWhileLoading : props.onClick}
     >
       {loading ? <Spinner /> : null}
       {children}
