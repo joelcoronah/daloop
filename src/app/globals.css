@@ -126,18 +126,111 @@ body {
   border: none;
 }
 
-.daloop-cluster-dot {
+/* Pines: el tipo se distingue por forma + icono + color. */
+.pin {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 2px solid white;
-  background: var(--color-primary);
+  width: 34px;
+  height: 34px;
   color: white;
-  font-size: 0.85rem;
+  transition: transform 150ms ease;
+}
+
+.pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--pin);
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+
+.pin svg {
+  position: relative;
+  width: 17px;
+  height: 17px;
+}
+
+.pin--regalo {
+  --pin: var(--color-regalo);
+}
+
+.pin--regalo::before {
+  border-radius: 999px;
+}
+
+.pin--trueque {
+  --pin: var(--color-trueque);
+}
+
+.pin--trueque::before {
+  border-radius: 7px;
+  transform: rotate(45deg) scale(0.86);
+}
+
+.pin--prestamo {
+  --pin: var(--color-prestamo);
+}
+
+.pin--prestamo::before {
+  border-radius: 9px;
+}
+
+.pin--selected {
+  transform: scale(1.3);
+  z-index: 1000;
+}
+
+.pin--selected::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  z-index: -1;
+  border-radius: 999px;
+  border: 3px solid var(--color-ink);
+  background: rgb(255 255 255 / 0.35);
+}
+
+.user-location {
+  stroke: var(--color-primary);
+}
+
+.cluster {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 2.5px solid var(--color-ink);
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 800;
-  box-shadow: 0 1px 4px rgba(28, 25, 23, 0.35);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.cluster--lg {
+  width: 52px;
+  height: 52px;
+  font-size: 1rem;
+}
+
+/* Zona aproximada del mini-mapa. */
+.zone-regalo {
+  stroke: var(--color-regalo);
+  fill: var(--color-regalo);
+}
+
+.zone-trueque {
+  stroke: var(--color-trueque);
+  fill: var(--color-trueque);
+}
+
+.zone-prestamo {
+  stroke: var(--color-prestamo);
+  fill: var(--color-prestamo);
 }
 
 @media (prefers-reduced-motion: reduce) {

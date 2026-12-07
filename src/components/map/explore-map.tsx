@@ -9,12 +9,7 @@ import "leaflet/dist/leaflet.css";
 import { useEffect, useRef, type RefObject } from "react";
 import { TileLayer, useMap } from "react-leaflet";
 import { SafeMap } from "@/components/map/safe-map";
-
-const PIN_COLOR: Record<ListingType, string> = {
-  regalo: "#18794c",
-  trueque: "#c2410c",
-  prestamo: "#1d4ed8",
-};
+import { typeIconSvg } from "@/components/ui/type-icon";
 
 export type MapBounds = {
   north: number;
@@ -29,22 +24,23 @@ export type ExploreMapHandle = {
 };
 
 function pinIcon(type: ListingType, selected: boolean) {
-  const color = PIN_COLOR[type];
-  const size = selected ? 30 : 22;
+  const size = 34;
   return L.divIcon({
     className: "daloop-pin",
-    html: `<span style="display:block;width:${size}px;height:${size}px;border-radius:999px;background:${color};border:2px solid #fff;box-shadow:0 0 0 ${selected ? 3 : 0}px ${color},0 1px 4px rgba(28,25,23,.35)"></span>`,
+    html: `<span class="pin pin--${type}${selected ? " pin--selected" : ""}">${typeIconSvg(type)}</span>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
   });
 }
 
 function clusterIcon(count: number) {
+  const large = count >= 10;
+  const size = large ? 52 : 42;
   return L.divIcon({
     className: "daloop-cluster",
-    html: `<span class="daloop-cluster-dot">${count}</span>`,
-    iconSize: [36, 36],
-    iconAnchor: [18, 18],
+    html: `<span class="cluster${large ? " cluster--lg" : ""}">${count}</span>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
   });
 }
 
@@ -158,7 +154,7 @@ function MapBridge({
       }
       const created = L.circleMarker([latitude, longitude], {
         radius: 8,
-        color: "#1b6b4a",
+        className: "user-location",
         weight: 3,
         fillColor: "#ffffff",
         fillOpacity: 1,
