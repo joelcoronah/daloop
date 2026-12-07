@@ -15,13 +15,13 @@ export function ListingPeek({
   className?: string;
 }) {
   return (
-    <article className={cn("flex gap-3 rounded-2xl bg-surface p-3 shadow-lg ring-1 ring-line", className)}>
+    <article className={cn("frame-pop flex gap-3 p-3", className)}>
       <Link href={`/publicaciones/${listing.id}`} className="flex min-w-0 flex-1 gap-3">
-        <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-line">
+        <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[0.9rem] bg-line">
           <Image src={listing.photos[0]} alt="" fill sizes="96px" className="object-cover" />
         </span>
         <span className="min-w-0 py-0.5">
-          <span className="line-clamp-2 font-extrabold leading-snug">{listing.title}</span>
+          <span className="line-clamp-2 text-[1.0625rem] font-extrabold leading-snug">{listing.title}</span>
           <span className="mt-1 flex flex-wrap items-center gap-2">
             <ListingTypeBadge type={listing.type} />
             <span className="text-xs font-semibold text-muted">{CATEGORY_LABEL[listing.category]}</span>

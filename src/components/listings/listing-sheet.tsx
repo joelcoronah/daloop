@@ -33,8 +33,8 @@ export function ListingSheet({
     <div
       className={
         expanded
-          ? "absolute inset-x-0 bottom-0 top-28 z-[450] flex flex-col rounded-t-3xl bg-paper shadow-[0_-8px_24px_rgba(28,25,23,.12)] ring-1 ring-line md:hidden"
-          : "absolute inset-x-0 bottom-0 z-[450] flex h-40 flex-col rounded-t-3xl bg-paper shadow-[0_-8px_24px_rgba(28,25,23,.12)] ring-1 ring-line md:hidden"
+          ? "absolute inset-x-0 bottom-0 top-28 z-[450] flex flex-col rounded-t-[1.75rem] bg-paper shadow-[0_-2px_0_var(--color-ink),0_-10px_30px_rgba(20,32,27,.16)] md:hidden"
+          : "absolute inset-x-0 bottom-0 z-[450] flex h-44 flex-col rounded-t-[1.75rem] bg-paper shadow-[0_-2px_0_var(--color-ink),0_-10px_30px_rgba(20,32,27,.16)] md:hidden"
       }
     >
       <button
@@ -64,10 +64,12 @@ export function ListingSheet({
         }}
         className="flex w-full cursor-pointer flex-col items-center px-4 pt-2"
       >
-        <span className="h-1.5 w-10 rounded-full bg-line" />
-        <span className="py-2 text-sm font-extrabold">
-          Quédate con esto · {listings.length}{" "}
-          {listings.length === 1 ? "publicación" : "publicaciones"}
+        <span className="h-1.5 w-12 rounded-full bg-line-strong/50" />
+        <span className="flex w-full items-center justify-between gap-2 py-2">
+          <span className="font-display text-lg font-extrabold tracking-tight">Quédate con esto</span>
+          <span className="rounded-full bg-accent px-2.5 py-0.5 text-sm font-extrabold text-ink shadow-[0_0_0_2px_var(--color-ink)]">
+            {listings.length} {listings.length === 1 ? "publicación" : "publicaciones"}
+          </span>
         </span>
       </button>
       {expanded ? (
@@ -75,13 +77,13 @@ export function ListingSheet({
           <ListingResults listings={listings} />
         </div>
       ) : preview ? (
-        <div className="flex items-center gap-2 px-3 pb-3">
+        <div className="frame mx-3 mb-3 flex items-center gap-2 p-2">
           <Link href={`/publicaciones/${preview.id}`} className="flex min-w-0 flex-1 items-center gap-3">
-            <span className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-line">
-              <Image src={preview.photos[0]} alt="" fill sizes="64px" className="object-cover" />
+            <span className="relative size-[4.5rem] shrink-0 overflow-hidden rounded-[0.9rem] bg-line">
+              <Image src={preview.photos[0]} alt="" fill sizes="72px" className="object-cover" />
             </span>
             <span className="min-w-0">
-              <span className="block truncate font-extrabold">{preview.title}</span>
+              <span className="block truncate text-[1.0625rem] font-extrabold">{preview.title}</span>
               <span className="mt-0.5 flex items-center gap-2">
                 <ListingTypeBadge type={preview.type} />
                 <span className="truncate text-xs font-semibold text-muted">
@@ -98,7 +100,7 @@ export function ListingSheet({
               type="button"
               aria-label="Cerrar"
               onClick={onClearSelection}
-              className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink"
+              className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink hover:bg-primary-soft"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M6 6l12 12M18 6 6 18" />
