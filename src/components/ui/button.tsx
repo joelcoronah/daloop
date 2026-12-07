@@ -2,17 +2,22 @@ import { cn } from "@/lib/cn";
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "accent";
+
+/* Contorno de tinta de 2 px + sombra dura que se aplasta al presionar. */
+const outlined =
+  "shadow-[0_0_0_2px_var(--color-ink),0_3px_0_var(--color-ink)] active:translate-y-[2px] active:shadow-[0_0_0_2px_var(--color-ink),0_1px_0_var(--color-ink)]";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-primary text-white hover:bg-primary-strong",
-  secondary: "bg-surface text-ink ring-1 ring-line hover:bg-primary-soft",
-  ghost: "bg-transparent text-ink hover:bg-primary-soft",
-  danger: "bg-danger text-white hover:opacity-90",
+  primary: cn("bg-primary text-white hover:bg-primary-strong active:bg-primary-strong", outlined),
+  secondary: cn("bg-surface text-ink hover:bg-primary-soft", outlined),
+  ghost: "bg-transparent text-primary hover:bg-primary-soft active:translate-y-px",
+  danger: "bg-danger text-white hover:brightness-95 active:translate-y-px",
+  accent: cn("bg-accent text-ink hover:brightness-95", outlined),
 };
 
 const base =
-  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-sm font-bold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-base font-extrabold transition duration-150 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-line disabled:text-muted disabled:shadow-none aria-busy:cursor-progress";
 
 export function buttonClass(variant: Variant = "primary", className?: string): string {
   return cn(base, variants[variant], className);
