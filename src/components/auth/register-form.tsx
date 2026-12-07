@@ -48,7 +48,7 @@ export function RegisterForm() {
         <Field label="Zona" name="zone" autoComplete="address-level3" placeholder="El Trigal" value={zone} onChange={(event) => setZone(event.target.value)} required />
         <Field label="Contraseña" name="password" type="password" autoComplete="new-password" minLength={6} value={password} onChange={(event) => setPassword(event.target.value)} required />
         {account.isError ? <p role="alert" className="text-sm font-bold text-danger">{errorMessage(account.error)}</p> : null}
-        <Button type="submit" disabled={account.isPending} aria-busy={account.isPending} className="w-full">
+        <Button type="submit" loading={account.isPending} className="w-full">
           {account.isPending ? "Creando la cuenta…" : "Crear cuenta"}
         </Button>
       </form>

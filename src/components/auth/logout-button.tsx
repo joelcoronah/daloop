@@ -21,7 +21,7 @@ export function LogoutButton({ className }: { className?: string }) {
     <Button
       variant="secondary"
       className={className}
-      disabled={session.isPending}
+      loading={session.isPending}
       onClick={() => session.mutate()}
     >
       {session.isPending ? "Saliendo…" : "Salir"}

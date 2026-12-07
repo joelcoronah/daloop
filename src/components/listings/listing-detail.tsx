@@ -272,7 +272,7 @@ function InterestActions({
 
   return (
     <div>
-      <Button onClick={onInterest} disabled={pending} aria-busy={pending} className="w-full md:w-auto">
+      <Button onClick={onInterest} loading={pending} className="w-full md:w-auto">
         {pending ? "Abriendo el chat…" : "Me interesa"}
       </Button>
       {error ? <p className="mt-2 text-sm font-semibold text-danger">{error}</p> : null}

@@ -57,7 +57,7 @@ export function LoginForm() {
           required
         />
         {session.isError ? <p role="alert" className="text-sm font-bold text-danger">{errorMessage(session.error)}</p> : null}
-        <Button type="submit" disabled={session.isPending} aria-busy={session.isPending} className="w-full">
+        <Button type="submit" loading={session.isPending} className="w-full">
           {session.isPending ? "Entrando…" : "Entrar"}
         </Button>
       </form>
