@@ -62,7 +62,7 @@ export function ListingSheet({
           }
           setExpanded((current) => !current);
         }}
-        className="flex w-full cursor-pointer flex-col items-center px-4 pt-2"
+        className="flex w-full cursor-pointer flex-col items-center px-4 pt-2 focus-visible:-outline-offset-[3px]"
       >
         <span className="h-1.5 w-12 rounded-full bg-line-strong/50" />
         <span className="flex w-full items-center justify-between gap-2 py-2">

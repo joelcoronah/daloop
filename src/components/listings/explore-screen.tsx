@@ -161,16 +161,6 @@ export function ExploreScreen() {
         </section>
 
         <section aria-label="Mapa" className="relative min-h-0 min-w-0 flex-1">
-          <ExploreMap
-            listings={shown}
-            selectedId={selected?.id ?? null}
-            onSelect={setSelectedId}
-            fitKey={fitKey}
-            mapHandle={mapHandle}
-            onViewportSettled={handleViewportSettled}
-            onLocateDenied={() => setLocateMessage("No pudimos usar tu ubicación. El mapa sigue en Valencia.")}
-          />
-
           <div className="absolute inset-x-0 top-0 z-[500] border-b-2 border-ink bg-paper px-3 pt-3 pb-2 md:hidden">
             <h1 className="sr-only">Quédate con esto</h1>
             <ListingFilters
@@ -184,6 +174,16 @@ export function ExploreScreen() {
               onCategoryChange={changeCategory}
             />
           </div>
+
+          <ExploreMap
+            listings={shown}
+            selectedId={selected?.id ?? null}
+            onSelect={setSelectedId}
+            fitKey={fitKey}
+            mapHandle={mapHandle}
+            onViewportSettled={handleViewportSettled}
+            onLocateDenied={() => setLocateMessage("No pudimos usar tu ubicación. El mapa sigue en Valencia.")}
+          />
 
           <button
             type="button"
