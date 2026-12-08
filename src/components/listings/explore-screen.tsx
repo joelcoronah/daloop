@@ -1,6 +1,7 @@
 "use client";
 
 import { ListingFilters } from "@/components/listings/listing-filters";
+import { RegionPicker } from "@/components/listings/region-picker";
 import { ListingResults } from "@/components/listings/listing-results";
 import { ListingSheet } from "@/components/listings/listing-sheet";
 import { ListingPeek } from "@/components/map/listing-peek";
@@ -10,10 +11,17 @@ import { ErrorState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
 import { errorMessage, getListings } from "@/lib/api";
 import { queryKeys } from "@/lib/query-keys";
+import {
+  REGION_PARAM,
+  findVenezuelaState,
+  readStoredRegion,
+  storeRegion,
+  type VenezuelaState,
+} from "@/lib/venezuela-states";
 import type { ListingCategory, ListingType } from "@/lib/types";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 const ExploreMap = dynamic(() => import("@/components/map/explore-map"), {
   ssr: false,
@@ -42,6 +50,32 @@ function sameBounds(a: MapBounds, b: MapBounds): boolean {
   return a.north === b.north && a.south === b.south && a.east === b.east && a.west === b.west;
 }
 
+let savedRegionCache: VenezuelaState | null | undefined;
+
+function subscribeToSavedRegion() {
+  return () => {};
+}
+
+/** La región guardada se lee una sola vez: ?estado= manda y, si falta, se usa localStorage. */
+function getSavedRegion(): VenezuelaState | null {
+  if (savedRegionCache === undefined) {
+    const fromUrl = findVenezuelaState(new URLSearchParams(window.location.search).get(REGION_PARAM));
+    savedRegionCache = fromUrl ?? readStoredRegion();
+    if (savedRegionCache && !fromUrl) syncRegionUrl(savedRegionCache.slug);
+  }
+  return savedRegionCache;
+}
+
+function getServerRegion(): undefined {
+  return undefined;
+}
+
+function syncRegionUrl(slug: string) {
+  const url = new URL(window.location.href);
+  url.searchParams.set(REGION_PARAM, slug);
+  window.history.replaceState(window.history.state, "", url);
+}
+
 export function ExploreScreen() {
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -51,6 +85,20 @@ export function ExploreScreen() {
   const [area, setArea] = useState<MapBounds | null>(null);
   const [locateMessage, setLocateMessage] = useState("");
   const mapHandle = useRef<ExploreMapHandle | null>(null);
+  // undefined = todavía no se leyó (servidor y primera pintura); null = sin región elegida.
+  const savedRegion = useSyncExternalStore(subscribeToSavedRegion, getSavedRegion, getServerRegion);
+  const [chosenRegion, setChosenRegion] = useState<VenezuelaState | null>(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const region = chosenRegion ?? savedRegion ?? null;
+  const needsRegion = savedRegion !== undefined && region === null;
+
+  function chooseRegion(state: VenezuelaState) {
+    setChosenRegion(state);
+    setPickerOpen(false);
+    setSelectedId(null);
+    storeRegion(state.slug);
+    syncRegionUrl(state.slug);
+  }
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDebouncedQuery(query), 250);
@@ -139,6 +187,8 @@ export function ExploreScreen() {
             onQueryChange={changeQuery}
             onTypeChange={changeType}
             onCategoryChange={changeCategory}
+            regionName={region?.name ?? null}
+            onRegionClick={() => setPickerOpen(true)}
           />
         </div>
       </div>
@@ -172,6 +222,8 @@ export function ExploreScreen() {
               onQueryChange={changeQuery}
               onTypeChange={changeType}
               onCategoryChange={changeCategory}
+            regionName={region?.name ?? null}
+            onRegionClick={() => setPickerOpen(true)}
             />
           </div>
 
@@ -181,6 +233,7 @@ export function ExploreScreen() {
             onSelect={setSelectedId}
             fitKey={fitKey}
             mapHandle={mapHandle}
+            regionView={region}
             onViewportSettled={handleViewportSettled}
             onLocateDenied={() => setLocateMessage("No pudimos usar tu ubicación. El mapa sigue en Valencia.")}
           />
@@ -251,6 +304,13 @@ export function ExploreScreen() {
           ) : null}
         </section>
       </div>
+      <RegionPicker
+        open={needsRegion || pickerOpen}
+        required={needsRegion}
+        selectedSlug={region?.slug ?? null}
+        onSelect={chooseRegion}
+        onClose={() => setPickerOpen(false)}
+      />
     </div>
   );
 }

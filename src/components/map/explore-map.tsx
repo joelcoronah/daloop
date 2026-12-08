@@ -15,8 +15,16 @@ import type { MapBounds } from "@/lib/types";
 
 export type { MapBounds };
 
+export type MapView = {
+  latitude: number;
+  longitude: number;
+  zoom: number;
+};
+
 export type ExploreMapHandle = {
   locate: () => void;
+  /** Centra el mapa en una vista concreta (por ejemplo, la región elegida). */
+  showView: (view: MapView) => void;
 };
 
 /** Tiempo sin movimiento del mapa antes de avisar la zona visible. */
@@ -116,11 +124,13 @@ function MapBridge({
   listings,
   fitKey,
   mapHandle: mapHandleRef,
+  regionView,
   onViewportSettled,
   onLocateDenied,
 }: {
   listings: Listing[];
   fitKey: string;
+  regionView: MapView | null;
   mapHandle: RefObject<ExploreMapHandle | null>;
   onViewportSettled: (bounds: MapBounds) => void;
   onLocateDenied: () => void;
@@ -130,6 +140,11 @@ function MapBridge({
   const onViewportSettledRef = useRef(onViewportSettled);
   const onLocateDeniedRef = useRef(onLocateDenied);
   const markerRef = useRef<L.CircleMarker | null>(null);
+  const regionViewRef = useRef(regionView);
+
+  useEffect(() => {
+    regionViewRef.current = regionView;
+  }, [regionView]);
 
   useEffect(() => {
     listingsRef.current = listings;
@@ -179,7 +194,12 @@ function MapBridge({
       map.setView([latitude, longitude], zoom, { animate: !reduceMotion });
     }
 
+    function moveTo(view: MapView) {
+      quietMove(view.latitude, view.longitude, view.zoom);
+    }
+
     mapHandleRef.current = {
+      showView: moveTo,
       locate() {
         if (!navigator.geolocation) {
           onLocateDeniedRef.current();
@@ -217,7 +237,10 @@ function MapBridge({
             longitude: position.coords.longitude,
           };
           placeMarker(here.latitude, here.longitude);
-          if (distanceKm(DEFAULT_MAP_CENTER, here) <= 40) quietMove(here.latitude, here.longitude, 14);
+          // Con una región elegida, el mapa se queda en esa región.
+          if (!regionViewRef.current && distanceKm(DEFAULT_MAP_CENTER, here) <= 40) {
+            quietMove(here.latitude, here.longitude, 14);
+          }
         },
         () => {},
         { enableHighAccuracy: true, timeout: 8000, maximumAge: 60_000 },
@@ -242,6 +265,11 @@ function MapBridge({
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const region = regionViewRef.current;
+    if (region) {
+      map.setView([region.latitude, region.longitude], region.zoom, { animate: !reduceMotion });
+      return;
+    }
     const current = listingsRef.current;
     if (current.length === 1) {
       const only = current[0];
@@ -253,6 +281,12 @@ function MapBridge({
     // Sin resultados: no mover el mapa, para no sacar al usuario de la zona que está mirando.
   }, [fitKey, map]);
 
+  useEffect(() => {
+    if (!regionView) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    map.setView([regionView.latitude, regionView.longitude], regionView.zoom, { animate: !reduceMotion });
+  }, [regionView, map]);
+
   return null;
 }
 
@@ -262,11 +296,13 @@ export default function ExploreMap({
   onSelect,
   fitKey,
   mapHandle,
+  regionView = null,
   onViewportSettled,
   onLocateDenied,
 }: {
   listings: Listing[];
   selectedId: string | null;
+  regionView?: MapView | null;
   onSelect: (id: string) => void;
   fitKey: string;
   mapHandle: RefObject<ExploreMapHandle | null>;
@@ -288,6 +324,7 @@ export default function ExploreMap({
         listings={listings}
         fitKey={fitKey}
         mapHandle={mapHandle}
+        regionView={regionView}
         onViewportSettled={onViewportSettled}
         onLocateDenied={onLocateDenied}
       />

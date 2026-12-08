@@ -15,6 +15,8 @@ export function ListingFilters({
   onQueryChange,
   onTypeChange,
   onCategoryChange,
+  regionName,
+  onRegionClick,
   variant = "stack",
   className,
 }: {
@@ -25,6 +27,9 @@ export function ListingFilters({
   onQueryChange: (value: string) => void;
   onTypeChange: (value: ListingType | "todos") => void;
   onCategoryChange: (value: ListingCategory | "todas") => void;
+  /** Región elegida y acción para cambiarla. Si no se pasan, no se muestra el chip. */
+  regionName?: string | null;
+  onRegionClick?: () => void;
   variant?: "stack" | "inline" | "strip";
   className?: string;
 }) {
@@ -66,6 +71,20 @@ export function ListingFilters({
         role="group"
         aria-label="Filtros"
       >
+        {onRegionClick ? (
+          <button
+            type="button"
+            onClick={onRegionClick}
+            aria-label={regionName ? `Estado: ${regionName}. Cambiar estado` : "Elegir estado"}
+            className={cn(CHIP_BASE, "gap-1.5 bg-accent text-ink", CHIP_PRESSED)}
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            {regionName ?? "Elegir estado"}
+          </button>
+        ) : null}
         {chips}
       </div>
     </div>
