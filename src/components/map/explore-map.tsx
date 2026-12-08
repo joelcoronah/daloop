@@ -11,17 +11,26 @@ import { TileLayer, useMap } from "react-leaflet";
 import { SafeMap } from "@/components/map/safe-map";
 import { typeIconSvg } from "@/components/ui/type-icon";
 
-export type MapBounds = {
-  north: number;
-  south: number;
-  east: number;
-  west: number;
-};
+import type { MapBounds } from "@/lib/types";
+
+export type { MapBounds };
 
 export type ExploreMapHandle = {
   locate: () => void;
-  getBounds: () => MapBounds | null;
 };
+
+/** Tiempo sin movimiento del mapa antes de avisar la zona visible. */
+const VIEWPORT_SETTLE_MS = 500;
+
+function readBounds(map: L.Map): MapBounds {
+  const bounds = map.getBounds();
+  return {
+    north: bounds.getNorth(),
+    south: bounds.getSouth(),
+    east: bounds.getEast(),
+    west: bounds.getWest(),
+  };
+}
 
 function pinIcon(type: ListingType, selected: boolean) {
   const size = 34;
@@ -107,20 +116,19 @@ function MapBridge({
   listings,
   fitKey,
   mapHandle: mapHandleRef,
-  onUserMove,
+  onViewportSettled,
   onLocateDenied,
 }: {
   listings: Listing[];
   fitKey: string;
   mapHandle: RefObject<ExploreMapHandle | null>;
-  onUserMove: () => void;
+  onViewportSettled: (bounds: MapBounds) => void;
   onLocateDenied: () => void;
 }) {
   const map = useMap();
   const listingsRef = useRef(listings);
-  const onUserMoveRef = useRef(onUserMove);
+  const onViewportSettledRef = useRef(onViewportSettled);
   const onLocateDeniedRef = useRef(onLocateDenied);
-  const ignoreMove = useRef(true);
   const markerRef = useRef<L.CircleMarker | null>(null);
 
   useEffect(() => {
@@ -128,9 +136,9 @@ function MapBridge({
   }, [listings]);
 
   useEffect(() => {
-    onUserMoveRef.current = onUserMove;
+    onViewportSettledRef.current = onViewportSettled;
     onLocateDeniedRef.current = onLocateDenied;
-  }, [onUserMove, onLocateDenied]);
+  }, [onViewportSettled, onLocateDenied]);
 
   useEffect(() => {
     let cancelled = false;
@@ -167,24 +175,11 @@ function MapBridge({
 
     function quietMove(latitude: number, longitude: number, zoom: number) {
       if (!mapAlive()) return;
-      ignoreMove.current = true;
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       map.setView([latitude, longitude], zoom, { animate: !reduceMotion });
-      window.setTimeout(() => {
-        ignoreMove.current = false;
-      }, 450);
     }
 
     mapHandleRef.current = {
-      getBounds() {
-        const bounds = map.getBounds();
-        return {
-          north: bounds.getNorth(),
-          south: bounds.getSouth(),
-          east: bounds.getEast(),
-          west: bounds.getWest(),
-        };
-      },
       locate() {
         if (!navigator.geolocation) {
           onLocateDeniedRef.current();
@@ -203,31 +198,16 @@ function MapBridge({
       },
     };
 
-    const onDragEnd = () => {
-      if (!ignoreMove.current) onUserMoveRef.current();
+    let settleTimer = 0;
+    const onMoveEnd = () => {
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => {
+        if (mapAlive()) onViewportSettledRef.current(readBounds(map));
+      }, VIEWPORT_SETTLE_MS);
     };
-    let zoomFromUser = false;
-    const onZoomStart = (event: L.LeafletEvent) => {
-      if ((event as L.LeafletEvent & { originalEvent?: Event }).originalEvent) zoomFromUser = true;
-    };
-    const onZoomEnd = () => {
-      if (zoomFromUser && !ignoreMove.current) onUserMoveRef.current();
-      zoomFromUser = false;
-    };
-
-    const container = map.getContainer();
-    const markZoom = (event: Event) => {
-      const target = event.target;
-      if (event.type === "wheel" || (target instanceof Element && target.closest(".leaflet-control-zoom"))) {
-        zoomFromUser = true;
-      }
-    };
-    container.addEventListener("wheel", markZoom, { capture: true, passive: true });
-    container.addEventListener("pointerdown", markZoom, { capture: true });
-
-    map.on("dragend", onDragEnd);
-    map.on("zoomstart", onZoomStart);
-    map.on("zoomend", onZoomEnd);
+    map.on("moveend", onMoveEnd);
+    // La carga inicial del mapa no siempre dispara moveend: avisar la zona visible una vez.
+    onMoveEnd();
 
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -246,11 +226,8 @@ function MapBridge({
 
     return () => {
       cancelled = true;
-      container.removeEventListener("wheel", markZoom, { capture: true });
-      container.removeEventListener("pointerdown", markZoom, { capture: true });
-      map.off("dragend", onDragEnd);
-      map.off("zoomstart", onZoomStart);
-      map.off("zoomend", onZoomEnd);
+      window.clearTimeout(settleTimer);
+      map.off("moveend", onMoveEnd);
       mapHandleRef.current = null;
       if (markerRef.current) {
         try {
@@ -264,7 +241,6 @@ function MapBridge({
   }, [map, mapHandleRef]);
 
   useEffect(() => {
-    ignoreMove.current = true;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const current = listingsRef.current;
     if (current.length === 1) {
@@ -273,15 +249,8 @@ function MapBridge({
     } else if (current.length > 1) {
       const bounds = L.latLngBounds(current.map((listing) => [listing.latitude, listing.longitude]));
       map.fitBounds(bounds.pad(0.18), { maxZoom: 13, animate: !reduceMotion });
-    } else {
-      map.setView([DEFAULT_MAP_CENTER.latitude, DEFAULT_MAP_CENTER.longitude], DEFAULT_MAP_CENTER.zoom, {
-        animate: false,
-      });
     }
-    const timer = window.setTimeout(() => {
-      ignoreMove.current = false;
-    }, 450);
-    return () => window.clearTimeout(timer);
+    // Sin resultados: no mover el mapa, para no sacar al usuario de la zona que está mirando.
   }, [fitKey, map]);
 
   return null;
@@ -293,7 +262,7 @@ export default function ExploreMap({
   onSelect,
   fitKey,
   mapHandle,
-  onUserMove,
+  onViewportSettled,
   onLocateDenied,
 }: {
   listings: Listing[];
@@ -301,7 +270,7 @@ export default function ExploreMap({
   onSelect: (id: string) => void;
   fitKey: string;
   mapHandle: RefObject<ExploreMapHandle | null>;
-  onUserMove: () => void;
+  onViewportSettled: (bounds: MapBounds) => void;
   onLocateDenied: () => void;
 }) {
   return (
@@ -319,7 +288,7 @@ export default function ExploreMap({
         listings={listings}
         fitKey={fitKey}
         mapHandle={mapHandle}
-        onUserMove={onUserMove}
+        onViewportSettled={onViewportSettled}
         onLocateDenied={onLocateDenied}
       />
     </SafeMap>

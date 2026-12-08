@@ -80,6 +80,15 @@ export interface ListingFilters {
   ownerId?: string;
   sort?: "recientes" | "cercania";
   near?: { latitude: number; longitude: number };
+  /** Zona visible del mapa. */
+  bounds?: MapBounds;
+}
+
+export interface MapBounds {
+  north: number;
+  south: number;
+  east: number;
+  west: number;
 }
 
 export interface CreateListingInput {

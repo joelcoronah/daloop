@@ -52,6 +52,17 @@ export async function getListings(filters: ListingFilters = {}): Promise<Listing
     );
   }
 
+  const bounds = filters.bounds;
+  if (bounds) {
+    items = items.filter(
+      (listing) =>
+        listing.latitude <= bounds.north &&
+        listing.latitude >= bounds.south &&
+        listing.longitude <= bounds.east &&
+        listing.longitude >= bounds.west,
+    );
+  }
+
   if (filters.sort === "cercania" && filters.near) {
     const origin = filters.near;
     items.sort((a, b) => distanceKm(origin, a) - distanceKm(origin, b));

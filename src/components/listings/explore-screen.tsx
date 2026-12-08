@@ -7,12 +7,13 @@ import { ListingPeek } from "@/components/map/listing-peek";
 import type { ExploreMapHandle, MapBounds } from "@/components/map/explore-map";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ErrorState } from "@/components/ui/empty-state";
+import { Spinner } from "@/components/ui/spinner";
 import { errorMessage, getListings } from "@/lib/api";
 import { queryKeys } from "@/lib/query-keys";
-import type { Listing, ListingCategory, ListingType } from "@/lib/types";
+import type { ListingCategory, ListingType } from "@/lib/types";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 const ExploreMap = dynamic(() => import("@/components/map/explore-map"), {
   ssr: false,
@@ -23,13 +24,22 @@ const ExploreMap = dynamic(() => import("@/components/map/explore-map"), {
   ),
 });
 
-function insideBounds(listing: Listing, bounds: MapBounds) {
-  return (
-    listing.latitude <= bounds.north &&
-    listing.latitude >= bounds.south &&
-    listing.longitude <= bounds.east &&
-    listing.longitude >= bounds.west
-  );
+/** Redondea a 3 decimales (~100 m) para que pequeños movimientos no cambien la clave de la consulta. */
+const BOUNDS_DECIMALS = 3;
+
+function roundBounds(bounds: MapBounds): MapBounds {
+  const factor = 10 ** BOUNDS_DECIMALS;
+  const round = (value: number) => Math.round(value * factor) / factor;
+  return {
+    north: round(bounds.north),
+    south: round(bounds.south),
+    east: round(bounds.east),
+    west: round(bounds.west),
+  };
+}
+
+function sameBounds(a: MapBounds, b: MapBounds): boolean {
+  return a.north === b.north && a.south === b.south && a.east === b.east && a.west === b.west;
 }
 
 export function ExploreScreen() {
@@ -39,7 +49,6 @@ export function ExploreScreen() {
   const [category, setCategory] = useState<ListingCategory | "todas">("todas");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [area, setArea] = useState<MapBounds | null>(null);
-  const [mapMoved, setMapMoved] = useState(false);
   const [locateMessage, setLocateMessage] = useState("");
   const mapHandle = useRef<ExploreMapHandle | null>(null);
 
@@ -51,22 +60,16 @@ export function ExploreScreen() {
   function changeQuery(value: string) {
     setQuery(value);
     setSelectedId(null);
-    setArea(null);
-    setMapMoved(false);
   }
 
   function changeType(value: ListingType | "todos") {
     setType(value);
     setSelectedId(null);
-    setArea(null);
-    setMapMoved(false);
   }
 
   function changeCategory(value: ListingCategory | "todas") {
     setCategory(value);
     setSelectedId(null);
-    setArea(null);
-    setMapMoved(false);
   }
 
   useEffect(() => {
@@ -83,41 +86,43 @@ export function ExploreScreen() {
     return () => window.clearTimeout(timer);
   }, [locateMessage]);
 
+  const filters = {
+    query: debouncedQuery,
+    type,
+    category,
+    ...(area ? { bounds: area } : {}),
+  };
   const listings = useQuery({
-    queryKey: queryKeys.listings({ query: debouncedQuery, type, category }),
-    queryFn: () => getListings({ query: debouncedQuery, type, category }),
+    queryKey: queryKeys.listings(filters),
+    queryFn: () => getListings(filters),
     placeholderData: keepPreviousData,
   });
 
-  const shown = useMemo(
-    () => (listings.data ?? []).filter((listing) => (area ? insideBounds(listing, area) : true)),
-    [listings.data, area],
-  );
+  const results = listings.data;
+  const shown = useMemo(() => results ?? [], [results]);
 
   const selected = useMemo(
-    () => shown.find((listing) => listing.id === selectedId) ?? null,
+    () => shown?.find((listing) => listing.id === selectedId) ?? null,
     [shown, selectedId],
   );
 
-  const fitKey = `${debouncedQuery}|${type}|${category}|${listings.data?.length ?? 0}`;
+  // Sin la zona visible: al mover el mapa no hay que reencuadrarlo.
+  const fitKey = `${debouncedQuery}|${type}|${category}`;
   const resultsKey = `${fitKey}|${area ? `${area.north.toFixed(3)}:${area.south.toFixed(3)}:${area.east.toFixed(3)}:${area.west.toFixed(3)}` : "todo"}`;
 
-  function searchThisArea() {
-    const bounds = mapHandle.current?.getBounds();
-    if (!bounds) return;
-    setArea(bounds);
-    setMapMoved(false);
-    setSelectedId(null);
-  }
+  const handleViewportSettled = useCallback((bounds: MapBounds) => {
+    setArea((current) => {
+      const next = roundBounds(bounds);
+      return current && sameBounds(current, next) ? current : next;
+    });
+  }, []);
 
   function clearFilters() {
     setQuery("");
     setDebouncedQuery("");
     setType("todos");
     setCategory("todas");
-    setArea(null);
     setSelectedId(null);
-    setMapMoved(false);
   }
 
   return (
@@ -162,7 +167,7 @@ export function ExploreScreen() {
             onSelect={setSelectedId}
             fitKey={fitKey}
             mapHandle={mapHandle}
-            onUserMove={() => setMapMoved(true)}
+            onViewportSettled={handleViewportSettled}
             onLocateDenied={() => setLocateMessage("No pudimos usar tu ubicación. El mapa sigue en Valencia.")}
           />
 
@@ -180,16 +185,6 @@ export function ExploreScreen() {
             />
           </div>
 
-          {mapMoved ? (
-            <button
-              type="button"
-              onClick={searchThisArea}
-              className="on-color absolute left-1/2 top-32 z-[500] inline-flex h-11 -translate-x-1/2 cursor-pointer items-center rounded-full bg-ink px-5 text-sm font-extrabold text-white shadow-pop md:top-3"
-            >
-              Buscar en esta zona
-            </button>
-          ) : null}
-
           <button
             type="button"
             aria-label="Centrar en mi ubicación"
@@ -202,6 +197,27 @@ export function ExploreScreen() {
             </svg>
           </button>
 
+          {listings.isFetching && !listings.isError ? (
+            <p
+              role="status"
+              className="frame-pop absolute left-1/2 top-32 z-[500] inline-flex -translate-x-1/2 items-center gap-2 px-3 py-1.5 text-xs font-extrabold text-ink md:top-3"
+            >
+              <Spinner className="text-primary" />
+              Buscando en esta zona…
+            </p>
+          ) : null}
+
+          {listings.isError ? (
+            <div className="absolute inset-x-4 top-32 z-[500] md:hidden">
+              <ErrorState
+                description={errorMessage(listings.error)}
+                onRetry={() => {
+                  void listings.refetch();
+                }}
+              />
+            </div>
+          ) : null}
+
           {locateMessage ? (
             <p
               role="status"
@@ -213,7 +229,7 @@ export function ExploreScreen() {
 
           {listings.isSuccess && shown.length === 0 ? (
             <MapEmptyNotice
-              hasFilters={debouncedQuery.trim() !== "" || type !== "todos" || category !== "todas" || area !== null}
+              hasFilters={debouncedQuery.trim() !== "" || type !== "todos" || category !== "todas"}
               onClear={clearFilters}
             />
           ) : null}
