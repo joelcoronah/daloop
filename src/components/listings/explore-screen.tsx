@@ -176,8 +176,8 @@ export function ExploreScreen() {
   return (
     <div className="flex h-[calc(100dvh-4rem-env(safe-area-inset-bottom))] flex-col md:h-[calc(100dvh-4rem)]">
       <div className="hidden shrink-0 border-b border-line bg-paper px-4 py-2.5 md:block">
-        <div className="flex items-center gap-3">
-          <h1 className="shrink-0 font-display text-xl font-semibold tracking-tight">Quédate con esto</h1>
+        <div className="flex items-start gap-3">
+          <h1 className="flex h-10 shrink-0 items-center font-display text-xl font-semibold tracking-tight">Quédate con esto</h1>
           <ListingFilters
             idPrefix="escritorio"
             variant="inline"

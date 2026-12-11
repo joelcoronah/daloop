@@ -1,18 +1,25 @@
+"use client";
+
 import { cn } from "@/lib/cn";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CATEGORIES, CATEGORY_LABEL, LISTING_TYPE_LABEL, LISTING_TYPES } from "@/lib/constants";
 import type { ListingCategory, ListingType } from "@/lib/types";
 import { TypeIcon } from "@/components/ui/type-icon";
 
+/** Todos los controles de la barra de filtros miden 40 px de alto para quedar alineados. */
 const CHIP_BASE =
-  "inline-flex h-9 shrink-0 cursor-pointer items-center rounded-full px-3.5 text-sm font-medium transition-colors duration-150";
+  "inline-flex h-10 shrink-0 cursor-pointer items-center rounded-full px-3.5 text-sm font-medium transition-colors duration-150";
 const CHIP_IDLE = "text-ink hover:bg-line/60";
 const CHIP_SELECTED = "bg-primary-soft font-semibold text-primary-strong ring-1 ring-primary";
 const CHIP_REGION = "bg-surface text-ink shadow-soft hover:bg-paper";
 const SEGMENT_BASE =
-  "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-control px-3.5 text-sm font-medium transition-colors duration-150";
+  "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-control px-3.5 text-sm font-medium transition-colors duration-150";
 const SEGMENT_IDLE = "text-muted hover:text-ink";
 const SEGMENT_SELECTED =
   "bg-surface font-semibold text-ink shadow-[0_1px_3px_rgb(15_31_51/0.18)] ring-1 ring-line-strong";
+
+type TypeValue = ListingType | "todos";
+type CategoryValue = ListingCategory | "todas";
 
 export function ListingFilters({
   idPrefix,
@@ -29,117 +36,197 @@ export function ListingFilters({
 }: {
   idPrefix: string;
   query: string;
-  type: ListingType | "todos";
-  category: ListingCategory | "todas";
+  type: TypeValue;
+  category: CategoryValue;
   onQueryChange: (value: string) => void;
-  onTypeChange: (value: ListingType | "todos") => void;
-  onCategoryChange: (value: ListingCategory | "todas") => void;
+  onTypeChange: (value: TypeValue) => void;
+  onCategoryChange: (value: CategoryValue) => void;
   /** Región elegida y acción para cambiarla. Si no se pasan, no se muestra el chip. */
   regionName?: string | null;
   onRegionClick?: () => void;
+  /** `inline`: dos filas en escritorio, sin scroll horizontal. `stack`/`strip`: buscador y franja con scroll. */
   variant?: "stack" | "inline" | "strip";
   className?: string;
 }) {
-  const searchId = `${idPrefix}-buscar`;
-  const chips = <FilterChips type={type} category={category} onTypeChange={onTypeChange} onCategoryChange={onCategoryChange} />;
+  const search = <SearchField id={`${idPrefix}-buscar`} query={query} onQueryChange={onQueryChange} />;
+  const region = onRegionClick ? <RegionChip regionName={regionName} onClick={onRegionClick} /> : null;
+  const typeSegment = <TypeSegment type={type} onTypeChange={onTypeChange} />;
+  const categories = <CategoryChips category={category} onCategoryChange={onCategoryChange} />;
+
+  if (variant === "inline") {
+    return (
+      <div className={cn("min-w-0 flex-1 space-y-2", className)}>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="w-64 shrink-0">{search}</div>
+          {region}
+          {typeSegment}
+        </div>
+        {/* Los chips en reposo no tienen borde: 4 px entre ellos bastan (a 1024 px caben en una fila). Entre filas, 8 px como el resto. */}
+        <div className="flex flex-wrap items-center gap-x-1 gap-y-2" role="group" aria-label="Categoría">
+          {categories}
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className={cn(variant === "inline" ? "flex min-w-0 flex-1 items-center gap-2" : "space-y-2", className)}>
-      <div className={cn("relative", variant === "inline" && "w-52 shrink-0")}>
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2.2}
-          strokeLinecap="round"
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-muted"
-        >
-          <circle cx="11" cy="11" r="6.5" />
-          <path d="m16 16 4 4" />
-        </svg>
-        <label htmlFor={searchId} className="sr-only">
-          Buscar publicaciones
-        </label>
-        <input
-          id={searchId}
-          value={query}
-          onChange={(event) => onQueryChange(event.target.value)}
-          placeholder="Buscar en tu zona"
-          autoComplete="off"
-          className="h-11 w-full rounded-full bg-surface pr-4 pl-11 text-base font-medium ring-1 ring-line-strong placeholder:font-medium placeholder:text-muted"
-        />
-      </div>
-      <div
-        className={cn(
-          "flex gap-2 overflow-x-auto px-2 pt-2 pb-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-          variant === "inline" && "min-w-0 flex-1",
-        )}
-        role="group"
-        aria-label="Filtros"
-      >
-        {onRegionClick ? (
-          <button
-            type="button"
-            onClick={onRegionClick}
-            aria-label={regionName ? `Estado: ${regionName}. Cambiar estado` : "Elegir estado"}
-            className={cn(CHIP_BASE, CHIP_REGION, "gap-1.5")}
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4 text-primary" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
-              <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
-              <circle cx="12" cy="10" r="2.5" />
-            </svg>
-            {regionName ?? "Elegir estado"}
-            <svg viewBox="0 0 24 24" className="h-4 w-4 text-muted" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </button>
-        ) : null}
-        {chips}
-      </div>
+    <div className={cn("space-y-2", className)}>
+      {search}
+      <ScrollStrip>
+        {region}
+        {typeSegment}
+        <span className="mx-0.5 w-0.5 shrink-0 self-stretch rounded-full bg-line" aria-hidden="true" />
+        {categories}
+      </ScrollStrip>
     </div>
   );
 }
 
-function FilterChips({
-  type,
-  category,
-  onTypeChange,
-  onCategoryChange,
-}: {
-  type: ListingType | "todos";
-  category: ListingCategory | "todas";
-  onTypeChange: (value: ListingType | "todos") => void;
-  onCategoryChange: (value: ListingCategory | "todas") => void;
-}) {
-  const types: Array<ListingType | "todos"> = ["todos", ...LISTING_TYPES];
+/** Ancho del desvanecido en el borde de la franja que indica que hay más filtros. */
+const FADE = "2.5rem";
+
+/**
+ * Franja con scroll horizontal y la barra oculta. Desvanece el borde por el que queda contenido,
+ * para que se entienda que se puede deslizar. El scroll-padding evita que el chip con foco quede bajo el desvanecido.
+ */
+function ScrollStrip({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ start: false, end: false });
+
+  useEffect(() => {
+    const strip = ref.current;
+    if (!strip) return;
+    const update = () => {
+      const max = strip.scrollWidth - strip.clientWidth;
+      const next = { start: strip.scrollLeft > 1, end: strip.scrollLeft < max - 1 };
+      setEdges((prev) => (prev.start === next.start && prev.end === next.end ? prev : next));
+    };
+    update();
+    strip.addEventListener("scroll", update, { passive: true });
+    // Observa también a los hijos: el nombre del estado cambia el ancho del contenido, no el de la franja.
+    const observer = new ResizeObserver(update);
+    observer.observe(strip);
+    for (const child of Array.from(strip.children)) observer.observe(child);
+    return () => {
+      strip.removeEventListener("scroll", update);
+      observer.disconnect();
+    };
+  }, []);
+
+  const mask = `linear-gradient(to right, ${edges.start ? `transparent, #000 ${FADE}` : "#000"}, ${
+    edges.end ? `#000 calc(100% - ${FADE}), transparent` : "#000"
+  })`;
 
   return (
+    <div
+      ref={ref}
+      role="group"
+      aria-label="Filtros"
+      className="flex scroll-px-10 gap-2 overflow-x-auto px-2 pt-2 pb-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      style={{ maskImage: mask, WebkitMaskImage: mask }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function SearchField({
+  id,
+  query,
+  onQueryChange,
+}: {
+  id: string;
+  query: string;
+  onQueryChange: (value: string) => void;
+}) {
+  return (
+    <div className="relative">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2.2}
+        strokeLinecap="round"
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-muted"
+      >
+        <circle cx="11" cy="11" r="6.5" />
+        <path d="m16 16 4 4" />
+      </svg>
+      <label htmlFor={id} className="sr-only">
+        Buscar publicaciones
+      </label>
+      <input
+        id={id}
+        value={query}
+        onChange={(event) => onQueryChange(event.target.value)}
+        placeholder="Buscar en tu zona"
+        autoComplete="off"
+        className="h-10 w-full rounded-full bg-surface pr-4 pl-11 text-base font-medium ring-1 ring-line-strong placeholder:font-medium placeholder:text-muted"
+      />
+    </div>
+  );
+}
+
+function RegionChip({ regionName, onClick }: { regionName?: string | null; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={regionName ? `Estado: ${regionName}. Cambiar estado` : "Elegir estado"}
+      className={cn(CHIP_BASE, CHIP_REGION, "gap-1.5")}
+    >
+      <svg viewBox="0 0 24 24" className="h-4 w-4 text-primary" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
+        <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </svg>
+      {regionName ?? "Elegir estado"}
+      <svg viewBox="0 0 24 24" className="h-4 w-4 text-muted" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+  );
+}
+
+function TypeSegment({ type, onTypeChange }: { type: TypeValue; onTypeChange: (value: TypeValue) => void }) {
+  const types: TypeValue[] = ["todos", ...LISTING_TYPES];
+
+  return (
+    <div role="group" aria-label="Tipo" className="inline-flex h-10 shrink-0 items-center gap-0.5 rounded-control bg-line p-1">
+      {types.map((item) => {
+        const selected = item === type;
+        return (
+          <button
+            key={item}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => onTypeChange(item)}
+            className={cn(
+              SEGMENT_BASE,
+              selected ? SEGMENT_SELECTED : SEGMENT_IDLE,
+              item === "regalo" && "[&>svg]:text-regalo",
+              item === "trueque" && "[&>svg]:text-trueque",
+              item === "prestamo" && "[&>svg]:text-prestamo",
+            )}
+          >
+            {item === "todos" ? null : <TypeIcon type={item} className="h-4 w-4" />}
+            {item === "todos" ? "Todos" : LISTING_TYPE_LABEL[item]}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function CategoryChips({
+  category,
+  onCategoryChange,
+}: {
+  category: CategoryValue;
+  onCategoryChange: (value: CategoryValue) => void;
+}) {
+  return (
     <>
-      <div role="group" aria-label="Tipo" className="inline-flex h-11 shrink-0 items-center gap-0.5 rounded-control bg-line p-1">
-        {types.map((item) => {
-          const selected = item === type;
-          return (
-            <button
-              key={item}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => onTypeChange(item)}
-              className={cn(
-                SEGMENT_BASE,
-                selected ? SEGMENT_SELECTED : SEGMENT_IDLE,
-                item === "regalo" && "[&>svg]:text-regalo",
-                item === "trueque" && "[&>svg]:text-trueque",
-                item === "prestamo" && "[&>svg]:text-prestamo",
-              )}
-            >
-              {item === "todos" ? null : <TypeIcon type={item} className="h-4 w-4" />}
-              {item === "todos" ? "Todos" : LISTING_TYPE_LABEL[item]}
-            </button>
-          );
-        })}
-      </div>
-      <span className="mx-0.5 w-0.5 shrink-0 self-stretch rounded-full bg-line" aria-hidden="true" />
       <FilterChip selected={category === "todas"} onClick={() => onCategoryChange("todas")}>
         Todas
       </FilterChip>

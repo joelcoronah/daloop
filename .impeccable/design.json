@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:00:00Z",
+  "title": "Design System: Daloop",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Azul Señal", "canonical": "#1f62d6", "tonalRamp": ["#000039", "#001c67", "#033c9a", "#1c5ecf", "#4a85ee", "#78adff", "#a4d2ff", "#c8f0ff"] },
+      "primary-strong": { "role": "primary", "displayName": "Azul Señal profundo", "canonical": "#174ea8" },
+      "primary-soft": { "role": "primary", "displayName": "Azul Señal suave", "canonical": "#e8f0fd" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0f1f33", "tonalRamp": ["#020b1c", "#18273b", "#384659", "#5a6778", "#7f8a99", "#a6afba", "#cbd2da", "#eaeff6"] },
+      "muted": { "role": "neutral", "displayName": "Muted", "canonical": "#4a5a6e", "tonalRamp": ["#050c16", "#1c2735", "#384658", "#58687b", "#7d8b9c", "#a3afbf", "#c8d2df", "#e7effb"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#f4f7fb" },
+      "surface": { "role": "neutral", "displayName": "Surface", "canonical": "#ffffff" },
+      "line": { "role": "neutral", "displayName": "Line", "canonical": "#e1e7ef" },
+      "line-strong": { "role": "neutral", "displayName": "Line strong", "canonical": "#8796a8" },
+      "regalo": { "role": "secondary", "displayName": "Regalo", "canonical": "#c0306b", "tonalRamp": ["#270009", "#520023", "#7f0740", "#b02760", "#d75583", "#f784a9", "#ffafcc", "#ffd2eb"] },
+      "trueque": { "role": "secondary", "displayName": "Trueque", "canonical": "#b25000", "tonalRamp": ["#230000", "#4b0e00", "#762a00", "#a34700", "#c86d38", "#e9976b", "#ffbe99", "#ffdfbf"] },
+      "prestamo": { "role": "secondary", "displayName": "Préstamo", "canonical": "#0f7a6e", "tonalRamp": ["#00120d", "#003029", "#005249", "#0b766b", "#4b998d", "#7dbcb2", "#a8ded4", "#ccfaf1"] },
+      "danger": { "role": "tertiary", "displayName": "Danger", "canonical": "#b42318", "tonalRamp": ["#2b0000", "#570000", "#860000", "#b7291d", "#d75e4e", "#f68c7c", "#ffb6a7", "#ffd8cb"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Screen h1 on mobile and detail titles." },
+      "display-desktop": { "displayName": "Display (md+)", "purpose": "Screen h1 from 768px up." },
+      "headline": { "displayName": "Headline", "purpose": "h2 in empty/error states and section headings." },
+      "title": { "displayName": "Title", "purpose": "Listing titles in cards, clamped to 2 lines." },
+      "body": { "displayName": "Body", "purpose": "Descriptions and running text." },
+      "label": { "displayName": "Label", "purpose": "Buttons, chips, nav links, eyebrows." },
+      "caption": { "displayName": "Caption", "purpose": "Type badges, category tags, bottom-nav labels." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 1px 2px rgb(15 31 51 / 0.04), 0 6px 20px rgb(15 31 51 / 0.06)", "purpose": "Resting cards (frame), region chip, sheets; always with a 1px line ring." },
+      { "name": "soft", "value": "0 1px 2px rgb(15 31 51 / 0.04), 0 6px 20px rgb(15 31 51 / 0.06)", "purpose": "Alias of card." },
+      { "name": "pop", "value": "0 10px 30px rgb(15 31 51 / 0.1)", "purpose": "Overlays above the map: listing peek, frame-pop popovers." },
+      { "name": "press", "value": "none", "purpose": "Pressed states move instead of adding shadow." },
+      { "name": "pin", "value": "0 1px 2px rgb(15 31 51 / 0.12)", "purpose": "Map pins and clusters, with a 2px white keyline." }
+    ],
+    "motion": [
+      { "name": "ease-control", "value": "150ms ease", "purpose": "Colour/transform transitions on buttons, chips, pins, cards." },
+      { "name": "skeleton-shimmer", "value": "1.4s ease-in-out infinite", "purpose": "Loading skeletons; collapsed under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per screen: Publicar or Me interesa.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Me interesa</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: none; border-radius: 999px; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 500; cursor: pointer; transition: background-color 150ms ease; } .ds-btn:focus-visible { outline: 2px solid #1f62d6; outline-offset: 2px; } .ds-btn-primary { background: #1f62d6; color: #ffffff; } .ds-btn-primary:hover { background: #174ea8; } .ds-btn-primary:active { background: #174ea8; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White pill with a hairline; for Entrar, Reintentar, Publicar algo.",
+      "html": "<button class=\"ds-btn2\">Reintentar</button>",
+      "css": ".ds-btn2 { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border: none; border-radius: 999px; background: #ffffff; color: #0f1f33; box-shadow: 0 0 0 1px #e1e7ef; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 500; cursor: pointer; transition: background-color 150ms ease; } .ds-btn2:hover { background: #e8f0fd; } .ds-btn2:active { background: #e8f0fd; } .ds-btn2:focus-visible { outline: 2px solid #1f62d6; outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "36px category chip; selected state is primary-soft with a blue hairline.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"false\">Muebles</button><button class=\"ds-chip ds-chip-selected\" aria-pressed=\"true\">Herramientas</button></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; padding: 8px; } .ds-chip { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: none; border-radius: 999px; background: transparent; color: #0f1f33; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background-color 150ms ease; } .ds-chip:hover { background: rgb(225 231 239 / 0.6); } .ds-chip:active { background: #e1e7ef; } .ds-chip:focus-visible { outline: 2px solid #1f62d6; outline-offset: 2px; } .ds-chip-selected, .ds-chip-selected:hover { background: #e8f0fd; color: #174ea8; font-weight: 600; box-shadow: 0 0 0 1px #1f62d6; }"
+    },
+    {
+      "name": "Type Segmented Control",
+      "kind": "custom",
+      "refersTo": "segment-track",
+      "description": "Todos / Regalo / Trueque / Préstamo; icons carry the type colour.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Tipo\"><button class=\"ds-seg-item\" aria-pressed=\"false\">Todos</button><button class=\"ds-seg-item ds-seg-on\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#c0306b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"8\" width=\"17\" height=\"4\" rx=\"1\"/><path d=\"M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1s3 1 5 1c2 0 5 1.5 5-1s-3.5-2-5 1\"/></svg>Regalo</button><button class=\"ds-seg-item\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#b25000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8h14l-3-3M20 16H6l3 3\"/></svg>Trueque</button><button class=\"ds-seg-item\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0f7a6e\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 8v4l3 2\"/></svg>Préstamo</button></div>",
+      "css": ".ds-seg { display: inline-flex; align-items: center; gap: 2px; height: 40px; padding: 4px; border-radius: 999px; background: #e1e7ef; box-sizing: border-box; } .ds-seg-item { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border: none; border-radius: 999px; background: transparent; color: #4a5a6e; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: color 150ms ease, background-color 150ms ease; } .ds-seg-item svg { width: 16px; height: 16px; } .ds-seg-item:hover { color: #0f1f33; } .ds-seg-item:active { color: #0f1f33; } .ds-seg-item:focus-visible { outline: 2px solid #1f62d6; outline-offset: 2px; } .ds-seg-on { background: #ffffff; color: #0f1f33; font-weight: 600; box-shadow: 0 0 0 1px #8796a8, 0 1px 3px rgb(15 31 51 / 0.18); }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "44px pill search with a muted magnifier.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 4 4\"/></svg><span class=\"ds-sr\">Buscar publicaciones</span><input placeholder=\"Buscar en tu zona\" /></label>",
+      "css": ".ds-search { position: relative; display: block; width: 320px; } .ds-search svg { position: absolute; left: 14px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: #4a5a6e; pointer-events: none; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .ds-search input { box-sizing: border-box; width: 100%; height: 40px; padding: 0 16px 0 44px; border: none; border-radius: 999px; background: #ffffff; color: #0f1f33; box-shadow: 0 0 0 1px #8796a8; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 500; } .ds-search input::placeholder { color: #4a5a6e; } .ds-search input:hover { box-shadow: 0 0 0 1px #4a5a6e; } .ds-search input:focus-visible { outline: 2px solid #1f62d6; outline-offset: 2px; } .ds-search input:active { box-shadow: 0 0 0 1px #4a5a6e; }"
+    },
+    {
+      "name": "Type Badge",
+      "kind": "chip",
+      "refersTo": "badge-type",
+      "description": "Soft-tinted pill, ink text, icon in the type colour.",
+      "html": "<span class=\"ds-badge ds-badge-trueque\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8h14l-3-3M20 16H6l3 3\"/></svg>Trueque</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px 0 6px; border-radius: 999px; color: #0f1f33; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; line-height: 1; } .ds-badge svg { width: 14px; height: 14px; } .ds-badge-trueque { background: #fdf3ea; } .ds-badge-trueque svg { color: #b25000; } .ds-badge:hover, .ds-badge:active { background: #fdf3ea; } .ds-badge:focus-visible { outline: 2px solid #1f62d6; outline-offset: 2px; }"
+    },
+    {
+      "name": "Listing Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Signature card: inset photo, 2-line title, type badge, zone and date.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-photo\"></span><span class=\"ds-card-body\"><span class=\"ds-card-title\">Taladro percutor con brocas</span><span class=\"ds-card-meta\"><span class=\"ds-card-badge\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0f7a6e\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 8v4l3 2\"/></svg>Préstamo</span><span class=\"ds-card-cat\">Herramientas</span></span><span class=\"ds-card-loc\">El Viñedo, Valencia · 3 dic</span></span></a>",
+      "css": ".ds-card { display: flex; gap: 12px; width: 360px; padding: 10px; border-radius: 14px; background: #ffffff; box-shadow: 0 0 0 1px #e1e7ef, 0 1px 2px rgb(15 31 51 / 0.04), 0 6px 20px rgb(15 31 51 / 0.06); color: #0f1f33; text-decoration: none; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; transition: transform 150ms ease; } .ds-card:hover { transform: translateY(-2px); } .ds-card:active { transform: none; } .ds-card:focus-visible { outline: 2px solid #1f62d6; outline-offset: 2px; } .ds-card-photo { width: 112px; height: 112px; flex-shrink: 0; border-radius: 12px; background: #e1e7ef; } .ds-card-body { display: flex; flex-direction: column; min-width: 0; padding: 4px 0; } .ds-card-title { font-size: 1.0625rem; font-weight: 600; line-height: 1.375; } .ds-card-meta { display: flex; align-items: center; gap: 8px; margin-top: 6px; } .ds-card-badge { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px 0 6px; border-radius: 999px; background: #ebf6f4; font-size: 0.75rem; font-weight: 600; } .ds-card-badge svg { width: 14px; height: 14px; } .ds-card-cat { font-size: 0.75rem; font-weight: 600; color: #4a5a6e; } .ds-card-loc { margin-top: 4px; font-size: 0.875rem; color: #4a5a6e; }"
+    },
+    {
+      "name": "Map Pins",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Type shown by colour + shape + icon: circle (Regalo), diamond (Trueque), rounded square (Préstamo), plus a cluster.",
+      "html": "<div class=\"ds-pins\"><button class=\"ds-pin ds-pin-regalo\" aria-label=\"Regalo\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"8\" width=\"17\" height=\"4\" rx=\"1\"/><path d=\"M5 12v8h14v-8M12 8v12\"/></svg></button><button class=\"ds-pin ds-pin-trueque\" aria-label=\"Trueque\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8h14l-3-3M20 16H6l3 3\"/></svg></button><button class=\"ds-pin ds-pin-prestamo\" aria-label=\"Préstamo\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 8v4l3 2\"/></svg></button><span class=\"ds-cluster\">12</span></div>",
+      "css": ".ds-pins { display: flex; align-items: center; gap: 20px; padding: 20px; background: #e1e7ef; } .ds-pin { position: relative; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: none; background: transparent; color: #ffffff; cursor: pointer; transition: transform 150ms ease; } .ds-pin::before { content: ''; position: absolute; inset: 0; background: var(--pin); border: 2px solid #ffffff; box-shadow: 0 1px 2px rgb(15 31 51 / 0.12); } .ds-pin svg { position: relative; width: 15px; height: 15px; } .ds-pin:hover { transform: scale(1.1); } .ds-pin:active { transform: scale(1.3); } .ds-pin:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; box-shadow: 0 0 0 2px #ffffff; } .ds-pin-regalo { --pin: #c0306b; } .ds-pin-regalo::before { border-radius: 999px; } .ds-pin-trueque { --pin: #b25000; } .ds-pin-trueque::before { border-radius: 7px; transform: rotate(45deg) scale(0.86); } .ds-pin-prestamo { --pin: #0f7a6e; } .ds-pin-prestamo::before { border-radius: 9px; } .ds-cluster { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 999px; border: 2px solid #ffffff; background: #1f62d6; color: #ffffff; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; box-shadow: 0 1px 2px rgb(15 31 51 / 0.12); box-sizing: border-box; }"
+    },
+    {
+      "name": "Empty State",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Dashed white panel with a blue icon disc and a secondary action.",
+      "html": "<div class=\"ds-empty\"><span class=\"ds-empty-disc\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m20 20-4.4-4.4M8.5 11h5\"/></svg></span><h2>Todavía no hay publicaciones en esta zona</h2><p>Prueba con otra búsqueda, otro tipo o mueve el mapa.</p><button class=\"ds-empty-btn\">Publicar algo</button></div>",
+      "css": ".ds-empty { box-sizing: border-box; width: 420px; padding: 40px 24px; border: 1px dashed #8796a8; border-radius: 14px; background: #ffffff; text-align: center; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; color: #0f1f33; } .ds-empty-disc { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto; border-radius: 999px; background: #e8f0fd; color: #1f62d6; } .ds-empty-disc svg { width: 24px; height: 24px; } .ds-empty h2 { margin: 12px 0 0; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.025em; } .ds-empty p { max-width: 24rem; margin: 8px auto 0; font-size: 0.875rem; color: #4a5a6e; } .ds-empty-btn { margin-top: 16px; min-height: 44px; padding: 0 20px; border: none; border-radius: 999px; background: #ffffff; color: #0f1f33; box-shadow: 0 0 0 1px #e1e7ef; font: inherit; font-weight: 500; cursor: pointer; } .ds-empty-btn:hover { background: #e8f0fd; } .ds-empty-btn:active { background: #e8f0fd; } .ds-empty-btn:focus-visible { outline: 2px solid #1f62d6; outline-offset: 2px; }"
+    },
+    {
+      "name": "Bottom Nav",
+      "kind": "nav",
+      "refersTo": "nav-bottom",
+      "description": "Mobile 4-item nav; Publicar is a blue circle.",
+      "html": "<nav class=\"ds-bnav\" aria-label=\"Principal\"><a href=\"#\" class=\"ds-bnav-item ds-bnav-active\" aria-current=\"page\"><span class=\"ds-bnav-pill\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/></svg></span>Explorar</a><a href=\"#\" class=\"ds-bnav-item\"><span class=\"ds-bnav-fab\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></span>Publicar</a><a href=\"#\" class=\"ds-bnav-item\"><span class=\"ds-bnav-pill\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4Z\"/></svg></span>Mensajes</a><a href=\"#\" class=\"ds-bnav-item\"><span class=\"ds-bnav-pill\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6\"/></svg></span>Perfil</a></nav>",
+      "css": ".ds-bnav { display: grid; grid-template-columns: repeat(4, 1fr); width: 390px; border-top: 1px solid #e1e7ef; background: #ffffff; font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; } .ds-bnav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; color: #4a5a6e; font-size: 0.75rem; font-weight: 500; text-decoration: none; } .ds-bnav-item:hover { color: #0f1f33; } .ds-bnav-item:focus-visible { outline: 2px solid #1f62d6; outline-offset: -2px; } .ds-bnav-active { color: #0f1f33; } .ds-bnav-pill { display: grid; place-items: center; width: 56px; height: 32px; border-radius: 999px; transition: background-color 150ms ease; } .ds-bnav-pill svg { width: 24px; height: 24px; } .ds-bnav-active .ds-bnav-pill { background: #f4f7fb; } .ds-bnav-fab { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: #1f62d6; color: #ffffff; transition: transform 150ms ease; } .ds-bnav-fab svg { width: 20px; height: 20px; } .ds-bnav-item:active .ds-bnav-fab { transform: scale(0.95); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Cielo despejado",
+    "overview": "Daloop should feel like a clear sky over the neighbourhood: open, quiet and easy to read at a glance. A cool paper background, white surfaces with 1 px hairline edges, and a single blue that appears only where there is something to tap. Nothing competes with the two things people came for: the map and the neighbours' items. The interface is a calm, well-ordered layer on top. It is never a marketplace shouting for attention.\n\nRestraint is the point. A clean tool is how the app earns trust in a no-money, hyperlocal exchange. Colour carries meaning, not decoration. Blue means \"act here\". Each of the three listing types gets its own colour, always paired with an icon and a pin shape. Everything else stays in ink, grey and white. Depth comes from hairlines and one soft ambient shadow, never from outlines or hard drop shadows.\n\nThis system explicitly rejects three earlier or neighbouring looks. **\"Mercado de barrio\"**, the warm, busy palette Daloop moved away from. **Classifieds clutter**: dense grids, price-forward cards, banners and badges on everything. **Neo-brutalism**: ink outlines, thick borders, hard offset shadows.",
+    "keyCharacteristics": [
+      "One cool paper background (#f4f7fb), white surfaces, 1 px `line` hairlines.",
+      "A single action blue, Azul Señal, reserved for the primary action, active states and focus.",
+      "Three type colours used only on icons, pins and soft badge fills, never alone.",
+      "One typeface, Plus Jakarta Sans, at weights 400, 500 and 600, with tight-tracked headings.",
+      "Pill-shaped controls at fixed heights: 44 px buttons; the explore filter bar (search, state chip, type selector, category chips) shares one 40 px height.",
+      "Mobile first, with a bottom nav; desktop gets a sticky top header."
+    ],
+    "rules": [
+      { "name": "The One Blue Rule", "body": "Azul Señal marks what can be acted on and nothing else. If an element is blue and not interactive (or not the focus ring), it's wrong.", "section": "colors" },
+      { "name": "The Never-Colour-Alone Rule", "body": "A type colour always travels with its icon (and on the map, its pin shape). Test it by greyscaling the screen: Regalo, Trueque and Préstamo must still be distinguishable.", "section": "colors" },
+      { "name": "The Ink-on-Tint Rule", "body": "Type badges use the `-soft` fill with **ink** text; only the icon takes the type colour. Type hues are never used for body text.", "section": "colors" },
+      { "name": "The 600 Ceiling Rule", "body": "Use weights 400 for body, 500 for controls and 600 for titles. Nothing heavier without a written justification. 700 is loaded but reserved.", "section": "typography" },
+      { "name": "The Tight Heading Rule", "body": "Every `h1`, `h2` and `.font-display` gets −0.025em tracking (set globally). Don't override it per component.", "section": "typography" },
+      { "name": "The Hairline-First Rule", "body": "Every raised surface is defined first by a 1px `line` edge and only then by the soft shadow. No `border-2`, no `ring-2 ring-ink`, no hard offset shadows.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** use exactly one `primary` button per screen: Publicar in the header, Me interesa on the detail.",
+      "**Do** define raised surfaces with a 1px `line` hairline plus at most `shadow-soft` or `shadow-card` (`pop` only above the map).",
+      "**Do** keep controls at fixed heights: buttons 44px (`min-h-11`); every control in the explore filter bar 40px (`h-10`, type segments `h-8`), always in pill shape (`rounded-control`).",
+      "**Do** pair every type colour with its icon (gift, arrows, clock) and, on the map, its pin shape (circle, diamond, square).",
+      "**Do** meet AA contrast: 4.5:1 for text, 3:1 for control borders and icons. Use `line-strong` (#8796a8) when a border must be seen.",
+      "**Do** keep focus visible: a 2px Azul Señal outline, or the `on-color` treatment on coloured fills.",
+      "**Do** cap weights at 600 and keep the −0.025em heading tracking.",
+      "**Do** cover loading (skeleton), empty (dashed panel) and error (danger-soft panel with Reintentar) states on every data view."
+    ],
+    "donts": [
+      "**Don't** revert to the \"Mercado de barrio\" palette or any earlier warm, busy direction.",
+      "**Don't** drift into classifieds clutter: no dense multi-column grids, prices, promo banners or badges on every card.",
+      "**Don't** use neo-brutalist devices: no ink outlines, no `border-2`, no `ring-2 ring-ink`, no hard offset shadows.",
+      "**Don't** use Azul Señal for decoration, illustrations or non-interactive text.",
+      "**Don't** use a type hue for text, large fills or to tell types apart without the icon or shape.",
+      "**Don't** add a second typeface or go above weight 600 without a written justification.",
+      "**Don't** add press shadows. Pressed states move (translate or scale) instead.",
+      "**Don't** saturate the map. Keep the tile filter so pins and blue stay the only colour."
+    ]
+  }
+}
