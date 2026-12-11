@@ -225,7 +225,7 @@ A near-monochrome cool palette in ink and grey, with one action blue and three s
 - **Mobile first.** The single breakpoint that changes the chrome is `md` (768px). Below it there is a fixed bottom nav (64px items plus the safe-area inset), and nothing else floats over it. From `md` up there is a sticky 64px header on paper with a hairline bottom border.
 - **Containers.** Header and wide layouts use `max-w-6xl` (72rem) with 24px gutters. Reading and intro columns use `max-w-lg` (32rem), growing to `max-w-xl` (36rem) at `md`, with 16px gutters on mobile and 32px on desktop. Forms and auth use `max-w-md`.
 - **Spacing rhythm** on a 4px base. 8px between chips, 12px between stacked cards and inside cards, 16px for page gutters, 24px for section padding, 40px for generous vertical padding on intros and empty states.
-- **Map + list.** Exploring is map-led. Filters sit above the map and come before it in tab order. The results list scrolls in batches of 6 through an intersection observer.
+- **Map + list.** Exploring is map-led. On mobile the filters float over the top of the map; on desktop they head the results column, and the map runs full height beside it. Either way the filters come first in tab order. The results list scrolls in batches of 6 through an intersection observer.
 - **Horizontal chip strips** scroll with the scrollbar hidden and keep 8px of padding so focus rings aren't clipped.
 
 ## Elevation & Depth
@@ -263,7 +263,7 @@ Calm, pill-shaped and decisive. There is one primary per screen.
 - The `accent` variant is a legacy alias of primary; don't use it in new code.
 
 ### Explore filter bar
-Every control in the bar shares one 40px height, so the search, state chip, type selector and category chips line up wherever they sit next to each other. On desktop (`md`+) it has two rows: the title, search (256px), state chip and type selector, then all the categories wrapping below, left-aligned with the search. There's no horizontal scroll and nothing hidden. On mobile it is the search above a swipeable strip. The strip fades (40px) on whichever edge has more content, so it reads as scrollable, and scroll padding keeps a focused chip clear of the fade.
+Every control in the bar shares one 40px height, so the search, state chip, type selector and category chips line up wherever they sit next to each other. On desktop (`md`+) the filters head the results column (`min(36rem, 55%)` wide): the filters narrow the list, so they sit with it, and the map runs to the top of the screen. Under the title there are three rows: the search (filling the width) with the state chip, then the type selector across the full width with equal segments, then the categories in a swipeable strip. On mobile it is the search above a single swipeable strip. The strip fades (40px) on whichever edge has more content, so it reads as scrollable, and scroll padding keeps a focused chip clear of the fade.
 
 ### Chips (filters)
 Light and quiet until chosen.

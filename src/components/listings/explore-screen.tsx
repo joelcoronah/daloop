@@ -175,39 +175,39 @@ export function ExploreScreen() {
 
   return (
     <div className="flex h-[calc(100dvh-4rem-env(safe-area-inset-bottom))] flex-col md:h-[calc(100dvh-4rem)]">
-      <div className="hidden shrink-0 border-b border-line bg-paper px-4 py-2.5 md:block">
-        <div className="flex items-start gap-3">
-          <h1 className="flex h-10 shrink-0 items-center font-display text-xl font-semibold tracking-tight">Quédate con esto</h1>
-          <ListingFilters
-            idPrefix="escritorio"
-            variant="inline"
-            query={query}
-            type={type}
-            category={category}
-            onQueryChange={changeQuery}
-            onTypeChange={changeType}
-            onCategoryChange={changeCategory}
-            regionName={region?.name ?? null}
-            onRegionClick={() => setPickerOpen(true)}
-          />
-        </div>
-      </div>
-
       <div className="flex min-h-0 flex-1">
+        {/* En escritorio los filtros encabezan la columna de resultados: filtran la lista, y el mapa llega hasta arriba. */}
         <section
           aria-label="Publicaciones"
-          className="hidden min-h-0 w-[36rem] shrink-0 flex-col overflow-y-auto border-r border-line px-4 py-4 md:flex"
+          className="hidden min-h-0 w-[min(36rem,55%)] shrink-0 flex-col border-r border-line md:flex"
         >
-          {listings.isPending ? <ListSkeleton /> : null}
-          {listings.isError ? (
-            <ErrorState
-              description={errorMessage(listings.error)}
-              onRetry={() => {
-                void listings.refetch();
-              }}
+          <div className="shrink-0 space-y-3 border-b border-line bg-paper px-4 pt-4 pb-3">
+            <h1 className="font-display text-xl font-semibold tracking-tight">Quédate con esto</h1>
+            <ListingFilters
+              idPrefix="escritorio"
+              variant="panel"
+              query={query}
+              type={type}
+              category={category}
+              onQueryChange={changeQuery}
+              onTypeChange={changeType}
+              onCategoryChange={changeCategory}
+              regionName={region?.name ?? null}
+              onRegionClick={() => setPickerOpen(true)}
             />
-          ) : null}
-          {listings.data ? <ListingResults key={resultsKey} listings={shown} /> : null}
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
+            {listings.isPending ? <ListSkeleton /> : null}
+            {listings.isError ? (
+              <ErrorState
+                description={errorMessage(listings.error)}
+                onRetry={() => {
+                  void listings.refetch();
+                }}
+              />
+            ) : null}
+            {listings.data ? <ListingResults key={resultsKey} listings={shown} /> : null}
+          </div>
         </section>
 
         <section aria-label="Mapa" className="relative min-h-0 min-w-0 flex-1">

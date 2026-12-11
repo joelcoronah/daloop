@@ -44,30 +44,34 @@ export function ListingFilters({
   /** Región elegida y acción para cambiarla. Si no se pasan, no se muestra el chip. */
   regionName?: string | null;
   onRegionClick?: () => void;
-  /** `inline`: dos filas en escritorio, sin scroll horizontal. `stack`/`strip`: buscador y franja con scroll. */
-  variant?: "stack" | "inline" | "strip";
+  /**
+   * `panel`: cabecera de la columna de resultados en escritorio. Tres filas: buscador y estado,
+   * tipo a todo el ancho y franja de categorías. `stack`/`strip`: buscador y una sola franja con scroll.
+   */
+  variant?: "stack" | "panel" | "strip";
   className?: string;
 }) {
   const search = <SearchField id={`${idPrefix}-buscar`} query={query} onQueryChange={onQueryChange} />;
   const region = onRegionClick ? <RegionChip regionName={regionName} onClick={onRegionClick} /> : null;
-  const typeSegment = <TypeSegment type={type} onTypeChange={onTypeChange} />;
   const categories = <CategoryChips category={category} onCategoryChange={onCategoryChange} />;
 
-  if (variant === "inline") {
+  if (variant === "panel") {
     return (
-      <div className={cn("min-w-0 flex-1 space-y-2", className)}>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="w-64 shrink-0">{search}</div>
+      <div className={cn("space-y-2", className)}>
+        <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1">{search}</div>
           {region}
-          {typeSegment}
         </div>
-        {/* Los chips en reposo no tienen borde: 4 px entre ellos bastan (a 1024 px caben en una fila). Entre filas, 8 px como el resto. */}
-        <div className="flex flex-wrap items-center gap-x-1 gap-y-2" role="group" aria-label="Categoría">
+        <TypeSegment type={type} onTypeChange={onTypeChange} fill />
+        {/* La franja lleva 8 px de margen interno para el foco; los márgenes negativos lo compensan y la alinean con el buscador. */}
+        <ScrollStrip label="Categoría" className="-mx-2 -mt-2 -mb-2">
           {categories}
-        </div>
+        </ScrollStrip>
       </div>
     );
   }
+
+  const typeSegment = <TypeSegment type={type} onTypeChange={onTypeChange} />;
 
   return (
     <div className={cn("space-y-2", className)}>
@@ -89,7 +93,15 @@ const FADE = "2.5rem";
  * Franja con scroll horizontal y la barra oculta. Desvanece el borde por el que queda contenido,
  * para que se entienda que se puede deslizar. El scroll-padding evita que el chip con foco quede bajo el desvanecido.
  */
-function ScrollStrip({ children }: { children: ReactNode }) {
+function ScrollStrip({
+  label = "Filtros",
+  className,
+  children,
+}: {
+  label?: string;
+  className?: string;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: false, end: false });
 
@@ -121,8 +133,11 @@ function ScrollStrip({ children }: { children: ReactNode }) {
     <div
       ref={ref}
       role="group"
-      aria-label="Filtros"
-      className="flex scroll-px-10 gap-2 overflow-x-auto px-2 pt-2 pb-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      aria-label={label}
+      className={cn(
+        "flex scroll-px-10 gap-2 overflow-x-auto px-2 pt-2 pb-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        className,
+      )}
       style={{ maskImage: mask, WebkitMaskImage: mask }}
     >
       {children}
@@ -188,11 +203,27 @@ function RegionChip({ regionName, onClick }: { regionName?: string | null; onCli
   );
 }
 
-function TypeSegment({ type, onTypeChange }: { type: TypeValue; onTypeChange: (value: TypeValue) => void }) {
+function TypeSegment({
+  type,
+  onTypeChange,
+  fill = false,
+}: {
+  type: TypeValue;
+  onTypeChange: (value: TypeValue) => void;
+  /** Ocupa todo el ancho y reparte los segmentos por igual. */
+  fill?: boolean;
+}) {
   const types: TypeValue[] = ["todos", ...LISTING_TYPES];
 
   return (
-    <div role="group" aria-label="Tipo" className="inline-flex h-10 shrink-0 items-center gap-0.5 rounded-control bg-line p-1">
+    <div
+      role="group"
+      aria-label="Tipo"
+      className={cn(
+        "h-10 shrink-0 items-center gap-0.5 rounded-control bg-line p-1",
+        fill ? "flex w-full" : "inline-flex",
+      )}
+    >
       {types.map((item) => {
         const selected = item === type;
         return (
@@ -203,6 +234,8 @@ function TypeSegment({ type, onTypeChange }: { type: TypeValue; onTypeChange: (v
             onClick={() => onTypeChange(item)}
             className={cn(
               SEGMENT_BASE,
+              // El icono distingue el tipo: nunca se encoge. Desde ~780 px el texto y el icono caben con 4 px de margen.
+              fill && "min-w-0 flex-1 justify-center gap-1 px-1 [&>svg]:shrink-0",
               selected ? SEGMENT_SELECTED : SEGMENT_IDLE,
               item === "regalo" && "[&>svg]:text-regalo",
               item === "trueque" && "[&>svg]:text-trueque",
