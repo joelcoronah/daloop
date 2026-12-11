@@ -60,15 +60,15 @@ export function RegionPicker({
       onClose={() => {
         if (open && !required) onClose();
       }}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md rounded-card bg-paper p-0 text-ink shadow-[0_0_0_2px_var(--color-ink),var(--shadow-pop)] backdrop:bg-ink/50"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md rounded-card bg-paper p-0 text-ink ring-1 ring-line shadow-pop backdrop:bg-ink/50"
     >
       <div className="flex max-h-[calc(100dvh-2rem)] flex-col gap-3 p-4">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 id={titleId} className="font-display text-xl font-extrabold tracking-tight">
+            <h2 id={titleId} className="font-display text-xl font-semibold tracking-tight">
               ¿En qué estado buscas?
             </h2>
-            <p className="mt-1 text-sm font-semibold text-muted">Elige tu estado para ver el mapa de esa zona.</p>
+            <p className="mt-1 text-sm font-medium text-muted">Elige tu estado para ver el mapa de esa zona.</p>
           </div>
           {required ? null : (
             <button
@@ -96,13 +96,13 @@ export function RegionPicker({
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Buscar estado"
             autoComplete="off"
-            className="h-11 w-full rounded-full bg-surface px-4 text-base font-semibold shadow-card ring-2 ring-ink placeholder:font-medium placeholder:text-muted"
+            className="h-11 w-full rounded-full bg-surface px-4 text-base font-medium ring-1 ring-line-strong placeholder:font-medium placeholder:text-muted"
           />
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
           {matches.length === 0 ? (
-            <p role="status" className="px-2 py-6 text-center text-sm font-semibold text-muted">
+            <p role="status" className="px-2 py-6 text-center text-sm font-medium text-muted">
               No encontramos ese estado. Revisa cómo lo escribiste.
             </p>
           ) : (
@@ -117,8 +117,8 @@ export function RegionPicker({
                       onClick={() => onSelect(state)}
                       className={
                         selected
-                          ? "flex h-11 w-full cursor-pointer items-center rounded-full bg-primary px-4 text-left text-sm font-extrabold text-white ring-2 ring-ink"
-                          : "flex h-11 w-full cursor-pointer items-center rounded-full bg-surface px-4 text-left text-sm font-extrabold text-ink ring-2 ring-ink hover:bg-primary-soft"
+                          ? "on-color flex h-11 w-full cursor-pointer items-center rounded-full bg-primary px-4 text-left text-sm font-semibold text-on-primary"
+                          : "flex h-11 w-full cursor-pointer items-center rounded-full bg-surface px-4 text-left text-sm font-medium text-ink ring-1 ring-line-strong hover:bg-primary-soft"
                       }
                     >
                       {state.name}

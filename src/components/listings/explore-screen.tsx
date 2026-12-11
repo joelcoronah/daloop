@@ -175,9 +175,9 @@ export function ExploreScreen() {
 
   return (
     <div className="flex h-[calc(100dvh-4rem-env(safe-area-inset-bottom))] flex-col md:h-[calc(100dvh-4rem)]">
-      <div className="hidden shrink-0 border-b-2 border-ink bg-paper px-4 py-2.5 md:block">
+      <div className="hidden shrink-0 border-b border-line bg-paper px-4 py-2.5 md:block">
         <div className="flex items-center gap-3">
-          <h1 className="shrink-0 font-display text-xl font-extrabold tracking-tight">Quédate con esto</h1>
+          <h1 className="shrink-0 font-display text-xl font-semibold tracking-tight">Quédate con esto</h1>
           <ListingFilters
             idPrefix="escritorio"
             variant="inline"
@@ -196,7 +196,7 @@ export function ExploreScreen() {
       <div className="flex min-h-0 flex-1">
         <section
           aria-label="Publicaciones"
-          className="hidden min-h-0 w-[36rem] shrink-0 flex-col overflow-y-auto border-r-2 border-ink px-4 py-4 md:flex"
+          className="hidden min-h-0 w-[36rem] shrink-0 flex-col overflow-y-auto border-r border-line px-4 py-4 md:flex"
         >
           {listings.isPending ? <ListSkeleton /> : null}
           {listings.isError ? (
@@ -211,7 +211,7 @@ export function ExploreScreen() {
         </section>
 
         <section aria-label="Mapa" className="relative min-h-0 min-w-0 flex-1">
-          <div className="absolute inset-x-0 top-0 z-[500] border-b-2 border-ink bg-paper px-3 pt-3 pb-2 md:hidden">
+          <div className="absolute inset-x-0 top-0 z-[500] border-b border-line bg-paper px-3 pt-3 pb-2 md:hidden">
             <h1 className="sr-only">Quédate con esto</h1>
             <ListingFilters
               idPrefix="mapa"
@@ -242,7 +242,7 @@ export function ExploreScreen() {
             type="button"
             aria-label="Centrar en mi ubicación"
             onClick={() => mapHandle.current?.locate()}
-            className="absolute right-3 bottom-48 z-[400] grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-surface text-primary shadow-pop ring-2 ring-ink md:bottom-4"
+            className="absolute right-3 bottom-48 z-[400] grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-surface text-primary ring-1 ring-line md:bottom-4"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="3" />
@@ -253,7 +253,7 @@ export function ExploreScreen() {
           {listings.isFetching && !listings.isError ? (
             <p
               role="status"
-              className="frame-pop absolute left-1/2 top-32 z-[500] inline-flex -translate-x-1/2 items-center gap-2 px-3 py-1.5 text-xs font-extrabold text-ink md:top-3"
+              className="frame-pop absolute left-1/2 top-32 z-[500] inline-flex -translate-x-1/2 items-center gap-2 px-3 py-1.5 text-xs font-semibold text-ink md:top-3"
             >
               <Spinner className="text-primary" />
               Buscando en esta zona…

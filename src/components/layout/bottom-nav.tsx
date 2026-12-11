@@ -35,7 +35,7 @@ function BottomNavView({ pathname }: { pathname: string | null }) {
   return (
     <nav
       aria-label="Principal"
-      className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-ink bg-ink md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface md:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <ul className="grid grid-cols-4">
@@ -49,19 +49,19 @@ function BottomNavView({ pathname }: { pathname: string | null }) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group flex min-h-16 cursor-pointer flex-col items-center justify-center gap-0.5 text-xs font-bold focus-visible:outline-accent",
-                  active ? "text-accent" : "text-nav-muted",
+                  "group flex min-h-16 cursor-pointer flex-col items-center justify-center gap-0.5 text-xs font-medium",
+                  active ? "text-ink" : "text-muted",
                 )}
               >
                 {publish ? (
-                  <span className="-mt-5 grid h-12 w-12 place-items-center rounded-2xl bg-accent text-ink shadow-[0_0_0_2px_var(--color-ink),3px_3px_0_#000] ring-4 ring-ink transition-transform duration-150 group-active:scale-95">
-                    <Icon className="h-6 w-6" />
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-on-primary transition-transform duration-150 group-active:scale-95">
+                    <Icon className="h-5 w-5" />
                   </span>
                 ) : (
                   <span
                     className={cn(
                       "grid h-8 w-14 place-items-center rounded-full transition-colors duration-150",
-                      active && "bg-accent/20",
+                      active && "bg-paper",
                     )}
                   >
                     <Icon className="h-6 w-6" />

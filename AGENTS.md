@@ -29,7 +29,14 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Cambios quirúrgicos: no reformatees ni reescribas código que no forma parte de la tarea.
 - Sigue las convenciones del repo.
 - Para React y Next.js, aplica vercel-react-best-practices y vercel-composition-patterns.
-- Para UI nueva, usa impeccable o frontend-design solo si no hay un sistema de diseño que respetar. En Daloop se respeta la paleta 'Mercado de barrio' y la tipografía de títulos (Bricolage Grotesque en `font-display`) definidas en `src/app/globals.css`: verde botella, fondo crema melocotón, lima como acento, contornos de tinta y los colores de tipo (Regalo magenta, Trueque naranja tostado, Préstamo violeta). No la reviertas a la paleta anterior.
+- Para UI nueva, usa impeccable o frontend-design solo si no hay un sistema de diseño que respetar. En Daloop se respeta la dirección **"Cielo": super limpia y minimalista**, definida en `src/app/globals.css`. No la reviertas a "Mercado de barrio" ni a otra paleta anterior.
+  - Tokens: `paper #f4f7fb`, `surface #ffffff`, `ink #0f1f33`, `muted #4a5a6e`, `line #e1e7ef`, `line-strong #8796a8`, `primary #1f62d6` (`primary-strong #174ea8`, `primary-soft #e8f0fd`, `on-primary #ffffff`), `accent #e8f0fd`, `danger #b42318`. Tipos: Regalo `#c0306b`, Trueque `#b25000`, Préstamo `#0f7a6e` (turquesa), cada uno con su `-soft`.
+  - Tipografía: una sola familia, Plus Jakarta Sans (`--font-main`, cargada en `layout.tsx`). Pesos: 400 en el cuerpo, 500 en controles y 600 en títulos; nada por encima de 600 salvo casos puntuales justificados. Titulares con tracking −0.025em.
+  - Bordes de 1 px en `line` y como mucho la sombra suave (`shadow-soft`/`shadow-card`). Nada de contornos de tinta, `border-2`, `ring-2 ring-ink` ni sombras duras.
+  - Controles: chips de 36 px de alto (`h-9`), botones y buscador de 44 px (`min-h-11`/`h-11`), en píldora (`rounded-control`). Chip activo con la clase `chip-on`.
+  - Una sola acción destacada (botón `primary`) por pantalla: Publicar en el header y "Me interesa" en el detalle.
+  - El color de tipo va solo en el icono y en el pin. Los tipos se distinguen por icono (regalo, flechas, reloj) y por la forma del pin (círculo, rombo, cuadrado), nunca solo por color.
+  - Contraste AA: 4.5:1 para texto y 3:1 para bordes de controles e iconos. Foco visible de 2 px en `primary` (o `on-color` sobre fondos de color).
 - Cada componente o pantalla nueva debe cubrir estados de carga, error y vacío, doble envío de formularios, datos nulos o inesperados, foco y teclado, y responsive.
 - Añade un test por cada uno de esos casos que aplique. Hoy no hay runner de tests en el proyecto; no inventes uno ni declares esos casos cubiertos.
 - Prohibido usar `any`, `@ts-ignore` o `eslint-disable` sin justificarlo en el mismo cambio.

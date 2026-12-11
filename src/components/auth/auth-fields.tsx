@@ -14,12 +14,12 @@ export function Field({
 
   return (
     <div>
-      <label htmlFor={id} className="text-sm font-extrabold">
+      <label htmlFor={id} className="text-sm font-medium">
         {label}
       </label>
       <input
         id={id}
-        className="mt-1.5 h-12 w-full rounded-[0.9rem] bg-surface px-4 text-base font-semibold ring-2 ring-line-strong placeholder:font-medium placeholder:text-muted focus:ring-[3px] focus:ring-primary focus:outline-none"
+        className="mt-1.5 h-11 w-full rounded-xl bg-surface px-4 text-base font-medium ring-1 ring-line-strong placeholder:font-medium placeholder:text-muted focus:ring-2 focus:ring-primary focus:outline-none"
         {...input}
       />
     </div>

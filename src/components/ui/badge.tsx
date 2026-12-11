@@ -5,9 +5,9 @@ import type { ListingType } from "@/lib/types";
 import { TypeIcon } from "@/components/ui/type-icon";
 
 const tones: Record<ListingType | "neutral", string> = {
-  regalo: "bg-regalo text-white shadow-[0_0_0_1.5px_var(--color-ink)]",
-  trueque: "bg-trueque text-white shadow-[0_0_0_1.5px_var(--color-ink)]",
-  prestamo: "bg-prestamo text-white shadow-[0_0_0_1.5px_var(--color-ink)]",
+  regalo: "bg-regalo-soft text-ink [&>svg]:text-regalo",
+  trueque: "bg-trueque-soft text-ink [&>svg]:text-trueque",
+  prestamo: "bg-prestamo-soft text-ink [&>svg]:text-prestamo",
   neutral: "bg-paper text-muted ring-1 ring-line",
 };
 
@@ -23,7 +23,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex h-6 items-center gap-1 rounded-full pl-1.5 pr-2.5 text-xs font-extrabold leading-none",
+        "inline-flex h-6 items-center gap-1 rounded-full pl-1.5 pr-2.5 text-xs font-semibold leading-none",
         tones[tone],
         className,
       )}

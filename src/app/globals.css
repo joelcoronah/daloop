@@ -1,59 +1,61 @@
 @import "tailwindcss";
 
-/* Daloop · paleta "Mercado de barrio": contornos de tinta, sombras duras y lima como acento. */
+/* Daloop · dirección "Cielo": limpia, bordes de 1 px, un solo azul. */
 @theme inline {
-  --color-paper: #fff6e9;
+  --color-paper: #f4f7fb;
   --color-surface: #ffffff;
-  --color-ink: #14201b;
-  --color-muted: #4c5650;
-  --color-line: #eadfcb;
-  --color-line-strong: #14201b;
-  --color-primary: #0a5c45;
-  --color-primary-strong: #063f30;
-  --color-primary-soft: #d4f5e4;
-  --color-accent: #c8f169;
-  --color-accent-soft: #effbd2;
-  --color-nav-muted: #c9d1cc;
-  --color-regalo: #c2185b;
-  --color-regalo-soft: #ffe1ec;
-  --color-trueque: #a94400;
-  --color-trueque-soft: #fff0dc;
-  --color-prestamo: #5b3fd1;
-  --color-prestamo-soft: #ebe6ff;
-  --color-danger: #b3261e;
-  --color-danger-soft: #fde8e6;
-  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
-  --radius-card: 1rem;
+  --color-ink: #0f1f33;
+  --color-muted: #4a5a6e;
+  --color-line: #e1e7ef;
+  --color-line-strong: #8796a8;
+  --color-primary: #1f62d6;
+  --color-primary-strong: #174ea8;
+  --color-primary-soft: #e8f0fd;
+  --color-on-primary: #ffffff;
+  --color-accent: #e8f0fd;
+  --color-accent-soft: #f2f6fd;
+  --color-nav-muted: var(--color-muted);
+  --color-regalo: #c0306b;
+  --color-regalo-soft: #fcf0f5;
+  --color-trueque: #b25000;
+  --color-trueque-soft: #fdf3ea;
+  --color-prestamo: #0f7a6e;
+  --color-prestamo-soft: #ebf6f4;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdf0ef;
+  --font-sans: var(--font-main), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-main), ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 0.875rem;
   --radius-control: 999px;
-  --shadow-card: 3px 3px 0 var(--color-ink);
-  --shadow-pop: 4px 4px 0 var(--color-ink);
-  --shadow-press: 0 3px 0 var(--color-ink);
+  --shadow-card: 0 1px 2px rgb(15 31 51 / 0.04), 0 6px 20px rgb(15 31 51 / 0.06);
+  --shadow-soft: 0 1px 2px rgb(15 31 51 / 0.04), 0 6px 20px rgb(15 31 51 / 0.06);
+  --shadow-pop: 0 10px 30px rgb(15 31 51 / 0.1);
+  --shadow-press: none;
 }
 
-/* Superficie con contorno de tinta de 2 px y sombra dura: tarjetas, cajas y hojas. */
+/* Superficie blanca con borde de 1 px y sombra suave. */
 @utility frame {
   background: var(--color-surface);
   border-radius: var(--radius-card);
-  box-shadow: 0 0 0 2px var(--color-ink), var(--shadow-card);
+  box-shadow: 0 0 0 1px var(--color-line), var(--shadow-card);
 }
 
 @utility frame-pop {
   background: var(--color-surface);
   border-radius: var(--radius-card);
-  box-shadow: 0 0 0 2px var(--color-ink), var(--shadow-pop);
+  box-shadow: 0 0 0 1px var(--color-line), var(--shadow-pop);
 }
 
-/* Etiqueta sobre los h1: píldora lima con contorno de tinta. */
+/* Etiqueta sobre los h1: muted, peso medio. */
 @utility eyebrow {
   display: inline-block;
   border-radius: 999px;
-  background: var(--color-accent);
-  color: var(--color-ink);
-  padding: 0.125rem 0.625rem;
+  background: transparent;
+  color: var(--color-muted);
+  padding: 0;
   font-size: 0.875rem;
-  font-weight: 800;
-  box-shadow: 0 0 0 2px var(--color-ink);
+  font-weight: 500;
+  box-shadow: none;
 }
 
 @utility skeleton {
@@ -85,17 +87,29 @@ body {
   color: var(--color-ink);
 }
 
-/* En @layer base para que cada componente pueda ajustar el color del foco (p. ej. sobre la barra de tinta). */
+h1,
+h2,
+.font-display {
+  letter-spacing: -0.025em;
+}
+
+/* Chip activo: fondo primary, texto on-primary. */
+.chip-on {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* En @layer base para que cada componente pueda ajustar el color del foco. */
 @layer base {
   :focus-visible {
-    outline: 3px solid var(--color-ink);
-    outline-offset: 3px;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
 }
 
-/* Foco sobre fondos de color (pines, chips activos, FAB): tinta con halo blanco. */
+/* Foco sobre fondos de color (pines, chips activos, FAB): on-primary con halo blanco. */
 .on-color:focus-visible {
-  outline-color: var(--color-ink);
+  outline-color: var(--color-on-primary);
   box-shadow: 0 0 0 2px white;
 }
 
@@ -107,9 +121,9 @@ body {
   transform: translateY(-200%);
   border-radius: 999px;
   background: var(--color-primary);
-  color: white;
+  color: var(--color-on-primary);
   padding: 0.6rem 1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .skip-link:focus {
@@ -132,7 +146,7 @@ body {
 }
 
 .leaflet-tile-pane {
-  filter: grayscale(0.85) contrast(0.95) brightness(1.06);
+  filter: saturate(0.35) hue-rotate(-8deg);
 }
 
 .leaflet-div-icon.daloop-pin,
@@ -146,8 +160,8 @@ body {
   position: relative;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   color: white;
   transition: transform 150ms ease;
 }
@@ -157,14 +171,14 @@ body {
   position: absolute;
   inset: 0;
   background: var(--pin);
-  border: 2.5px solid var(--color-ink);
-  box-shadow: 2px 2px 0 var(--color-ink);
+  border: 2px solid white;
+  box-shadow: 0 1px 2px rgb(15 31 51 / 0.12);
 }
 
 .pin svg {
   position: relative;
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
 }
 
 .pin--regalo {
@@ -200,10 +214,10 @@ body {
 .pin--selected::after {
   content: "";
   position: absolute;
-  inset: -7px;
+  inset: -6px;
   z-index: -1;
   border-radius: 999px;
-  border: 3px solid var(--color-ink);
+  border: 2px solid var(--color-primary);
   background: rgb(255 255 255 / 0.35);
 }
 
@@ -214,22 +228,22 @@ body {
 .cluster {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: 999px;
-  border: 2.5px solid var(--color-ink);
-  background: var(--color-accent);
-  color: var(--color-ink);
+  border: 2px solid white;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 800;
-  box-shadow: 3px 3px 0 var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(15 31 51 / 0.12);
 }
 
 .cluster--lg {
-  width: 52px;
-  height: 52px;
-  font-size: 1rem;
+  width: 38px;
+  height: 38px;
+  font-size: 0.875rem;
 }
 
 /* Zona aproximada del mini-mapa. */

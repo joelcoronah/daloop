@@ -4,8 +4,8 @@ import type { ListingCategory, ListingType } from "@/lib/types";
 import { TypeIcon } from "@/components/ui/type-icon";
 
 const CHIP_BASE =
-  "inline-flex h-10 shrink-0 cursor-pointer items-center rounded-full px-3.5 text-sm font-extrabold ring-2 ring-ink transition-colors duration-150";
-const CHIP_PRESSED = "shadow-[2px_2px_0_var(--color-ink)]";
+  "inline-flex h-9 shrink-0 cursor-pointer items-center rounded-full px-3.5 text-sm font-medium transition-colors duration-150";
+const CHIP_IDLE = "bg-surface text-ink ring-1 ring-line-strong";
 
 export function ListingFilters({
   idPrefix,
@@ -60,7 +60,7 @@ export function ListingFilters({
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder="Buscar en tu zona"
           autoComplete="off"
-          className="h-11 w-full rounded-full bg-surface pr-4 pl-11 text-base font-semibold shadow-card ring-2 ring-ink placeholder:font-medium placeholder:text-muted"
+          className="h-11 w-full rounded-full bg-surface pr-4 pl-11 text-base font-medium ring-1 ring-line-strong placeholder:font-medium placeholder:text-muted"
         />
       </div>
       <div
@@ -76,13 +76,16 @@ export function ListingFilters({
             type="button"
             onClick={onRegionClick}
             aria-label={regionName ? `Estado: ${regionName}. Cambiar estado` : "Elegir estado"}
-            className={cn(CHIP_BASE, "gap-1.5 bg-accent text-ink", CHIP_PRESSED)}
+            className={cn(CHIP_BASE, CHIP_IDLE, "gap-1.5")}
           >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <svg viewBox="0 0 24 24" className="h-4 w-4 text-primary" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
               <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
               <circle cx="12" cy="10" r="2.5" />
             </svg>
             {regionName ?? "Elegir estado"}
+            <svg viewBox="0 0 24 24" className="h-4 w-4 text-muted" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
           </button>
         ) : null}
         {chips}
@@ -117,25 +120,20 @@ function FilterChips({
             className={cn(
               CHIP_BASE,
               "gap-1.5",
-              selected && CHIP_PRESSED,
-              selected && "on-color text-white",
-              selected && item === "todos" && "bg-ink",
-              selected && item === "regalo" && "bg-regalo",
-              selected && item === "trueque" && "bg-trueque",
-              selected && item === "prestamo" && "bg-prestamo",
-              !selected && "bg-surface",
-              !selected && item === "todos" && "text-ink",
-              !selected && item === "regalo" && "text-regalo",
-              !selected && item === "trueque" && "text-trueque",
-              !selected && item === "prestamo" && "text-prestamo",
+              selected ? "chip-on on-color" : CHIP_IDLE,
             )}
           >
-            {item === "todos" ? null : <TypeIcon type={item} className="h-4 w-4" />}
+            {item === "todos" ? null : (
+              <TypeIcon
+                type={item}
+                className={cn("h-4 w-4", !selected && item === "regalo" && "text-regalo", !selected && item === "trueque" && "text-trueque", !selected && item === "prestamo" && "text-prestamo")}
+              />
+            )}
             {item === "todos" ? "Todos" : LISTING_TYPE_LABEL[item]}
           </button>
         );
       })}
-      <span className="mx-0.5 w-0.5 shrink-0 self-stretch rounded-full bg-ink/20" aria-hidden="true" />
+      <span className="mx-0.5 w-px shrink-0 self-stretch bg-line" aria-hidden="true" />
       <FilterChip selected={category === "todas"} onClick={() => onCategoryChange("todas")}>
         Todas
       </FilterChip>
@@ -162,10 +160,7 @@ function FilterChip({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={cn(
-        CHIP_BASE,
-        selected ? cn("bg-primary-soft text-primary-strong", CHIP_PRESSED) : "bg-surface text-muted",
-      )}
+      className={cn(CHIP_BASE, selected ? "chip-on on-color" : CHIP_IDLE)}
     >
       {children}
     </button>

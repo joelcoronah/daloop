@@ -38,7 +38,7 @@ function SiteHeaderView({
   userName?: string;
 }) {
   return (
-    <header className="sticky top-0 z-20 hidden border-b-2 border-ink bg-paper md:block">
+    <header className="sticky top-0 z-20 hidden border-b border-line bg-paper md:block">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-6">
         <Logo />
         <nav aria-label="Principal" className="flex items-center gap-1">
@@ -48,7 +48,7 @@ function SiteHeaderView({
               href={link.href}
               aria-current={pathname && isActive(pathname, link.href) ? "page" : undefined}
               className={cn(
-                "inline-flex min-h-11 cursor-pointer items-center rounded-full px-3 text-sm font-bold",
+                "inline-flex min-h-11 cursor-pointer items-center rounded-full px-3 text-sm font-medium",
                 pathname && isActive(pathname, link.href)
                   ? "bg-primary-soft text-primary-strong"
                   : "text-muted hover:text-ink",
@@ -59,14 +59,14 @@ function SiteHeaderView({
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <ButtonLink href="/publicar" variant="accent">
+          <ButtonLink href="/publicar" variant="primary">
             Publicar
           </ButtonLink>
           {userName ? (
             <>
               <Link
                 href="/perfil"
-                className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold"
+                className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium"
               >
                 {userName}
               </Link>

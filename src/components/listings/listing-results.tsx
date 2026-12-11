@@ -64,11 +64,11 @@ export function ListingResults({ listings }: { listings: Listing[] }) {
               href={`/publicaciones/${listing.id}`}
               className="frame flex min-h-11 cursor-pointer gap-3 p-2.5 transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0"
             >
-              <span className="relative size-28 shrink-0 overflow-hidden rounded-[0.9rem] bg-line">
+              <span className="relative size-28 shrink-0 overflow-hidden rounded-xl bg-line">
                 <Image src={listing.photos[0]} alt="" fill sizes="112px" className="object-cover" />
               </span>
               <span className="min-w-0 py-1">
-                <span className="line-clamp-2 text-[1.0625rem] font-extrabold leading-snug">{listing.title}</span>
+                <span className="line-clamp-2 text-[1.0625rem] font-semibold leading-snug">{listing.title}</span>
                 <span className="mt-1.5 flex flex-wrap items-center gap-2">
                   <ListingTypeBadge type={listing.type} />
                   <span className="text-xs font-semibold text-muted">{CATEGORY_LABEL[listing.category]}</span>
@@ -92,7 +92,7 @@ export function ListingResults({ listings }: { listings: Listing[] }) {
         </div>
       ) : null}
       <p className="mt-5 text-center text-sm">
-        <Link href="/ranking" className="cursor-pointer font-bold text-primary">
+        <Link href="/ranking" className="cursor-pointer font-semibold text-primary">
           Ranking de tu ciudad
         </Link>
       </p>
