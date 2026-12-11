@@ -5,7 +5,14 @@ import { TypeIcon } from "@/components/ui/type-icon";
 
 const CHIP_BASE =
   "inline-flex h-9 shrink-0 cursor-pointer items-center rounded-full px-3.5 text-sm font-medium transition-colors duration-150";
-const CHIP_IDLE = "bg-surface text-ink ring-1 ring-line-strong";
+const CHIP_IDLE = "text-ink hover:bg-line/60";
+const CHIP_SELECTED = "bg-primary-soft font-semibold text-primary-strong ring-1 ring-primary";
+const CHIP_REGION = "bg-surface text-ink shadow-soft hover:bg-paper";
+const SEGMENT_BASE =
+  "inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-control px-3.5 text-sm font-medium transition-colors duration-150";
+const SEGMENT_IDLE = "text-muted hover:text-ink";
+const SEGMENT_SELECTED =
+  "bg-surface font-semibold text-ink shadow-[0_1px_3px_rgb(15_31_51/0.18)] ring-1 ring-line-strong";
 
 export function ListingFilters({
   idPrefix,
@@ -76,7 +83,7 @@ export function ListingFilters({
             type="button"
             onClick={onRegionClick}
             aria-label={regionName ? `Estado: ${regionName}. Cambiar estado` : "Elegir estado"}
-            className={cn(CHIP_BASE, CHIP_IDLE, "gap-1.5")}
+            className={cn(CHIP_BASE, CHIP_REGION, "gap-1.5")}
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4 text-primary" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2">
               <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
@@ -109,31 +116,30 @@ function FilterChips({
 
   return (
     <>
-      {types.map((item) => {
-        const selected = item === type;
-        return (
-          <button
-            key={item}
-            type="button"
-            aria-pressed={selected}
-            onClick={() => onTypeChange(item)}
-            className={cn(
-              CHIP_BASE,
-              "gap-1.5",
-              selected ? "chip-on on-color" : CHIP_IDLE,
-            )}
-          >
-            {item === "todos" ? null : (
-              <TypeIcon
-                type={item}
-                className={cn("h-4 w-4", !selected && item === "regalo" && "text-regalo", !selected && item === "trueque" && "text-trueque", !selected && item === "prestamo" && "text-prestamo")}
-              />
-            )}
-            {item === "todos" ? "Todos" : LISTING_TYPE_LABEL[item]}
-          </button>
-        );
-      })}
-      <span className="mx-0.5 w-px shrink-0 self-stretch bg-line" aria-hidden="true" />
+      <div role="group" aria-label="Tipo" className="inline-flex h-11 shrink-0 items-center gap-0.5 rounded-control bg-line p-1">
+        {types.map((item) => {
+          const selected = item === type;
+          return (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => onTypeChange(item)}
+              className={cn(
+                SEGMENT_BASE,
+                selected ? SEGMENT_SELECTED : SEGMENT_IDLE,
+                item === "regalo" && "[&>svg]:text-regalo",
+                item === "trueque" && "[&>svg]:text-trueque",
+                item === "prestamo" && "[&>svg]:text-prestamo",
+              )}
+            >
+              {item === "todos" ? null : <TypeIcon type={item} className="h-4 w-4" />}
+              {item === "todos" ? "Todos" : LISTING_TYPE_LABEL[item]}
+            </button>
+          );
+        })}
+      </div>
+      <span className="mx-0.5 w-0.5 shrink-0 self-stretch rounded-full bg-line" aria-hidden="true" />
       <FilterChip selected={category === "todas"} onClick={() => onCategoryChange("todas")}>
         Todas
       </FilterChip>
@@ -160,7 +166,7 @@ function FilterChip({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={cn(CHIP_BASE, selected ? "chip-on on-color" : CHIP_IDLE)}
+      className={cn(CHIP_BASE, selected ? CHIP_SELECTED : CHIP_IDLE)}
     >
       {children}
     </button>
