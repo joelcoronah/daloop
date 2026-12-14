@@ -97,8 +97,16 @@ export function updateDb(mutate: (draft: MockDatabase) => void): MockDatabase {
     throw new ApiError("La capa de datos simulada solo corre en el navegador.");
   }
 
-  const draft = load();
+  // Se muta una copia: si no se puede guardar (cuota llena), la memoria queda como estaba.
+  const draft = structuredClone(load());
   mutate(draft);
-  window.localStorage.setItem(MOCK_STORAGE_KEY, JSON.stringify(draft));
+  try {
+    window.localStorage.setItem(MOCK_STORAGE_KEY, JSON.stringify(draft));
+  } catch {
+    throw new ApiError(
+      "No queda espacio en este navegador para guardar más. Prueba con menos fotos.",
+    );
+  }
+  memory = draft;
   return structuredClone(draft);
 }

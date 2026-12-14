@@ -154,6 +154,12 @@ export interface ConversationDetail {
   messages: Message[];
 }
 
+/** Alguien que escribió por una publicación tuya, y si ya le calificaste por ella. */
+export interface ListingContact {
+  user: PublicUser;
+  rated: boolean;
+}
+
 export interface RankingEntry {
   position: number;
   user: PublicUser;

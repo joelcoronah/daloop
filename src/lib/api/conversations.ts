@@ -3,7 +3,12 @@ import { ApiError } from "@/lib/api/errors";
 import { presentPublicUser } from "@/lib/api/present";
 import { newId } from "@/lib/ids";
 import { readDb, updateDb } from "@/lib/mocks/db";
-import type { ConversationDetail, ConversationSummary, Message } from "@/lib/types";
+import type {
+  ConversationDetail,
+  ConversationSummary,
+  ListingContact,
+  Message,
+} from "@/lib/types";
 
 function requireUser(db: ReturnType<typeof readDb>): string {
   if (!db.sessionUserId) throw new ApiError("Inicia sesión para escribir.");
@@ -64,6 +69,43 @@ export async function getConversation(id: string): Promise<ConversationDetail | 
     participants,
     messages: conversation.messages.slice(),
   };
+}
+
+/**
+ * Personas que escribieron por una publicación propia. Sirve para elegir
+ * con quién se hizo la entrega al completarla y calificar.
+ */
+export async function getListingContacts(listingId: string): Promise<ListingContact[]> {
+  await delay(200);
+  const db = readDb();
+  const userId = requireUser(db);
+  const listing = db.listings.find((item) => item.id === listingId);
+  if (!listing) throw new ApiError("No encontramos esa publicación.");
+  if (listing.ownerId !== userId) {
+    throw new ApiError("Solo quien publicó puede ver con quién conversó.");
+  }
+
+  const otherIds = new Set(
+    db.conversations
+      .filter(
+        (conversation) =>
+          conversation.listingId === listingId && conversation.participantIds.includes(userId),
+      )
+      .flatMap((conversation) => conversation.participantIds.filter((id) => id !== userId)),
+  );
+
+  return [...otherIds]
+    .map((id) => db.users.find((user) => user.id === id))
+    .filter((user): user is NonNullable<typeof user> => !!user)
+    .map((user) => ({
+      user: presentPublicUser(user, db.ratings),
+      rated: db.ratings.some(
+        (rating) =>
+          rating.fromUserId === userId &&
+          rating.toUserId === user.id &&
+          rating.listingId === listingId,
+      ),
+    }));
 }
 
 export async function getOrCreateConversation(listingId: string): Promise<ConversationDetail> {

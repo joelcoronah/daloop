@@ -59,9 +59,12 @@ function SiteHeaderView({
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2">
-          <ButtonLink href="/publicar" variant="primary">
-            Publicar
-          </ButtonLink>
+          {/* En /publicar el envío del formulario es la acción principal: no se repite aquí. */}
+          {pathname !== "/publicar" ? (
+            <ButtonLink href="/publicar" variant="primary">
+              Publicar
+            </ButtonLink>
+          ) : null}
           {userName ? (
             <>
               <Link

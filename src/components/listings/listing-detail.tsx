@@ -1,15 +1,15 @@
 "use client";
 
 import { useCurrentUser } from "@/components/auth/use-current-user";
-import { ListingTypeBadge } from "@/components/ui/badge";
+import { ListingTypeBadge, StatusBadge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { EmptyState, ErrorState } from "@/components/ui/empty-state";
 import { TypeIcon } from "@/components/ui/type-icon";
 import { errorMessage, getListingById, getOrCreateConversation, getUserById } from "@/lib/api";
-import { CATEGORY_LABEL, PLACEHOLDER_PHOTO, STATUS_LABEL } from "@/lib/constants";
+import { CATEGORY_LABEL, PLACEHOLDER_PHOTO } from "@/lib/constants";
 import { formatReputation, formatShortDate } from "@/lib/format";
 import { queryKeys } from "@/lib/query-keys";
-import type { Listing, ListingStatus } from "@/lib/types";
+import type { Listing } from "@/lib/types";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,13 +21,6 @@ const ListingMiniMap = dynamic(() => import("@/components/map/listing-mini-map")
   ssr: false,
   loading: () => <div className="skeleton h-44" />,
 });
-
-const STATUS_CLASS: Record<ListingStatus, string> = {
-  disponible: "bg-primary-soft text-primary-strong before:bg-primary",
-  reservada: "bg-surface text-ink ring-1 ring-line before:bg-muted",
-  completada: "bg-paper text-muted ring-1 ring-line before:bg-muted",
-  cerrada: "bg-paper text-muted ring-1 ring-line before:bg-muted",
-};
 
 export function ListingDetail({ id }: { id: string }) {
   const listing = useQuery({
@@ -126,9 +119,7 @@ function ListingBody({ listing }: { listing: Listing }) {
           <div className="flex flex-wrap items-center gap-2">
             <ListingTypeBadge type={listing.type} />
             <span className="text-sm font-medium text-muted">{CATEGORY_LABEL[listing.category]}</span>
-            <span className={`inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold before:h-2 before:w-2 before:rounded-full ${STATUS_CLASS[listing.status]}`}>
-              {STATUS_LABEL[listing.status]}
-            </span>
+            <StatusBadge status={listing.status} />
           </div>
           <h1 className="mt-3 font-display text-[1.75rem] leading-[1.1] font-semibold tracking-tight md:text-4xl">{listing.title}</h1>
           <p className="mt-1 text-sm text-muted">Publicada el {formatShortDate(listing.publishedAt)}</p>

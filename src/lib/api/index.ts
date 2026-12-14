@@ -16,6 +16,7 @@ export {
 export {
   getConversation,
   getConversations,
+  getListingContacts,
   getOrCreateConversation,
   sendMessage,
   sharePhone,

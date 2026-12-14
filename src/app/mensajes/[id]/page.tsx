@@ -1,4 +1,4 @@
-import { ScreenIntro } from "@/components/layout/screen-intro";
+import { MessagesScreen } from "@/components/messages/messages-screen";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
@@ -12,11 +12,10 @@ export default function ConversationPage({
   return (
     <Suspense
       fallback={
-        <ScreenIntro
-          eyebrow="Conversación"
-          title="El hilo todavía no está en pantalla"
-          description="Desde aquí se va a escribir, ver la publicación y compartir el teléfono."
-        />
+        <div role="status" className="mx-auto w-full max-w-6xl px-4 py-6">
+          <span className="sr-only">Cargando la conversación</span>
+          <div className="skeleton h-64 rounded-card" />
+        </div>
       }
     >
       <ConversationBody params={params} />
@@ -26,12 +25,5 @@ export default function ConversationPage({
 
 async function ConversationBody({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-
-  return (
-    <ScreenIntro
-      eyebrow="Conversación"
-      title="El hilo todavía no está en pantalla"
-      description={`Desde aquí se va a escribir, ver la publicación y compartir el teléfono. Referencia: ${id}.`}
-    />
-  );
+  return <MessagesScreen conversationId={id} />;
 }

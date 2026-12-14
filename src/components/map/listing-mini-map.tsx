@@ -10,7 +10,7 @@ import { typeIconSvg } from "@/components/ui/type-icon";
 /** Radio de la zona aproximada, en metros: no se muestra la dirección exacta. */
 const ZONE_RADIUS_M = 350;
 
-function pinIcon(type: ListingType) {
+export function pinIcon(type: ListingType) {
   return L.divIcon({
     className: "daloop-pin",
     html: `<span class="pin pin--${type}">${typeIconSvg(type)}</span>`,
