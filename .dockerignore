@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.env*
+.playwright-mcp
+.cursor
+.claude
+npm-debug.log*
+Dockerfile
+.dockerignore
