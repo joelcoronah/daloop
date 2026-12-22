@@ -4,7 +4,7 @@ import { presentPublicUser, presentUser } from "@/lib/api/present";
 import { newId } from "@/lib/ids";
 import { readDb, updateDb } from "@/lib/mocks/db";
 import { normalizeText } from "@/lib/text";
-import type { CreateRatingInput, PublicUser, RankingEntry, Rating } from "@/lib/types";
+import type { CreateRatingInput, PublicUser, RankingEntry, Rating, ReceivedRating } from "@/lib/types";
 
 export async function getUserById(id: string): Promise<PublicUser | null> {
   await delay();
@@ -12,6 +12,25 @@ export async function getUserById(id: string): Promise<PublicUser | null> {
   const user = db.users.find((candidate) => candidate.id === id);
   if (!user) return null;
   return presentPublicUser(user, db.ratings);
+}
+
+/** Calificaciones que recibió una persona, de la más reciente a la más antigua. */
+export async function getReceivedRatings(userId: string): Promise<ReceivedRating[]> {
+  await delay();
+  const db = readDb();
+  return db.ratings
+    .filter((rating) => rating.toUserId === userId)
+    .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
+    .map((rating) => {
+      const author = db.users.find((user) => user.id === rating.fromUserId);
+      return {
+        id: rating.id,
+        stars: rating.stars,
+        comment: rating.comment,
+        createdAt: rating.createdAt,
+        author: author ? { id: author.id, name: author.name } : null,
+      };
+    });
 }
 
 export async function getRanking(city?: string): Promise<RankingEntry[]> {

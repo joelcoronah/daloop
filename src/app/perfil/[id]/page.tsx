@@ -1,4 +1,4 @@
-import { ScreenIntro } from "@/components/layout/screen-intro";
+import { PublicProfile, PublicProfileSkeleton } from "@/components/profile/public-profile";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
@@ -10,15 +10,7 @@ export default function PublicProfilePage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <ScreenIntro
-          eyebrow="Perfil"
-          title="La ficha de otra persona"
-          description="Se verá el nombre, la zona, la reputación y las entregas. Nunca el teléfono ni el correo."
-        />
-      }
-    >
+    <Suspense fallback={<PublicProfileSkeleton />}>
       <PublicProfileBody params={params} />
     </Suspense>
   );
@@ -26,12 +18,6 @@ export default function PublicProfilePage({
 
 async function PublicProfileBody({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-
-  return (
-    <ScreenIntro
-      eyebrow="Perfil"
-      title="La ficha de otra persona"
-      description={`Se verá el nombre, la zona, la reputación y las entregas. Nunca el teléfono ni el correo. Referencia: ${id}.`}
-    />
-  );
+  // `key`: al pasar de un perfil a otro, la lista de calificaciones vuelve a empezar plegada.
+  return <PublicProfile key={id} id={id} />;
 }

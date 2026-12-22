@@ -32,6 +32,8 @@ export async function getConversations(): Promise<ConversationSummary[]> {
         id: conversation.id,
         listingId: listing.id,
         listingTitle: listing.title,
+        listingType: listing.type,
+        listingPhoto: listing.photos[0] ?? null,
         otherUser: presentPublicUser(other, db.ratings),
         lastMessage,
       };

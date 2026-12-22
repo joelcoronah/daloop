@@ -2,6 +2,7 @@
 
 import { ChatIcon, ExploreIcon, PlusIcon, UserIcon } from "@/components/layout/icons";
 import { cn } from "@/lib/cn";
+import { requestMapView } from "@/lib/map-view-request";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentType } from "react";
@@ -47,6 +48,15 @@ function BottomNavView({ pathname }: { pathname: string | null }) {
             <li key={item.href}>
               <Link
                 href={item.href}
+                onNavigate={
+                  item.href === "/"
+                    ? (event) => {
+                        requestMapView();
+                        // Ya en Explorar no hay a dónde ir, y navegar quitaría ?estado= de la dirección.
+                        if (pathname === "/") event.preventDefault();
+                      }
+                    : undefined
+                }
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "group flex min-h-16 cursor-pointer flex-col items-center justify-center gap-0.5 text-xs font-medium",

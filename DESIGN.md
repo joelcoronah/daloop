@@ -244,7 +244,8 @@ The surfaces are nearly flat: hairlines plus one soft ambient shadow. Tone does 
 ## Shapes
 
 - **Pills for anything you tap** (999px, `rounded-control`): buttons, chips, the search field, the segmented control, nav links, badges and the skip link.
-- **Soft cards** (14px, `rounded-card`): cards, sheets, empty and error panels.
+- **Soft cards** (14px, `rounded-card`): cards, dialogs, empty and error panels.
+- **Bottom sheets** (28px, top corners only): the results sheet and the option sheet on mobile.
 - **Thumbnails** (12px): photos inside cards are inset and less rounded than their card.
 - **Pins carry meaning through shape.** A circle (Regalo), a 45° diamond (Trueque) and a rounded square (Préstamo), 30px with a 2px white keyline. The selected pin scales to 1.3× and gets a 2px Azul Señal halo.
 - **Map tiles** are desaturated (`saturate(0.35) hue-rotate(-8deg)`) so pins and blue stay the only colour on the map.
@@ -257,13 +258,14 @@ Calm, pill-shaped and decisive. There is one primary per screen.
 - **Primary:** Azul Señal fill, white text; hover goes to `primary-strong`. Reserved for **Publicar** (header) and **Me interesa** (detail).
 - **Secondary:** white fill with a 1px `line` ring and ink text; hover gives `primary-soft`. Use it for "Entrar", "Reintentar" and "Publicar algo" in empty states.
 - **Ghost:** transparent with blue text; hover gives `primary-soft`. Use it for tertiary links.
+- **Quiet:** transparent with muted text; hover gives `primary-soft`. Use it for the secondary steps next to the recommended action, as in Mis publicaciones.
 - **Danger:** `danger` fill, white text; hover darkens slightly (`brightness-95`).
 - **Loading:** a spinner before the label, `aria-busy` and `aria-disabled`. Clicks are swallowed, but the button doesn't take the disabled style and keeps focus. This prevents double submits.
 - **Disabled:** `line` fill, muted text, no ring, `not-allowed` cursor.
 - The `accent` variant is a legacy alias of primary; don't use it in new code.
 
 ### Explore filter bar
-Every control in the bar shares one 40px height, so the search, state chip, type selector and category chips line up wherever they sit next to each other. On desktop (`md`+) the filters head the results column (`min(36rem, 55%)` wide): the filters narrow the list, so they sit with it, and the map runs to the top of the screen. Under the title there are three rows: the search (filling the width) with the state chip, then the type selector across the full width with equal segments, then the categories in a swipeable strip. On mobile it is the search above a single swipeable strip. The strip fades (40px) on whichever edge has more content, so it reads as scrollable, and scroll padding keeps a focused chip clear of the fade.
+Every control in the bar shares one 40px height, so the search, state chip, type selector and category chips line up wherever they sit next to each other. On desktop (`md`+) the filters head the results column (`min(36rem, 55%)` wide): the filters narrow the list, so they sit with it, and the map runs to the top of the screen. Under the title there are three rows: the search (filling the width) with the state chip, then the type selector across the full width with equal segments, then the categories in a swipeable strip. On mobile it is the search above one row that never scrolls: the state chip (fills the space left, truncates), the type and the category. Type and category each open an option sheet (`OptionSheet`): a white panel from the bottom with a title, a close button and rows of at least 48px. The chosen row has a `primary-soft` fill and a check, and tapping a row applies it and closes. The Ranking uses the same chip and sheet for the city; from `md` up the sheet becomes a centred dialog. The category chip is a 40px funnel icon, filled when a category is chosen, and the results sheet takes the category name as its title. A chip with a filter on uses the selected chip style. The desktop strip fades (40px) on whichever edge has more content, so it reads as scrollable, and scroll padding keeps a focused chip clear of the fade.
 
 ### Chips (filters)
 Light and quiet until chosen.
@@ -284,7 +286,7 @@ A 40px white pill with a 1px `line-strong` ring, a muted 20px magnifier at 14px 
 - **Neutral badge:** paper fill, muted text, 1px `line` ring. Use it for status and meta.
 
 ### Listing card (signature)
-A white `frame` (14px radius, hairline and soft shadow) with 10px padding. A 112px square photo (12px radius, `line` placeholder) sits next to a 2-line title, then the type badge and a muted category caption, then "zona, ciudad · fecha" in muted 0.875rem. The whole card is one link. Hover lifts it 2px; pressing returns it.
+A white `frame` (14px radius, hairline and soft shadow) with 10px padding. A 112px square photo (12px radius, `line` placeholder) sits next to a 2-line title, then the type badge and a muted category caption, then one line with the deal terms when there are any ("Busca: …" for a Trueque, "Plazo: …" for a Préstamo), then "zona, ciudad · fecha" in muted 0.875rem. The whole card is one link. Hover lifts it 2px; pressing returns it.
 
 ### Map pins and clusters (signature)
 Type is shown by fill colour, white icon and **shape** together (see Shapes). Clusters are 38px Azul Señal circles with a white keyline and a 600 count. Pins and clusters on a coloured fill use the `on-color` focus treatment.

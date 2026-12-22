@@ -3,12 +3,13 @@ import { cn } from "@/lib/cn";
 import Link from "next/link";
 import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger" | "accent";
+type Variant = "primary" | "secondary" | "ghost" | "quiet" | "danger" | "accent";
 
 const variants: Record<Variant, string> = {
   primary: "bg-primary text-on-primary hover:bg-primary-strong",
   secondary: "bg-surface text-ink ring-1 ring-line hover:bg-primary-soft",
   ghost: "bg-transparent text-primary hover:bg-primary-soft",
+  quiet: "bg-transparent text-muted hover:bg-primary-soft",
   danger: "bg-danger text-on-primary hover:brightness-95",
   accent: "bg-primary text-on-primary hover:bg-primary-strong",
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import { getDealTerms } from "@/components/listings/deal-terms";
 import { Avatar } from "@/components/ui/avatar";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -7,8 +8,8 @@ import { EmptyState, ErrorState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
 import { errorMessage, getConversation, getListingById, sendMessage, sharePhone } from "@/lib/api";
 import { cn } from "@/lib/cn";
-import { PLACEHOLDER_PHOTO } from "@/lib/constants";
-import { formatDayLabel, formatReputation, formatTime } from "@/lib/format";
+import { LISTING_TYPE_LABEL, PLACEHOLDER_PHOTO } from "@/lib/constants";
+import { formatDayLabel, formatTime, reputationLabel } from "@/lib/format";
 import { queryKeys } from "@/lib/query-keys";
 import type { ConversationDetail, Message, PublicUser, User } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -95,6 +96,7 @@ function ThreadBody({ conversation, me }: { conversation: ConversationDetail; me
     queryKey: queryKeys.listing(conversation.listingId),
     queryFn: () => getListingById(conversation.listingId),
   });
+  const terms = listing.data ? getDealTerms(listing.data) : null;
   const [text, setText] = useState("");
   const [confirmPhone, setConfirmPhone] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
@@ -174,8 +176,20 @@ function ThreadBody({ conversation, me }: { conversation: ConversationDetail; me
             ) : null}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-medium">{conversation.listingTitle}</span>
-            <span className="block text-xs text-muted">Ver la publicación</span>
+            <span className="block truncate text-sm font-medium">
+              {listing.data ? <span className="sr-only">Ver la publicación: </span> : null}
+              {conversation.listingTitle}
+            </span>
+            <span className="block truncate text-xs text-muted">
+              {listing.data ? (
+                <>
+                  {LISTING_TYPE_LABEL[listing.data.type]}
+                  {terms ? ` · ${terms.label}: ${terms.value}` : null}
+                </>
+              ) : (
+                "Ver la publicación"
+              )}
+            </span>
           </span>
           {listing.data ? <StatusBadge status={listing.data.status} /> : null}
         </Link>
@@ -273,7 +287,7 @@ function OtherPerson({ person }: { person: PublicUser }) {
       <span className="min-w-0">
         <span className="block truncate font-semibold leading-tight">{person.name}</span>
         <span className="block truncate text-xs text-muted">
-          {person.zone} · {formatReputation(person.reputation)} de reputación
+          {person.zone} · {reputationLabel(person.reputation)}
         </span>
       </span>
     </Link>

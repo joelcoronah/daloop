@@ -1,13 +1,15 @@
 "use client";
 
 import { useCurrentUser } from "@/components/auth/use-current-user";
+import { getDealTerms } from "@/components/listings/deal-terms";
 import { ListingTypeBadge, StatusBadge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { EmptyState, ErrorState } from "@/components/ui/empty-state";
 import { TypeIcon } from "@/components/ui/type-icon";
 import { errorMessage, getListingById, getOrCreateConversation, getUserById } from "@/lib/api";
+import { cn } from "@/lib/cn";
 import { CATEGORY_LABEL, PLACEHOLDER_PHOTO } from "@/lib/constants";
-import { formatReputation, formatShortDate } from "@/lib/format";
+import { formatShortDate, reputationLabel } from "@/lib/format";
 import { queryKeys } from "@/lib/query-keys";
 import type { Listing } from "@/lib/types";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -92,6 +94,7 @@ function ListingBody({ listing }: { listing: Listing }) {
   const returnTo = `/publicaciones/${listing.id}`;
   const unavailable = listing.status === "cerrada" || listing.status === "completada";
   const mine = currentUser.data?.id === listing.ownerId;
+  const terms = getDealTerms(listing);
   const zoneLabel = `${listing.zone}, ${listing.city}`;
 
   return (
@@ -115,7 +118,8 @@ function ListingBody({ listing }: { listing: Listing }) {
       <div className="mt-1 grid items-start gap-5 md:grid-cols-2">
         <Gallery title={listing.title} photos={listing.photos.length > 0 ? listing.photos : [PLACEHOLDER_PHOTO]} />
 
-        <div>
+        {/* El trato, la persona y la acción van antes que la descripción, que puede ser larga. */}
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <ListingTypeBadge type={listing.type} />
             <span className="text-sm font-medium text-muted">{CATEGORY_LABEL[listing.category]}</span>
@@ -123,44 +127,24 @@ function ListingBody({ listing }: { listing: Listing }) {
           </div>
           <h1 className="mt-3 font-display text-[1.75rem] leading-[1.1] font-semibold tracking-tight md:text-4xl">{listing.title}</h1>
           <p className="mt-1 text-sm text-muted">Publicada el {formatShortDate(listing.publishedAt)}</p>
-          <p className="mt-4 whitespace-pre-wrap text-base leading-relaxed">{listing.description}</p>
-
-          {listing.type === "trueque" && listing.wantedInExchange ? (
-            <section className="mt-5 flex gap-3 rounded-[1.25rem] bg-surface px-4 py-3.5 ring-1 ring-line">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-trueque-soft text-trueque">
-                <TypeIcon type="trueque" className="h-5 w-5" />
+          {terms ? (
+            <section className="mt-5 flex gap-3 rounded-card bg-surface px-4 py-3.5 ring-1 ring-line">
+              <span
+                className={cn(
+                  "grid h-9 w-9 shrink-0 place-items-center rounded-xl",
+                  listing.type === "trueque" ? "bg-trueque-soft text-trueque" : "bg-prestamo-soft text-prestamo",
+                )}
+              >
+                <TypeIcon type={listing.type} className="h-5 w-5" />
               </span>
-              <div>
-                <h2 className="text-sm font-semibold">Busca a cambio</h2>
-                <p className="mt-0.5 text-[0.9375rem] font-medium">{listing.wantedInExchange}</p>
+              <div className="min-w-0">
+                <h2 className="text-sm font-semibold">
+                  {listing.type === "trueque" ? "Busca a cambio" : "Tiempo del préstamo"}
+                </h2>
+                <p className="mt-0.5 text-[0.9375rem] font-medium break-words">{terms.value}</p>
               </div>
             </section>
           ) : null}
-
-          {listing.type === "prestamo" && listing.loanDuration ? (
-            <section className="mt-5 flex gap-3 rounded-[1.25rem] bg-surface px-4 py-3.5 ring-1 ring-line">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-prestamo-soft text-prestamo">
-                <TypeIcon type="prestamo" className="h-5 w-5" />
-              </span>
-              <div>
-                <h2 className="text-sm font-semibold">Tiempo del préstamo</h2>
-                <p className="mt-0.5 text-[0.9375rem] font-medium">{listing.loanDuration}</p>
-              </div>
-            </section>
-          ) : null}
-
-          <section className="mt-6">
-            <h2 className="text-sm font-semibold">Zona aproximada</h2>
-            <p className="mt-1 text-sm text-muted">{zoneLabel}. Sin dirección exacta.</p>
-            <div className="frame mt-3 overflow-hidden">
-              <ListingMiniMap
-                latitude={listing.latitude}
-                longitude={listing.longitude}
-                type={listing.type}
-                label={zoneLabel}
-              />
-            </div>
-          </section>
 
           <section className="mt-6">
             <h2 className="text-sm font-semibold">Quien publica</h2>
@@ -178,7 +162,7 @@ function ListingBody({ listing }: { listing: Listing }) {
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{owner.data.name}</span>
                   <span className="mt-0.5 block text-sm text-muted">
-                    {formatReputation(owner.data.reputation)} de reputación · {owner.data.completedDeliveries}{" "}
+                    {reputationLabel(owner.data.reputation)} · {owner.data.completedDeliveries}{" "}
                     {owner.data.completedDeliveries === 1 ? "entrega" : "entregas"}
                   </span>
                 </span>
@@ -201,6 +185,21 @@ function ListingBody({ listing }: { listing: Listing }) {
               onInterest={() => interest.mutate()}
             />
           </div>
+
+          <p className="mt-6 whitespace-pre-wrap text-base leading-relaxed break-words">{listing.description}</p>
+
+          <section className="mt-6">
+            <h2 className="text-sm font-semibold">Zona aproximada</h2>
+            <p className="mt-1 text-sm text-muted">{zoneLabel}. Sin dirección exacta.</p>
+            <div className="frame mt-3 overflow-hidden">
+              <ListingMiniMap
+                latitude={listing.latitude}
+                longitude={listing.longitude}
+                type={listing.type}
+                label={zoneLabel}
+              />
+            </div>
+          </section>
         </div>
       </div>
 
@@ -271,6 +270,14 @@ function InterestActions({
   );
 }
 
+function ChevronIcon({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
+      <path d={d} />
+    </svg>
+  );
+}
+
 function Gallery({ title, photos }: { title: string; photos: string[] }) {
   const [index, setIndex] = useState(0);
   const current = photos[Math.min(index, photos.length - 1)] ?? PLACEHOLDER_PHOTO;
@@ -285,17 +292,17 @@ function Gallery({ title, photos }: { title: string; photos: string[] }) {
               type="button"
               aria-label="Foto anterior"
               onClick={() => setIndex((value) => (value - 1 + photos.length) % photos.length)}
-              className="grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-surface text-xl font-semibold ring-1 ring-line"
+              className="grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-surface ring-1 ring-line"
             >
-              ‹
+              <ChevronIcon d="M15 5l-7 7 7 7" />
             </button>
             <button
               type="button"
               aria-label="Foto siguiente"
               onClick={() => setIndex((value) => (value + 1) % photos.length)}
-              className="grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-surface text-xl font-semibold ring-1 ring-line"
+              className="grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-surface ring-1 ring-line"
             >
-              ›
+              <ChevronIcon d="m9 5 7 7-7 7" />
             </button>
           </div>
         ) : null}

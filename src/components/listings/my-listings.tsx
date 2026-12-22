@@ -356,28 +356,30 @@ function Actions({
   }
 
   return (
-    <div className="flex flex-wrap gap-2 border-t border-line px-3 py-2.5">
+    <div className="flex flex-wrap items-center gap-x-1 gap-y-1.5 border-t border-line px-3 py-2.5">
+      {/* El siguiente paso va primero y con borde; lo demás queda en gris. */}
       {status === "disponible" ? (
         <>
           <Button
             variant="secondary"
+            className="w-full sm:w-auto"
             loading={pendingStatus === "reservada"}
             disabled={busy && pendingStatus !== "reservada"}
             onClick={() => onStatus("reservada")}
           >
             {pendingStatus === "reservada" ? "Reservando…" : "Marcar reservada"}
           </Button>
-          <Button variant="ghost" disabled={busy} onClick={onComplete}>
+          <Button variant="quiet" disabled={busy} onClick={onComplete}>
             Marcar entregada
           </Button>
         </>
       ) : (
         <>
-          <Button variant="secondary" disabled={busy} onClick={onComplete}>
+          <Button variant="secondary" className="w-full sm:w-auto" disabled={busy} onClick={onComplete}>
             Marcar entregada
           </Button>
           <Button
-            variant="ghost"
+            variant="quiet"
             loading={pendingStatus === "disponible"}
             disabled={busy && pendingStatus !== "disponible"}
             onClick={() => onStatus("disponible")}
@@ -386,7 +388,7 @@ function Actions({
           </Button>
         </>
       )}
-      <Button variant="ghost" disabled={busy} onClick={onClose}>
+      <Button variant="quiet" className="ml-auto" disabled={busy} onClick={onClose}>
         Cerrar
       </Button>
     </div>
@@ -516,6 +518,7 @@ function CompletePanel({
             id={`${id}-comment`}
             label="Comentario (opcional)"
             placeholder="Cómo fue la entrega"
+            hint="Se verá en su perfil junto a tu nombre."
             maxLength={280}
             className="min-h-20"
             value={comment}

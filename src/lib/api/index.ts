@@ -21,4 +21,10 @@ export {
   sendMessage,
   sharePhone,
 } from "@/lib/api/conversations";
-export { createRating, getCities, getRanking, getUserById } from "@/lib/api/users";
+export {
+  createRating,
+  getCities,
+  getRanking,
+  getReceivedRatings,
+  getUserById,
+} from "@/lib/api/users";

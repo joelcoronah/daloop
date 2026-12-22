@@ -142,6 +142,9 @@ export interface ConversationSummary {
   id: string;
   listingId: string;
   listingTitle: string;
+  listingType: ListingType;
+  /** null si la publicación no tiene fotos. */
+  listingPhoto: string | null;
   otherUser: PublicUser;
   lastMessage: Message | null;
 }
@@ -158,6 +161,15 @@ export interface ConversationDetail {
 export interface ListingContact {
   user: PublicUser;
   rated: boolean;
+}
+
+/** Calificación tal como se ve en un perfil. `author` es null si esa cuenta ya no existe. */
+export interface ReceivedRating {
+  id: string;
+  stars: number;
+  comment?: string;
+  createdAt: string;
+  author: Pick<PublicUser, "id" | "name"> | null;
 }
 
 export interface RankingEntry {
