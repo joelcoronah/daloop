@@ -1,7 +1,7 @@
 import { DEMO_PASSWORD } from "@/lib/constants";
 import type { Conversation, Listing, Rating, User } from "@/lib/types";
 
-const photo = {
+export const photo = {
   laptop:
     "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80",
   laptopDesk:

@@ -7,6 +7,8 @@ import {
   seedRatings,
   seedUsers,
 } from "@/lib/mocks/seed";
+import { stateListings, stateUsers } from "@/lib/mocks/seed-states";
+import { DEMO_PASSWORD } from "@/lib/constants";
 
 /**
  * Base simulada.
@@ -27,7 +29,7 @@ import {
  * En el backend se guardan con hash. No pongas claves reales.
  */
 export interface MockDatabase {
-  version: 4;
+  version: 5;
   users: User[];
   passwords: Record<string, string>;
   listings: Listing[];
@@ -39,10 +41,13 @@ export interface MockDatabase {
 export const MOCK_STORAGE_KEY = "trueka.mock.v1";
 
 const SEED: MockDatabase = {
-  version: 4,
-  users: seedUsers,
-  passwords: seedPasswords,
-  listings: seedListings,
+  version: 5,
+  users: [...seedUsers, ...stateUsers],
+  passwords: {
+    ...seedPasswords,
+    ...Object.fromEntries(stateUsers.map((user) => [user.id, DEMO_PASSWORD])),
+  },
+  listings: [...seedListings, ...stateListings],
   conversations: seedConversations,
   ratings: seedRatings,
   sessionUserId: null,
@@ -54,7 +59,7 @@ function isDatabase(value: unknown): value is MockDatabase {
   if (!value || typeof value !== "object") return false;
   const candidate = value as Partial<MockDatabase>;
   return (
-    candidate.version === 4 &&
+    candidate.version === 5 &&
     Array.isArray(candidate.users) &&
     Array.isArray(candidate.listings) &&
     Array.isArray(candidate.conversations) &&
