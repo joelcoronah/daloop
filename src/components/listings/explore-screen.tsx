@@ -10,6 +10,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { ErrorState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
 import { errorMessage, getListings } from "@/lib/api";
+import { CATEGORY_LABEL } from "@/lib/constants";
 import { queryKeys } from "@/lib/query-keys";
 import {
   REGION_PARAM,
@@ -182,7 +183,7 @@ export function ExploreScreen() {
           className="hidden min-h-0 w-[min(36rem,55%)] shrink-0 flex-col border-r border-line md:flex"
         >
           <div className="shrink-0 space-y-3 border-b border-line bg-paper px-4 pt-4 pb-3">
-            <h1 className="font-display text-xl font-semibold tracking-tight">Quédate con esto</h1>
+            <h1 className="font-display text-xl font-semibold tracking-tight">Lo que hay en esta zona</h1>
             <ListingFilters
               idPrefix="escritorio"
               variant="panel"
@@ -211,11 +212,11 @@ export function ExploreScreen() {
         </section>
 
         <section aria-label="Mapa" className="relative min-h-0 min-w-0 flex-1">
-          <div className="absolute inset-x-0 top-0 z-[500] border-b border-line bg-paper px-3 pt-3 pb-2 md:hidden">
-            <h1 className="sr-only">Quédate con esto</h1>
+          <div className="absolute inset-x-0 top-0 z-[500] border-b border-line bg-paper p-3 md:hidden">
+            <h1 className="sr-only">Lo que hay en esta zona</h1>
             <ListingFilters
               idPrefix="mapa"
-              variant="strip"
+              variant="compact"
               query={query}
               type={type}
               category={category}
@@ -297,6 +298,8 @@ export function ExploreScreen() {
 
           {listings.isSuccess ? (
             <ListingSheet
+              title={category === "todas" ? "En esta zona" : CATEGORY_LABEL[category]}
+              filterKey={fitKey}
               listings={shown}
               selected={selected}
               onClearSelection={() => setSelectedId(null)}
@@ -355,8 +358,9 @@ function MapEmptyNotice({
     requestAnimationFrame(focusSearchInput);
   }
 
+  // En el teléfono queda por debajo de la hoja (z 450): abierta, ella ya muestra su propio aviso.
   return (
-    <div className="frame-pop absolute inset-x-4 bottom-48 z-[500] flex flex-col items-center gap-3 px-4 py-3 text-center text-sm font-semibold text-ink md:bottom-6 md:flex-row md:justify-center md:text-left">
+    <div className="frame-pop absolute inset-x-4 bottom-48 z-[440] flex flex-col items-center gap-3 px-4 py-3 text-center text-sm font-semibold text-ink md:bottom-6 md:z-[500] md:flex-row md:justify-center md:text-left">
       <p role="status">Todavía no hay publicaciones en esta zona</p>
       {hasFilters ? (
         <Button

@@ -2,8 +2,9 @@
 
 import { LogoutButton } from "@/components/auth/logout-button";
 import { useCurrentUser } from "@/components/auth/use-current-user";
+import { ProfileStats } from "@/components/profile/profile-stats";
+import { ReceivedRatings } from "@/components/profile/received-ratings";
 import { ButtonLink } from "@/components/ui/button";
-import { formatReputation } from "@/lib/format";
 import Link from "next/link";
 
 /** En el teléfono la barra inferior no incluye estas pantallas: se llega desde aquí. */
@@ -44,19 +45,14 @@ export function AccountMenu() {
     <div className="mx-auto w-full max-w-md px-4 py-6 md:py-10">
       <p className="eyebrow">Perfil</p>
       <h1 className="mt-3 font-display text-[1.75rem] leading-[1.1] font-semibold tracking-tight md:text-4xl">{user.data.name}</h1>
-      <div className="frame mt-5 flex items-center gap-3 p-3">
-        <span
-          aria-hidden="true"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary-soft font-display text-base font-semibold text-primary ring-1 ring-line"
-        >
-          {user.data.name.charAt(0)}
-        </span>
-        <p className="min-w-0 text-sm font-medium text-muted">
-          {user.data.zone}, {user.data.city} · {formatReputation(user.data.reputation)} de reputación
-        </p>
+      <p className="mt-1 text-muted">
+        {user.data.zone}, {user.data.city}
+      </p>
+      <div className="mt-5">
+        <ProfileStats user={user.data} />
       </div>
       <nav aria-label="Tu cuenta" className="frame mt-4 divide-y divide-line overflow-hidden">
-        {ACCOUNT_LINKS.map((link) => (
+        {[...ACCOUNT_LINKS, { href: `/perfil/${user.data.id}`, label: "Cómo te ven los demás" }].map((link) => (
           <Link
             key={link.href}
             href={link.href}
@@ -69,7 +65,11 @@ export function AccountMenu() {
           </Link>
         ))}
       </nav>
-      <LogoutButton className="mt-6 w-full" />
+      <ReceivedRatings
+        userId={user.data.id}
+        emptyText="Cuando completes una entrega, aquí verás cómo te calificaron."
+      />
+      <LogoutButton className="mt-8 w-full" />
     </div>
   );
 }

@@ -3,7 +3,7 @@
 import { cn } from "@/lib/cn";
 import { normalizeText } from "@/lib/text";
 import { VENEZUELA_STATES, type VenezuelaState } from "@/lib/venezuela-states";
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 
 /**
  * Selector de región (estado de Venezuela) antes del mapa.
@@ -51,6 +51,12 @@ export function RegionPicker({
       dialog.close();
     }
   }, [open]);
+
+  // Next oculta la pantalla en vez de desmontarla: un modal abierto volvería sin fondo ni foco atrapado.
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    return () => dialog?.close();
+  }, []);
 
   const matches = useMemo(() => {
     const needle = normalizeText(search);

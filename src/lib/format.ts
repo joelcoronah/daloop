@@ -9,6 +9,15 @@ export function formatReputation(value: number): string {
   return value.toFixed(1).replace(".", ",");
 }
 
+/** Sin calificaciones la media es 0: se dice así para que no parezca una mala nota. */
+export function reputationLabel(value: number): string {
+  return value > 0 ? `${formatReputation(value)} de reputación` : "Sin calificaciones";
+}
+
+export function formatMonthYear(iso: string): string {
+  return new Intl.DateTimeFormat("es-VE", { month: "short", year: "numeric" }).format(new Date(iso));
+}
+
 function sameDay(a: Date, b: Date): boolean {
   return (
     a.getFullYear() === b.getFullYear() &&

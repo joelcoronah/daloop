@@ -3,6 +3,7 @@
 import { useCurrentUser } from "@/components/auth/use-current-user";
 import { Avatar } from "@/components/ui/avatar";
 import { EmptyState, ErrorState } from "@/components/ui/empty-state";
+import { ChevronDownIcon, PickerChip } from "@/components/ui/picker-chip";
 import { StarIcon } from "@/components/ui/star-rating";
 import { errorMessage, getCities, getRanking } from "@/lib/api";
 import { cn } from "@/lib/cn";
@@ -30,28 +31,24 @@ export function RankingScreen() {
       <h1 className="font-display text-[1.75rem] leading-[1.1] font-semibold md:text-4xl">Ranking</h1>
       <p className="mt-2 max-w-prose text-muted">{REPUTATION_LINE}</p>
 
-      <div
-        role="group"
-        aria-label="Ciudad"
-        className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]"
-      >
-        {cities.isPending ? (
-          [0, 1, 2].map((item) => <div key={item} className="skeleton h-10 w-24 shrink-0 rounded-full" />)
+      <div className="mt-6">
+        {cities.isPending || city === null ? (
+          <div className="skeleton h-10 w-44 rounded-full" />
         ) : (
-          [ALL, ...(cities.data ?? [])].map((option) => (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={city === option}
-              onClick={() => setPicked(option)}
-              className={cn(
-                "inline-flex h-10 shrink-0 cursor-pointer items-center rounded-control px-4 text-sm font-medium transition-colors duration-150",
-                city === option ? "chip-on" : "bg-surface ring-1 ring-line hover:bg-primary-soft",
-              )}
-            >
-              {option === ALL ? "Todas las ciudades" : option}
-            </button>
-          ))
+          <PickerChip
+            label="Ciudad"
+            title="¿De qué ciudad?"
+            value={city}
+            options={[
+              { value: ALL, label: "Todas las ciudades" },
+              ...(cities.data ?? []).map((option) => ({ value: option, label: option })),
+            ]}
+            onChange={setPicked}
+            active={city !== ALL}
+          >
+            {city === ALL ? "Todas las ciudades" : city}
+            <ChevronDownIcon />
+          </PickerChip>
         )}
       </div>
       {cities.isError ? (
@@ -132,16 +129,24 @@ function RankingTable({ city, myId }: { city: string; myId?: string }) {
                     </span>
                   ) : null}
                 </span>
-                <span className="block truncate text-sm text-muted">
+                <span className="block text-sm break-words text-muted">
                   {entry.user.zone}
-                  {city === ALL ? `, ${entry.user.city}` : ""} · {deliveries}{" "}
-                  {deliveries === 1 ? "entrega" : "entregas"}
+                  {city === ALL ? `, ${entry.user.city}` : ""} ·{" "}
+                  <span className="whitespace-nowrap">
+                    {deliveries} {deliveries === 1 ? "entrega" : "entregas"}
+                  </span>
                 </span>
               </span>
               <span className="flex shrink-0 items-center gap-1 text-base font-semibold tabular-nums">
-                <StarIcon filled className="h-4 w-4 text-ink" />
-                {formatReputation(entry.user.reputation)}
-                <span className="sr-only"> de reputación</span>
+                {entry.user.reputation > 0 ? (
+                  <>
+                    <StarIcon filled className="h-4 w-4 text-ink" />
+                    {formatReputation(entry.user.reputation)}
+                    <span className="sr-only"> de reputación</span>
+                  </>
+                ) : (
+                  <span className="text-sm font-medium text-muted">Sin calificar</span>
+                )}
               </span>
             </Link>
           </li>

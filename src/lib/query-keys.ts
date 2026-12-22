@@ -7,6 +7,7 @@ export const queryKeys = {
   conversation: (id: string) => ["conversation", id] as const,
   currentUser: () => ["current-user"] as const,
   user: (id: string) => ["user", id] as const,
+  receivedRatings: (userId: string) => ["user", userId, "ratings"] as const,
   cities: () => ["cities"] as const,
   ranking: (city?: string) => ["ranking", city ?? "todas"] as const,
   myListings: (status?: string) => ["my-listings", status ?? "todas"] as const,
