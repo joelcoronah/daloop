@@ -64,13 +64,13 @@ function BottomNavView({ pathname }: { pathname: string | null }) {
                 )}
               >
                 {publish ? (
-                  <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-on-primary transition-transform duration-150 group-active:scale-95">
+                  <span className="grid h-9 w-9 place-items-center rounded-control bg-primary text-on-primary transition-transform duration-150 group-active:scale-95">
                     <Icon className="h-5 w-5" />
                   </span>
                 ) : (
                   <span
                     className={cn(
-                      "grid h-8 w-14 place-items-center rounded-full transition-colors duration-150",
+                      "grid h-8 w-14 place-items-center rounded-control transition-colors duration-150",
                       active && "bg-paper",
                     )}
                   >

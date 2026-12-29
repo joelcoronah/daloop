@@ -5,6 +5,10 @@ export function formatShortDate(iso: string): string {
   }).format(new Date(iso));
 }
 
+export function listingPlaceAndDate(zone: string, city: string, publishedAt: string): string {
+  return `En ${zone}, ${city}. Publicado el ${formatShortDate(publishedAt)}`;
+}
+
 export function formatReputation(value: number): string {
   return value.toFixed(1).replace(".", ",");
 }
@@ -12,6 +16,11 @@ export function formatReputation(value: number): string {
 /** Sin calificaciones la media es 0: se dice así para que no parezca una mala nota. */
 export function reputationLabel(value: number): string {
   return value > 0 ? `${formatReputation(value)} de reputación` : "Sin calificaciones";
+}
+
+export function reputationAndDeliveries(reputation: number, deliveries: number): string {
+  const deliveryWord = deliveries === 1 ? "entrega" : "entregas";
+  return `${reputationLabel(reputation)}. ${deliveries} ${deliveryWord} completadas`;
 }
 
 export function formatMonthYear(iso: string): string {

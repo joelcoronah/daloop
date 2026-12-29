@@ -190,7 +190,7 @@ function SearchField({
         onChange={(event) => onQueryChange(event.target.value)}
         placeholder="Buscar en tu zona"
         autoComplete="off"
-        className="h-10 w-full rounded-full bg-surface pr-4 pl-11 text-base font-medium ring-1 ring-line-strong placeholder:font-medium placeholder:text-muted"
+        className="h-10 w-full rounded-control bg-surface pr-4 pl-11 text-base font-medium ring-1 ring-line-strong placeholder:font-medium placeholder:text-muted"
       />
     </div>
   );

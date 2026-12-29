@@ -5,7 +5,7 @@ colors:
   paper: "#f4f7fb"
   surface: "#ffffff"
   ink: "#0f1f33"
-  muted: "#4a5a6e"
+  muted: "#3f536b"
   line: "#e1e7ef"
   line-strong: "#8796a8"
   primary: "#1f62d6"
@@ -24,47 +24,48 @@ colors:
   danger-soft: "#fdf0ef"
 typography:
   display:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.75rem"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-0.025em"
   display-desktop:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "2.25rem"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-0.025em"
   headline:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "-0.025em"
   title:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 600
     lineHeight: 1.375
   body:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Source Sans 3, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Source Sans 3, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
     lineHeight: 1.43
   caption:
-    fontFamily: "Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Source Sans 3, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1
 rounded:
-  thumb: "12px"
-  card: "14px"
-  control: "999px"
+  thumb: "4px"
+  card: "16px"
+  control: "8px"
+  chip: "999px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -169,8 +170,8 @@ This system explicitly rejects three earlier or neighbouring looks. **"Mercado d
 - One cool paper background (#f4f7fb), white surfaces, 1 px `line` hairlines.
 - A single action blue, Azul Señal, reserved for the primary action, active states and focus.
 - Three type colours used only on icons, pins and soft badge fills, never alone.
-- One typeface, Plus Jakarta Sans, at weights 400, 500 and 600, with tight-tracked headings.
-- Pill-shaped controls at fixed heights: 44 px buttons; the explore filter bar (search, state chip, type selector, category chips) shares one 40 px height.
+- Schibsted Grotesk for headings and Source Sans 3 for body, at weights 400, 500 and 600, with tight-tracked headings.
+- Controls at fixed heights with an 8 px radius: 44 px buttons; the explore filter bar (search, state chip, type selector, category chips) shares one 40 px height. Capsule shape is reserved for filter chips.
 - Mobile first, with a bottom nav; desktop gets a sticky top header.
 
 ## Colors
@@ -192,7 +193,7 @@ A near-monochrome cool palette in ink and grey, with one action blue and three s
 - **Paper** (#f4f7fb): page background and the desktop header. Also the theme colour.
 - **Surface** (#ffffff): cards, sheets, inputs, the bottom nav and secondary buttons.
 - **Ink** (#0f1f33): body text, headings, active bottom-nav label.
-- **Muted** (#4a5a6e): secondary text, eyebrows, idle nav, placeholders, icons inside inputs.
+- **Muted** (#3f536b): secondary text, eyebrows, idle nav, placeholders, icons inside inputs. Tinted toward the ink/blue of the Cielo palette.
 - **Line** (#e1e7ef): hairline borders, dividers, the segmented-control track, disabled fills, image placeholders and the map background.
 - **Line strong** (#8796a8): borders that must reach 3:1, such as the search input ring, the empty-state dashed border and the selected segment ring.
 
@@ -205,7 +206,7 @@ A near-monochrome cool palette in ink and grey, with one action blue and three s
 
 ## Typography
 
-**Single family:** Plus Jakarta Sans (`--font-main`, loaded via `next/font` in `layout.tsx`), falling back to `ui-sans-serif, system-ui`. A friendly, open geometric sans; one family keeps the sky clear. `font-display` is an alias of the same family, used to mark headings.
+**Two families:** Schibsted Grotesk for headings (`--font-heading`, `font-display`) and Source Sans 3 for body and controls (`--font-body`, `font-sans`), both loaded via `next/font` in `layout.tsx`. Headings get a distinct grotesque; body stays highly readable.
 
 ### Hierarchy
 - **Display** (600, 1.75rem → 2.25rem from `md`, line-height 1.1, tracking −0.025em): the screen `h1` in `ScreenIntro` and detail titles.
@@ -243,18 +244,19 @@ The surfaces are nearly flat: hairlines plus one soft ambient shadow. Tone does 
 
 ## Shapes
 
-- **Pills for anything you tap** (999px, `rounded-control`): buttons, chips, the search field, the segmented control, nav links, badges and the skip link.
-- **Soft cards** (14px, `rounded-card`): cards, dialogs, empty and error panels.
+- **Controls** (8px, `rounded-control`): buttons, the search field, the segmented control, badges and the skip link.
+- **Filter chips** (999px, `rounded-chip`): the only capsule shape, used for category, type and state chips.
+- **Soft cards** (16px, `rounded-card`): cards, dialogs, empty and error panels.
 - **Bottom sheets** (28px, top corners only): the results sheet and the option sheet on mobile.
-- **Thumbnails** (12px): photos inside cards are inset and less rounded than their card.
+- **Thumbnails** (4px, `rounded-thumb`): photos inside cards are inset and squarer than their card.
 - **Pins carry meaning through shape.** A circle (Regalo), a 45° diamond (Trueque) and a rounded square (Préstamo), 30px with a 2px white keyline. The selected pin scales to 1.3× and gets a 2px Azul Señal halo.
 - **Map tiles** are desaturated (`saturate(0.35) hue-rotate(-8deg)`) so pins and blue stay the only colour on the map.
 
 ## Components
 
 ### Buttons
-Calm, pill-shaped and decisive. There is one primary per screen.
-- **Shape:** pill, at least 44px tall, 20px horizontal padding, 1rem/500 label, 8px gap for an icon or spinner.
+Calm, compact and decisive. There is one primary per screen.
+- **Shape:** 8px radius, at least 44px tall, 20px horizontal padding, 1rem/500 label, 8px gap for an icon or spinner.
 - **Primary:** Azul Señal fill, white text; hover goes to `primary-strong`. Reserved for **Publicar** (header) and **Me interesa** (detail).
 - **Secondary:** white fill with a 1px `line` ring and ink text; hover gives `primary-soft`. Use it for "Entrar", "Reintentar" and "Publicar algo" in empty states.
 - **Ghost:** transparent with blue text; hover gives `primary-soft`. Use it for tertiary links.
@@ -279,21 +281,21 @@ Light and quiet until chosen.
 A 40px track in `line` with 4px padding holds 32px segments. Idle segments are muted and turn ink on hover. The selected segment is white with 600 ink text, a 1px `line-strong` ring and a small lift (`0 1px 3px rgb(15 31 51 / 0.18)`). Each type segment leads with its icon in its type colour; "Todos" has no icon.
 
 ### Search input
-A 40px white pill with a 1px `line-strong` ring, a muted 20px magnifier at 14px from the left, 1rem/500 text, a muted placeholder ("Buscar en tu zona") and a screen-reader-only label.
+A 40px white field with 8px radius and a 1px `line-strong` ring, a muted 20px magnifier at 14px from the left, 1rem/500 text, a muted placeholder ("Buscar en tu zona") and a screen-reader-only label.
 
 ### Badges
-- **Type badge:** 24px pill, `-soft` fill, ink caption text, a 14px icon in the type colour.
+- **Type badge:** 24px with 8px radius, `-soft` fill, ink caption text, a 14px icon in the type colour.
 - **Neutral badge:** paper fill, muted text, 1px `line` ring. Use it for status and meta.
 
 ### Listing card (signature)
-A white `frame` (14px radius, hairline and soft shadow) with 10px padding. A 112px square photo (12px radius, `line` placeholder) sits next to a 2-line title, then the type badge and a muted category caption, then one line with the deal terms when there are any ("Busca: …" for a Trueque, "Plazo: …" for a Préstamo), then "zona, ciudad · fecha" in muted 0.875rem. The whole card is one link. Hover lifts it 2px; pressing returns it.
+A white `frame` (16px radius, hairline and soft shadow) with 10px padding. A 112px square photo (4px radius, `line` placeholder) sits next to a 2-line title, then the type badge and a muted category caption, then one line with the deal terms when there are any ("Busca: …" for a Trueque, "Plazo: …" for a Préstamo), then a sentence such as "En El Trigal, Valencia. Publicado el 28 nov" in muted 0.875rem. The whole card is one link. Hover lifts it 2px; pressing returns it.
 
 ### Map pins and clusters (signature)
 Type is shown by fill colour, white icon and **shape** together (see Shapes). Clusters are 38px Azul Señal circles with a white keyline and a 600 count. Pins and clusters on a coloured fill use the `on-color` focus treatment.
 
 ### Navigation
 - **Bottom nav (mobile):** white with a hairline top border and 4 equal items (Explorar, Publicar, Mensajes, Perfil). Each is a 24px icon above a 0.75rem/500 label. Active items are ink with a `paper` pill behind the icon; idle items are muted. **Publicar** is a 36px Azul Señal circle with a white plus that scales to 0.95 when pressed.
-- **Top header (desktop):** 64px, on paper, hairline bottom border, logo, then pill links (0.875rem/500). The active link is `primary-soft` with `primary-strong` text. The Publicar primary button and the account controls sit on the right.
+- **Top header (desktop):** 64px, on paper, hairline bottom border, logo, then text links (0.875rem/500) with a 2px primary underline on the active page. Entrar is a text link; Publicar is the primary button on the right.
 
 ### Empty and error states
 - **Empty:** a white panel (14px radius) with a dashed 1px `line-strong` border, centred. A 48px `primary-soft` disc holds a blue icon, followed by the headline, a muted 0.875rem description capped at `max-w-sm`, and an optional secondary action.
@@ -308,7 +310,7 @@ A 2px Azul Señal outline at a 2px offset everywhere (in `@layer base`). On colo
 ### Do:
 - **Do** use exactly one `primary` button per screen: Publicar in the header, Me interesa on the detail.
 - **Do** define raised surfaces with a 1px `line` hairline plus at most `shadow-soft` or `shadow-card` (`pop` only above the map).
-- **Do** keep controls at fixed heights: buttons 44px (`min-h-11`); every control in the explore filter bar 40px (`h-10`, type segments `h-8`), always in pill shape (`rounded-control`).
+- **Do** keep controls at fixed heights: buttons 44px (`min-h-11`); every control in the explore filter bar 40px (`h-10`, type segments `h-8`). Capsule shape (`rounded-chip`) is only for filter chips.
 - **Do** pair every type colour with its icon (gift, arrows, clock) and, on the map, its pin shape (circle, diamond, square).
 - **Do** meet AA contrast: 4.5:1 for text, 3:1 for control borders and icons. Use `line-strong` (#8796a8) when a border must be seen.
 - **Do** keep focus visible: a 2px Azul Señal outline, or the `on-color` treatment on coloured fills.
@@ -321,6 +323,6 @@ A 2px Azul Señal outline at a 2px offset everywhere (in `@layer base`). On colo
 - **Don't** use neo-brutalist devices: no ink outlines, no `border-2`, no `ring-2 ring-ink`, no hard offset shadows.
 - **Don't** use Azul Señal for decoration, illustrations or non-interactive text.
 - **Don't** use a type hue for text, large fills or to tell types apart without the icon or shape.
-- **Don't** add a second typeface or go above weight 600 without a written justification.
+- **Don't** go above weight 600 without a written justification. Heading and body faces are Schibsted Grotesk and Source Sans 3.
 - **Don't** add press shadows. Pressed states move (translate or scale) instead.
 - **Don't** saturate the map. Keep the tile filter so pins and blue stay the only colour.

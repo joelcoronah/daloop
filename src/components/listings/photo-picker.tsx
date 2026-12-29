@@ -95,7 +95,7 @@ export function PhotoPicker({
           <li key={`${index}-${photo.slice(-24)}`} className="relative aspect-square overflow-hidden rounded-xl bg-line ring-1 ring-line">
             <Image src={photo} alt={`Foto ${index + 1}`} fill sizes="(min-width: 640px) 180px, 33vw" className="object-cover" />
             {index === 0 ? (
-              <span className="absolute bottom-1.5 left-1.5 rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-ink shadow-soft">
+              <span className="absolute bottom-1.5 left-1.5 rounded-control bg-surface px-2 py-0.5 text-xs font-medium text-ink shadow-soft">
                 Portada
               </span>
             ) : null}
@@ -105,7 +105,7 @@ export function PhotoPicker({
               aria-label={`Quitar la foto ${index + 1}`}
               className="absolute top-0 right-0 grid h-11 w-11 cursor-pointer place-items-center"
             >
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-surface text-ink shadow-soft ring-1 ring-line">
+              <span className="grid h-7 w-7 place-items-center rounded-control bg-surface text-ink shadow-soft ring-1 ring-line">
                 <CloseIcon className="h-4 w-4" />
               </span>
             </button>

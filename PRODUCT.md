@@ -47,7 +47,7 @@ Success means an item changes hands: someone finds it nearby, they agree in the 
 
 ## Evidence on Hand
 
-- Seed users, listings, conversations and ratings in `src/lib/mocks/seed.ts`, with item photos from Unsplash.
+- Seed users, listings, conversations and ratings in `src/lib/mocks/seed.ts`, with owned illustrated item photos in `public/listings/`.
 - There are no real users, testimonials, usage metrics or press. Do not invent any.
 
 ## Product Principles

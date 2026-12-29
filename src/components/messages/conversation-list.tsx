@@ -38,7 +38,7 @@ function ListingThumb({ photo, type }: { photo: string | null; type: ListingType
       </span>
       <span
         className={cn(
-          "absolute -right-1 -bottom-1 grid h-6 w-6 place-items-center rounded-full bg-surface ring-1 ring-line",
+          "absolute -right-1 -bottom-1 grid h-6 w-6 place-items-center rounded-control bg-surface ring-1 ring-line",
           TYPE_TONE[type],
         )}
       >
@@ -62,8 +62,8 @@ export function ConversationList({ myId, activeId }: { myId: string; activeId?: 
           <div key={item} className="flex items-center gap-3 px-2 py-3">
             <div className="skeleton h-14 w-14 shrink-0 rounded-xl" />
             <div className="flex-1 space-y-2">
-              <div className="skeleton h-4 w-1/2 rounded-full" />
-              <div className="skeleton h-3.5 w-4/5 rounded-full" />
+              <div className="skeleton h-4 w-1/2 rounded-control" />
+              <div className="skeleton h-3.5 w-4/5 rounded-control" />
             </div>
           </div>
         ))}

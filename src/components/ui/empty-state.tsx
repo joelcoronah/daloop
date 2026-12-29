@@ -47,7 +47,7 @@ export function EmptyState({
 }) {
   return (
     <div className="rounded-card border border-dashed border-line-strong bg-surface px-6 py-10 text-center">
-      <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-primary-soft text-primary">
+      <span className="mx-auto grid h-12 w-12 place-items-center rounded-control bg-primary-soft text-primary">
         <SearchOffIcon className="h-6 w-6" />
       </span>
       <h2 className="mt-3 font-display text-lg font-semibold">{title}</h2>

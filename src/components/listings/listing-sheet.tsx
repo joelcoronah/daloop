@@ -138,10 +138,10 @@ export function ListingSheet({
         onClick={() => setExpanded((current) => !current)}
         className="flex w-full shrink-0 cursor-pointer touch-none flex-col items-center px-4 pt-2 focus-visible:-outline-offset-[3px]"
       >
-        <span className="h-1.5 w-12 rounded-full bg-line-strong/50" />
+        <span className="h-1.5 w-12 rounded-control bg-line-strong/50" />
         <span className="flex w-full items-center justify-between gap-2 py-2">
           <span className="min-w-0 truncate font-display text-lg font-semibold tracking-tight">{title}</span>
-          <span className="shrink-0 rounded-full bg-primary-soft px-2.5 py-0.5 text-sm font-medium text-primary-strong">
+          <span className="shrink-0 rounded-control bg-primary-soft px-2.5 py-0.5 text-sm font-medium text-primary-strong">
             {listings.length} {listings.length === 1 ? "publicación" : "publicaciones"}
           </span>
         </span>
@@ -178,7 +178,7 @@ export function ListingSheet({
               type="button"
               aria-label="Cerrar"
               onClick={onClearSelection}
-              className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink hover:bg-primary-soft"
+              className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-control text-ink hover:bg-primary-soft"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M6 6l12 12M18 6 6 18" />

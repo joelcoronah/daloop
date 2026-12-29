@@ -33,7 +33,7 @@ export function RankingScreen() {
 
       <div className="mt-6">
         {cities.isPending || city === null ? (
-          <div className="skeleton h-10 w-44 rounded-full" />
+          <div className="skeleton h-10 w-44 rounded-control" />
         ) : (
           <PickerChip
             label="Ciudad"
@@ -68,11 +68,11 @@ function RankingSkeleton() {
       <span className="sr-only">Cargando el ranking</span>
       {[0, 1, 2, 3, 4].map((item) => (
         <div key={item} className="flex items-center gap-3 px-4 py-3.5">
-          <div className="skeleton h-4 w-5 rounded-full" />
-          <div className="skeleton h-11 w-11 rounded-full" />
+          <div className="skeleton h-4 w-5 rounded-control" />
+          <div className="skeleton h-11 w-11 rounded-control" />
           <div className="flex-1 space-y-2">
-            <div className="skeleton h-4 w-2/5 rounded-full" />
-            <div className="skeleton h-3.5 w-1/3 rounded-full" />
+            <div className="skeleton h-4 w-2/5 rounded-control" />
+            <div className="skeleton h-3.5 w-1/3 rounded-control" />
           </div>
         </div>
       ))}
@@ -124,14 +124,14 @@ function RankingTable({ city, myId }: { city: string; myId?: string }) {
                 <span className="flex items-center gap-2">
                   <span className="truncate font-semibold">{entry.user.name}</span>
                   {mine ? (
-                    <span className="shrink-0 rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-primary-strong ring-1 ring-line">
+                    <span className="shrink-0 rounded-control bg-surface px-2 py-0.5 text-xs font-medium text-primary-strong ring-1 ring-line">
                       Tú
                     </span>
                   ) : null}
                 </span>
                 <span className="block text-sm break-words text-muted">
                   {entry.user.zone}
-                  {city === ALL ? `, ${entry.user.city}` : ""} ·{" "}
+                  {city === ALL ? `, ${entry.user.city}` : ""}.{" "}
                   <span className="whitespace-nowrap">
                     {deliveries} {deliveries === 1 ? "entrega" : "entregas"}
                   </span>

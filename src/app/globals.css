@@ -1,32 +1,92 @@
 @import "tailwindcss";
 
 /* Daloop · dirección "Cielo": limpia, bordes de 1 px, un solo azul. */
+:root {
+  --paper: #f4f7fb;
+  --surface: #ffffff;
+  --ink: #0f1f33;
+  --muted: #3f536b;
+  --line: #e1e7ef;
+  --line-strong: #8796a8;
+  --primary: #1f62d6;
+  --primary-strong: #174ea8;
+  --primary-soft: #e8f0fd;
+  --on-primary: #ffffff;
+  --accent: #e8f0fd;
+  --accent-soft: #f2f6fd;
+  --regalo: #c0306b;
+  --regalo-soft: #fcf0f5;
+  --trueque: #b25000;
+  --trueque-soft: #fdf3ea;
+  --prestamo: #0f7a6e;
+  --prestamo-soft: #ebf6f4;
+  --danger: #b42318;
+  --danger-soft: #fdf0ef;
+  --daloop-radius-thumb: 0.25rem;
+  --daloop-radius-control: 0.5rem;
+  --daloop-radius-card: 1rem;
+  --daloop-radius-chip: 999px;
+}
+
+.dark {
+  --paper: #f4f7fb;
+  --surface: #ffffff;
+  --ink: #0f1f33;
+  --muted: #3f536b;
+  --line: #e1e7ef;
+  --line-strong: #8796a8;
+  --primary: #1f62d6;
+  --primary-strong: #174ea8;
+  --primary-soft: #e8f0fd;
+  --on-primary: #ffffff;
+  --accent: #e8f0fd;
+  --accent-soft: #f2f6fd;
+  --regalo: #c0306b;
+  --regalo-soft: #fcf0f5;
+  --trueque: #b25000;
+  --trueque-soft: #fdf3ea;
+  --prestamo: #0f7a6e;
+  --prestamo-soft: #ebf6f4;
+  --danger: #b42318;
+  --danger-soft: #fdf0ef;
+  --daloop-radius-thumb: 0.25rem;
+  --daloop-radius-control: 0.5rem;
+  --daloop-radius-card: 1rem;
+  --daloop-radius-chip: 999px;
+}
+
 @theme inline {
-  --color-paper: #f4f7fb;
-  --color-surface: #ffffff;
-  --color-ink: #0f1f33;
-  --color-muted: #4a5a6e;
-  --color-line: #e1e7ef;
-  --color-line-strong: #8796a8;
-  --color-primary: #1f62d6;
-  --color-primary-strong: #174ea8;
-  --color-primary-soft: #e8f0fd;
-  --color-on-primary: #ffffff;
-  --color-accent: #e8f0fd;
-  --color-accent-soft: #f2f6fd;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --color-nav-muted: var(--color-muted);
-  --color-regalo: #c0306b;
-  --color-regalo-soft: #fcf0f5;
-  --color-trueque: #b25000;
-  --color-trueque-soft: #fdf3ea;
-  --color-prestamo: #0f7a6e;
-  --color-prestamo-soft: #ebf6f4;
-  --color-danger: #b42318;
-  --color-danger-soft: #fdf0ef;
-  --font-sans: var(--font-main), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-main), ui-sans-serif, system-ui, sans-serif;
-  --radius-card: 0.875rem;
-  --radius-control: 999px;
+  --color-regalo: var(--regalo);
+  --color-regalo-soft: var(--regalo-soft);
+  --color-trueque: var(--trueque);
+  --color-trueque-soft: var(--trueque-soft);
+  --color-prestamo: var(--prestamo);
+  --color-prestamo-soft: var(--prestamo-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: var(--daloop-radius-thumb);
+  --radius-md: var(--daloop-radius-control);
+  --radius-lg: 0.75rem;
+  --radius-xl: var(--daloop-radius-card);
+  --radius-thumb: var(--daloop-radius-thumb);
+  --radius-card: var(--daloop-radius-card);
+  --radius-control: var(--daloop-radius-control);
+  --radius-chip: var(--daloop-radius-chip);
   --shadow-card: 0 1px 2px rgb(15 31 51 / 0.04), 0 6px 20px rgb(15 31 51 / 0.06);
   --shadow-soft: 0 1px 2px rgb(15 31 51 / 0.04), 0 6px 20px rgb(15 31 51 / 0.06);
   --shadow-pop: 0 10px 30px rgb(15 31 51 / 0.1);
@@ -49,7 +109,7 @@
 /* Etiqueta sobre los h1: muted, peso medio. */
 @utility eyebrow {
   display: inline-block;
-  border-radius: 999px;
+  border-radius: 0;
   background: transparent;
   color: var(--color-muted);
   padding: 0;
@@ -89,7 +149,9 @@ body {
 
 h1,
 h2,
+h3,
 .font-display {
+  font-family: var(--font-display);
   letter-spacing: -0.025em;
 }
 
@@ -119,7 +181,7 @@ h2,
   top: 1rem;
   z-index: 50;
   transform: translateY(-200%);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--color-primary);
   color: var(--color-on-primary);
   padding: 0.6rem 1rem;

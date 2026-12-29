@@ -19,8 +19,7 @@ export const DEFAULT_MAP_CENTER = {
   zoom: 13,
 };
 
-export const PLACEHOLDER_PHOTO =
-  "https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=1200&q=80";
+export const PLACEHOLDER_PHOTO = "/listings/placeholder.png";
 
 export const LISTING_TYPE_LABEL: Record<ListingType, string> = {
   regalo: "Regalo",

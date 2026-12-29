@@ -90,7 +90,7 @@ export function PublishForm() {
     return (
       <div role="status" className="mx-auto w-full max-w-xl px-4 py-6 md:py-10">
         <span className="sr-only">Cargando el formulario</span>
-        <div className="skeleton h-9 w-56 rounded-full" />
+        <div className="skeleton h-9 w-56 rounded-control" />
         <div className="skeleton mt-6 h-24 rounded-card" />
         <div className="skeleton mt-4 h-32 rounded-card" />
         <div className="skeleton mt-4 h-11 rounded-xl" />

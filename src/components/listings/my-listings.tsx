@@ -91,10 +91,10 @@ function MyListingsSkeleton() {
   return (
     <div role="status" className="mx-auto w-full max-w-2xl px-4 py-6 md:py-10">
       <span className="sr-only">Cargando tus publicaciones</span>
-      <div className="skeleton h-9 w-64 rounded-full" />
+      <div className="skeleton h-9 w-64 rounded-control" />
       <div className="mt-6 flex gap-2">
         {[0, 1, 2].map((item) => (
-          <div key={item} className="skeleton h-10 w-28 rounded-full" />
+          <div key={item} className="skeleton h-10 w-28 rounded-control" />
         ))}
       </div>
       <div className="mt-5 space-y-3">
@@ -274,7 +274,7 @@ function MyListingCard({ listing }: { listing: Listing }) {
             <StatusBadge status={listing.status} />
           </span>
           <span className="mt-1.5 block truncate text-sm text-muted">
-            {listing.zone} · Publicada el {formatShortDate(listing.publishedAt)}
+            {listing.zone}. Publicada el {formatShortDate(listing.publishedAt)}
           </span>
         </span>
       </Link>
@@ -454,7 +454,7 @@ function CompletePanel({
     return (
       <div role="status" className="border-t border-line px-3 py-4">
         <span className="sr-only">Buscando con quién conversaste</span>
-        <div className="skeleton h-5 w-2/3 rounded-full" />
+        <div className="skeleton h-5 w-2/3 rounded-control" />
         <div className="skeleton mt-3 h-11 rounded-xl" />
       </div>
     );

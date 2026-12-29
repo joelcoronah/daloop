@@ -54,8 +54,8 @@ export function ConversationThread({ id, me }: { id: string; me: User }) {
       <div role="status" className="flex-1 px-4 py-5">
         <span className="sr-only">Cargando la conversación</span>
         <div className="flex items-center gap-3">
-          <div className="skeleton h-11 w-11 rounded-full" />
-          <div className="skeleton h-5 w-40 rounded-full" />
+          <div className="skeleton h-11 w-11 rounded-control" />
+          <div className="skeleton h-5 w-40 rounded-control" />
         </div>
         <div className="mt-8 space-y-3">
           <div className="skeleton h-12 w-3/5 rounded-2xl" />
@@ -160,7 +160,7 @@ function ThreadBody({ conversation, me }: { conversation: ConversationDetail; me
           <Link
             href="/mensajes"
             aria-label="Volver a mensajes"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-primary md:hidden"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-control text-primary md:hidden"
           >
             <BackIcon className="h-5 w-5" />
           </Link>
@@ -184,7 +184,7 @@ function ThreadBody({ conversation, me }: { conversation: ConversationDetail; me
               {listing.data ? (
                 <>
                   {LISTING_TYPE_LABEL[listing.data.type]}
-                  {terms ? ` · ${terms.label}: ${terms.value}` : null}
+                  {terms ? `. ${terms.label}: ${terms.value}` : null}
                 </>
               ) : (
                 "Ver la publicación"
@@ -260,7 +260,7 @@ function ThreadBody({ conversation, me }: { conversation: ConversationDetail; me
             aria-label="Enviar"
             disabled={!text.trim() || tooLong}
             aria-busy={send.isPending || undefined}
-            className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full bg-surface text-primary ring-1 ring-line transition-colors duration-150 hover:bg-primary-soft disabled:cursor-not-allowed disabled:bg-paper disabled:text-line-strong"
+            className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-control bg-surface text-primary ring-1 ring-line transition-colors duration-150 hover:bg-primary-soft disabled:cursor-not-allowed disabled:bg-paper disabled:text-line-strong"
           >
             {send.isPending ? <Spinner className="h-5 w-5" /> : <SendIcon className="h-5 w-5" />}
           </button>
@@ -282,12 +282,12 @@ function ThreadBody({ conversation, me }: { conversation: ConversationDetail; me
 
 function OtherPerson({ person }: { person: PublicUser }) {
   return (
-    <Link href={`/perfil/${person.id}`} className="flex min-h-11 min-w-0 items-center gap-3 rounded-full pr-3">
+    <Link href={`/perfil/${person.id}`} className="flex min-h-11 min-w-0 items-center gap-3 rounded-control pr-3">
       <Avatar name={person.name} size="sm" />
       <span className="min-w-0">
         <span className="block truncate font-semibold leading-tight">{person.name}</span>
         <span className="block truncate text-xs text-muted">
-          {person.zone} · {reputationLabel(person.reputation)}
+          {person.zone}. {reputationLabel(person.reputation)}
         </span>
       </span>
     </Link>
@@ -375,12 +375,12 @@ function PhoneMessage({ message, mine, name }: { message: Message; mine: boolean
   return (
     <div className={cn("flex", mine ? "justify-end" : "justify-start")}>
       <div className="flex max-w-[85%] items-center gap-3 rounded-2xl bg-surface px-3.5 py-2.5 ring-1 ring-line md:max-w-[70%]">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-paper text-muted ring-1 ring-line">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-control bg-paper text-muted ring-1 ring-line">
           <PhoneIcon className="h-4 w-4" />
         </span>
         <span className="min-w-0">
           <span className="block text-xs text-muted">
-            {mine ? "Compartiste tu teléfono" : `Teléfono de ${name}`} · {formatTime(message.sentAt)}
+            {mine ? "Compartiste tu teléfono" : `Teléfono de ${name}`} a las {formatTime(message.sentAt)}
           </span>
           <a
             href={`tel:${message.text.replace(/[^\d+]/g, "")}`}
