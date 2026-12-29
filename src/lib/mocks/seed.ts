@@ -2,42 +2,24 @@ import { DEMO_PASSWORD } from "@/lib/constants";
 import type { Conversation, Listing, Rating, User } from "@/lib/types";
 
 export const photo = {
-  laptop:
-    "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80",
-  laptopDesk:
-    "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80",
-  router:
-    "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80",
-  table:
-    "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=1200&q=80",
-  chairs:
-    "https://images.unsplash.com/photo-1551298370-9d3d53740c72?auto=format&fit=crop&w=1200&q=80",
-  shelf:
-    "https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=1200&q=80",
-  tools:
-    "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1200&q=80",
-  drill:
-    "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=80",
-  clothes:
-    "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1200&q=80",
-  rubble:
-    "https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=1200&q=80",
-  boxes:
-    "https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?auto=format&fit=crop&w=1200&q=80",
-  bike:
-    "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1200&q=80",
-  lamp:
-    "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=1200&q=80",
-  books:
-    "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80",
-  monitor:
-    "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1200&q=80",
-  ladder:
-    "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=80",
-  sofa:
-    "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80",
-  plants:
-    "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=1200&q=80",
+  laptop: "/listings/laptop.png",
+  laptopDesk: "/listings/laptop-desk.png",
+  router: "/listings/router.png",
+  table: "/listings/table.png",
+  chairs: "/listings/chairs.png",
+  shelf: "/listings/shelf.png",
+  tools: "/listings/tools.png",
+  drill: "/listings/drill.png",
+  clothes: "/listings/clothes.png",
+  rubble: "/listings/rubble.png",
+  boxes: "/listings/boxes.png",
+  bike: "/listings/bike.png",
+  lamp: "/listings/lamp.png",
+  books: "/listings/books.png",
+  monitor: "/listings/monitor.png",
+  ladder: "/listings/ladder.png",
+  sofa: "/listings/sofa.png",
+  plants: "/listings/plants.png",
 };
 
 export const seedUsers: User[] = [

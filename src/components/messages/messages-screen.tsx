@@ -21,7 +21,7 @@ export function MessagesScreen({ conversationId }: { conversationId?: string }) 
     return (
       <div role="status" className="mx-auto w-full max-w-6xl px-4 py-6">
         <span className="sr-only">Cargando tus mensajes</span>
-        <div className="skeleton h-9 w-40 rounded-full" />
+        <div className="skeleton h-9 w-40 rounded-control" />
         <div className="skeleton mt-6 h-64 rounded-card" />
       </div>
     );
@@ -76,7 +76,7 @@ export function MessagesScreen({ conversationId }: { conversationId?: string }) 
           <ConversationThread key={conversationId} id={conversationId} me={user.data} />
         ) : (
           <div className="m-auto max-w-xs px-6 text-center">
-            <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-primary-soft text-primary">
+            <span className="mx-auto grid h-12 w-12 place-items-center rounded-control bg-primary-soft text-primary">
               <ChatIcon className="h-6 w-6" />
             </span>
             <p className="mt-3 font-semibold">Elige una conversación</p>

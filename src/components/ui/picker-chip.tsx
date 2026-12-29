@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 import { useCallback, useLayoutEffect, useState, type ReactNode } from "react";
 
 export const CHIP_BASE =
-  "inline-flex h-10 shrink-0 cursor-pointer items-center rounded-full px-3.5 text-sm font-medium transition-colors duration-150";
+  "inline-flex h-10 shrink-0 cursor-pointer items-center rounded-chip px-3.5 text-sm font-medium transition-colors duration-150";
 export const CHIP_SELECTED = "bg-primary-soft font-semibold text-primary-strong ring-1 ring-primary";
 export const CHIP_SURFACE = "bg-surface text-ink shadow-soft hover:bg-paper";
 

@@ -23,7 +23,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex h-6 items-center gap-1 rounded-full pl-1.5 pr-2.5 text-xs font-semibold leading-none",
+        "inline-flex h-6 items-center gap-1 rounded-md pl-1.5 pr-2.5 text-xs font-semibold leading-none",
         tones[tone],
         className,
       )}
@@ -53,7 +53,7 @@ export function StatusBadge({ status, className }: { status: ListingStatus; clas
   return (
     <span
       className={cn(
-        "inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold before:h-2 before:w-2 before:rounded-full",
+        "inline-flex h-6 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold before:h-2 before:w-2 before:rounded-full",
         STATUS_CLASS[status],
         className,
       )}

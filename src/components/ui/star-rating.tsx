@@ -42,7 +42,7 @@ export function StarRatingInput({
           return (
             <label
               key={label}
-              className="grid h-11 w-11 cursor-pointer place-items-center rounded-full text-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary"
+              className="grid h-11 w-11 cursor-pointer place-items-center rounded-control text-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary"
             >
               <input
                 type="radio"

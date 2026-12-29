@@ -37,7 +37,7 @@ export function ListingPeek({
         type="button"
         onClick={onClose}
         aria-label="Cerrar"
-        className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink hover:bg-primary-soft"
+        className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-control text-ink hover:bg-primary-soft"
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
           <path d="M6 6l12 12M18 6 6 18" />

@@ -63,7 +63,7 @@ export function LoginForm() {
         </Button>
       </form>
       <p className="mt-4 text-sm text-muted">
-        Para probar: {DEMO_LOGIN} · {DEMO_PASSWORD}
+        Para probar, entra con {DEMO_LOGIN} y la clave {DEMO_PASSWORD}.
       </p>
       <p className="mt-2 text-sm">
         ¿No tienes cuenta?{" "}

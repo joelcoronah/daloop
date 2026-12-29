@@ -53,10 +53,10 @@ export function PublicProfileSkeleton() {
     <div role="status" className="mx-auto w-full max-w-2xl px-4 py-6 md:py-10">
       <span className="sr-only">Cargando el perfil</span>
       <div className="flex items-center gap-3">
-        <div className="skeleton h-11 w-11 rounded-full" />
+        <div className="skeleton h-11 w-11 rounded-control" />
         <div className="flex-1 space-y-2">
-          <div className="skeleton h-7 w-48 rounded-full" />
-          <div className="skeleton h-4 w-32 rounded-full" />
+          <div className="skeleton h-7 w-48 rounded-control" />
+          <div className="skeleton h-4 w-32 rounded-control" />
         </div>
       </div>
       <div className="skeleton mt-5 h-[4.75rem] rounded-card" />

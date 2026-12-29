@@ -29,7 +29,7 @@ import { DEMO_PASSWORD } from "@/lib/constants";
  * En el backend se guardan con hash. No pongas claves reales.
  */
 export interface MockDatabase {
-  version: 5;
+  version: 6;
   users: User[];
   passwords: Record<string, string>;
   listings: Listing[];
@@ -41,7 +41,7 @@ export interface MockDatabase {
 export const MOCK_STORAGE_KEY = "trueka.mock.v1";
 
 const SEED: MockDatabase = {
-  version: 5,
+  version: 6,
   users: [...seedUsers, ...stateUsers],
   passwords: {
     ...seedPasswords,
@@ -59,7 +59,7 @@ function isDatabase(value: unknown): value is MockDatabase {
   if (!value || typeof value !== "object") return false;
   const candidate = value as Partial<MockDatabase>;
   return (
-    candidate.version === 5 &&
+    candidate.version === 6 &&
     Array.isArray(candidate.users) &&
     Array.isArray(candidate.listings) &&
     Array.isArray(candidate.conversations) &&

@@ -243,7 +243,7 @@ export function ExploreScreen() {
             type="button"
             aria-label="Centrar en mi ubicación"
             onClick={() => mapHandle.current?.locate()}
-            className="absolute right-3 bottom-48 z-[400] grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-surface text-primary ring-1 ring-line md:bottom-4"
+            className="absolute right-3 bottom-48 z-[400] grid h-11 w-11 cursor-pointer place-items-center rounded-control bg-surface text-primary ring-1 ring-line md:bottom-4"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="3" />
@@ -326,9 +326,9 @@ function ListSkeleton() {
         <div key={index} className="frame flex gap-3 p-2.5">
           <div className="skeleton size-28 shrink-0 rounded-[0.9rem]" />
           <div className="flex-1 space-y-2 py-1">
-            <div className="skeleton h-4 w-4/5 rounded-full" />
-            <div className="skeleton h-6 w-24 rounded-full" />
-            <div className="skeleton h-3 w-3/5 rounded-full" />
+            <div className="skeleton h-4 w-4/5 rounded-control" />
+            <div className="skeleton h-6 w-24 rounded-control" />
+            <div className="skeleton h-3 w-3/5 rounded-control" />
           </div>
         </div>
       ))}

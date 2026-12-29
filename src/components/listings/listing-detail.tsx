@@ -9,7 +9,7 @@ import { TypeIcon } from "@/components/ui/type-icon";
 import { errorMessage, getListingById, getOrCreateConversation, getUserById } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { CATEGORY_LABEL, PLACEHOLDER_PHOTO } from "@/lib/constants";
-import { formatShortDate, reputationLabel } from "@/lib/format";
+import { formatShortDate, reputationAndDeliveries } from "@/lib/format";
 import { queryKeys } from "@/lib/query-keys";
 import type { Listing } from "@/lib/types";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -34,15 +34,15 @@ export function ListingDetail({ id }: { id: string }) {
     return (
       <div role="status" className="mx-auto w-full max-w-5xl px-4 py-6">
         <span className="sr-only">Cargando la publicación</span>
-        <div className="skeleton h-8 w-40 rounded-full" />
+        <div className="skeleton h-8 w-40 rounded-control" />
         <div className="mt-4 grid gap-5 md:grid-cols-2">
           <div className="skeleton aspect-[4/3] rounded-[1.5rem]" />
           <div className="space-y-3">
-            <div className="skeleton h-7 w-4/5 rounded-full" />
-            <div className="skeleton h-7 w-3/5 rounded-full" />
-            <div className="skeleton mt-5 h-4 w-full rounded-full" />
-            <div className="skeleton h-4 w-full rounded-full" />
-            <div className="skeleton h-4 w-2/3 rounded-full" />
+            <div className="skeleton h-7 w-4/5 rounded-control" />
+            <div className="skeleton h-7 w-3/5 rounded-control" />
+            <div className="skeleton mt-5 h-4 w-full rounded-control" />
+            <div className="skeleton h-4 w-full rounded-control" />
+            <div className="skeleton h-4 w-2/3 rounded-control" />
           </div>
         </div>
       </div>
@@ -99,7 +99,7 @@ function ListingBody({ listing }: { listing: Listing }) {
 
   return (
     <article className="mx-auto w-full max-w-5xl px-4 py-5 pb-36 md:px-8 md:py-8 md:pb-10">
-      <Link href="/" className="inline-flex min-h-11 items-center gap-1.5 rounded-full text-sm font-semibold text-primary">
+      <Link href="/" className="inline-flex min-h-11 items-center gap-1.5 rounded-control text-sm font-semibold text-primary">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -155,15 +155,14 @@ function ListingBody({ listing }: { listing: Listing }) {
               >
                 <span
                   aria-hidden="true"
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary-soft font-display text-base font-semibold text-primary ring-1 ring-line"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-thumb bg-primary-soft font-display text-base font-semibold text-primary ring-1 ring-line"
                 >
                   {owner.data.name.charAt(0)}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{owner.data.name}</span>
                   <span className="mt-0.5 block text-sm text-muted">
-                    {reputationLabel(owner.data.reputation)} · {owner.data.completedDeliveries}{" "}
-                    {owner.data.completedDeliveries === 1 ? "entrega" : "entregas"}
+                    {reputationAndDeliveries(owner.data.reputation, owner.data.completedDeliveries)}
                   </span>
                 </span>
                 <span className="text-sm font-semibold text-primary">Ver perfil</span>
@@ -236,7 +235,7 @@ function InterestActions({
   const next = encodeURIComponent(returnTo);
 
   if (user.isPending) {
-    return <div className="skeleton h-12 rounded-full" />;
+    return <div className="skeleton h-12 rounded-control" />;
   }
 
   if (mine) {
@@ -292,7 +291,7 @@ function Gallery({ title, photos }: { title: string; photos: string[] }) {
               type="button"
               aria-label="Foto anterior"
               onClick={() => setIndex((value) => (value - 1 + photos.length) % photos.length)}
-              className="grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-surface ring-1 ring-line"
+              className="grid h-11 w-11 cursor-pointer place-items-center rounded-control bg-surface ring-1 ring-line"
             >
               <ChevronIcon d="M15 5l-7 7 7 7" />
             </button>
@@ -300,7 +299,7 @@ function Gallery({ title, photos }: { title: string; photos: string[] }) {
               type="button"
               aria-label="Foto siguiente"
               onClick={() => setIndex((value) => (value + 1) % photos.length)}
-              className="grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-surface ring-1 ring-line"
+              className="grid h-11 w-11 cursor-pointer place-items-center rounded-control bg-surface ring-1 ring-line"
             >
               <ChevronIcon d="m9 5 7 7-7 7" />
             </button>

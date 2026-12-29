@@ -1,7 +1,7 @@
 import { DealLine } from "@/components/listings/deal-terms";
 import { ListingTypeBadge } from "@/components/ui/badge";
 import { CATEGORY_LABEL, PLACEHOLDER_PHOTO } from "@/lib/constants";
-import { formatShortDate } from "@/lib/format";
+import { listingPlaceAndDate } from "@/lib/format";
 import type { Listing } from "@/lib/types";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,7 +12,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
       href={`/publicaciones/${listing.id}`}
       className="frame flex min-h-11 cursor-pointer gap-3 p-2.5 transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0"
     >
-      <span className="relative size-28 shrink-0 overflow-hidden rounded-xl bg-line">
+      <span className="relative size-28 shrink-0 overflow-hidden rounded-thumb bg-line">
         <Image src={listing.photos[0] ?? PLACEHOLDER_PHOTO} alt="" fill sizes="112px" className="object-cover" />
       </span>
       <span className="min-w-0 py-1">
@@ -22,8 +22,8 @@ export function ListingCard({ listing }: { listing: Listing }) {
           <span className="text-xs font-semibold text-muted">{CATEGORY_LABEL[listing.category]}</span>
         </span>
         <DealLine listing={listing} className="mt-1" />
-        <span className="mt-1 block truncate text-sm text-muted">
-          {listing.zone}, {listing.city} · {formatShortDate(listing.publishedAt)}
+        <span className="mt-1 block text-sm text-muted">
+          {listingPlaceAndDate(listing.zone, listing.city, listing.publishedAt)}
         </span>
       </span>
     </Link>
